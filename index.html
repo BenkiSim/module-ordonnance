@@ -127,6 +127,18 @@
   }
   textarea.ordonnance:focus { outline: 2px solid var(--accent-doux); border-color: var(--accent); background: #fff; }
   textarea.ordonnance.modifiee { border-color: var(--orange); background: #fffaf3; }
+  .reglage { margin: 10px 0 4px; }
+  .reglage .titre-reglage { font-size: .85rem; color: var(--texte-doux); margin-bottom: 4px; }
+  .choix { display: flex; flex-wrap: wrap; gap: 6px; }
+  .choix button {
+    font: inherit; font-size: .9rem; min-height: 42px; min-width: 42px; padding: 6px 12px; cursor: pointer;
+    border: 1px solid var(--bord); border-radius: var(--rayon); background: #fff; color: var(--texte);
+  }
+  .choix button:hover { background: var(--fond-doux); }
+  .choix button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  .ligne-tubes { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 6px 0; border-top: 1px solid var(--bord); }
+  .ligne-tubes:first-of-type { border-top: 0; }
+  .ligne-tubes .nom-tubes { flex: 1 1 180px; font-size: .9rem; font-weight: 600; }
   .note-modif { font-size: .85rem; color: var(--orange); margin: 0 0 6px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 </style>
 </head>
@@ -173,7 +185,16 @@
           <label><input type="checkbox" id="opt-conseils" checked> Afficher les conseils détaillés des pathologies choisies</label>
           <label><input type="checkbox" id="opt-exception" checked> Séparer les médicaments d'exception dans un second bloc</label>
         </div>
-        <p class="discret" style="margin:0">Le texte de l'ordonnance peut être modifié directement avant la copie.</p>
+        <div class="reglage">
+          <div class="titre-reglage">Durée de l'ordonnance</div>
+          <div class="choix" id="choix-duree" role="group" aria-label="Durée de l'ordonnance"></div>
+          <p class="discret" style="margin:4px 0 0">12 mois au plus. Le pharmacien délivre par périodes d'un mois au plus (3 mois pour les conditionnements trimestriels). Les durées écrites dans les lignes s'appliquent en priorité.</p>
+        </div>
+        <div class="reglage" id="reglage-tubes" hidden>
+          <div class="titre-reglage">Dermocorticoïdes : nombre de tubes pour toute la durée</div>
+          <div id="choix-tubes"></div>
+        </div>
+        <p class="discret" style="margin:8px 0 0">Le texte de l'ordonnance peut être modifié directement avant la copie.</p>
         <div id="sortie"></div>
         <div class="rangee" style="margin-top:6px">
           <button class="bouton" id="effacer">Tout effacer</button>
@@ -215,6 +236,12 @@ const MENTION_HORS_AMM = "Prescription hors autorisation de mise sur le marché"
 const FAMILLE_CONSEILS = 8;
 const TITRE_CONSEILS = "Conseils :";
 const PREFIXE_CONSIGNES = "Précautions : ";
+// Durée globale de l'ordonnance. Code de la santé publique : prescription de 12 mois au plus
+// pour les listes I et II, délivrance par périodes d'un mois au plus (3 mois pour les
+// conditionnements trimestriels).
+const DUREES_ORDONNANCE = [1, 3, 6, 12];
+const NOMBRES_CONDITIONNEMENTS = [1, 2, 3, 4, 5];
+const FAMILLE_DERMOCORTICOIDES = 1;
 
 function normaliser(s) {
   return String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
@@ -355,17 +382,52 @@ function texteMention(l) {
 
 const PUCE = "- ";
 
+function texteDuree(mois) {
+  return mois ? "QSP " + mois + " mois" : "";
+}
+
+// Durée écrite dans une ligne ("pendant 3 mois", "pendant 30 jours, à renouveler 2 fois"...), en jours. null si absente.
+function dureeLigneJours(l) {
+  const m = /pendant (\d+|un|une) (jours?|semaines?|mois|ans?)\b/i.exec(l.ligne || "");
+  if (!m) return null;
+  const n = /^\d+$/.test(m[1]) ? Number(m[1]) : 1;
+  const u = m[2].toLowerCase();
+  const renouvellements = /renouveler (\d+) fois/i.exec(l.ligne || "");
+  return n * (u.startsWith("jour") ? 1 : u.startsWith("semaine") ? 7 : u === "mois" ? 30 : 365)
+    * (renouvellements ? Number(renouvellements[1]) + 1 : 1);
+}
+
+function estDermocorticoide(l) {
+  return numeroFamille(l.famille) === FAMILLE_DERMOCORTICOIDES;
+}
+
+// Unité de conditionnement d'un topique, d'après la forme écrite dans la ligne.
+function uniteConditionnement(l) {
+  const t = normaliser(l.ligne);
+  if (/\b(emplatre|pansement)/.test(t)) return { s: "boîte", p: "boîtes" };
+  if (/\b(lotion|shampooing|mousse|solution)\b/.test(t)) return { s: "flacon", p: "flacons" };
+  return { s: "tube", p: "tubes" };
+}
+
+function texteConditionnements(l, n) {
+  if (!(n > 0)) return "";
+  const u = uniteConditionnement(l);
+  return n + " " + (n >= 2 ? u.p : u.s);
+}
+
 // Chaque médicament est précédé d'un tiret simple ; les mentions restent sans tiret.
 function rendreBloc(liste, poids, options) {
   const sortie = [];
   liste.forEach((l, i) => {
-    sortie.push(PUCE + genererTexteLigne(l, calculerDose(l, poids)));
+    const quantite = options.tubes && estDermocorticoide(l) ? texteConditionnements(l, options.tubes[l.id]) : "";
+    sortie.push(PUCE + genererTexteLigne(l, calculerDose(l, poids)) + (quantite ? " (" + quantite + ")" : ""));
     const mention = texteMention(l);
     if (options.mentions && mention) sortie.push(mention);
     if (options.consignes && l.consignes) sortie.push(PREFIXE_CONSIGNES + l.consignes);
     const suivante = liste[i + 1];
     if (l.magistrale && !(suivante && suivante.magistrale)) sortie.push(MENTION_PMR);
   });
+  if (sortie.length && options.duree) sortie.push(texteDuree(options.duree));
   return sortie.join("\n");
 }
 
@@ -488,6 +550,24 @@ function construireOrdonnance(selection, poids, options) {
     ajouter("attention", `Précautions de prise désactivées, à transmettre autrement pour : ${listeNoms(sansConsignes)}.`);
   }
 
+  // Durée globale de l'ordonnance
+  if (options.duree) {
+    const jours = options.duree * 30;
+    const plusLongues = medicaments.filter((l) => dureeLigneJours(l) > jours);
+    if (plusLongues.length) {
+      ajouter("attention", `Durée écrite dans la ligne supérieure à la durée de l'ordonnance (${texteDuree(options.duree)}) : ${listeNoms(plusLongues)}.`);
+    }
+    if (secu.length) {
+      ajouter("attention", `Stupéfiants : durée maximale de 7 à 28 jours selon la molécule, non renouvelable ; la durée globale ne s'applique pas à : ${listeNoms(secu)}.`);
+    }
+    const isotretinoine = medicaments.filter((l) => composants(l.molecule).includes("isotretinoine"));
+    if (isotretinoine.length && options.duree > 1) {
+      ajouter("attention", `Isotrétinoïne chez la patiente en âge de procréer : prescription limitée à 1 mois (délivrance dans les 7 jours, test de grossesse mensuel) : ${listeNoms(isotretinoine)}.`);
+    }
+  }
+  const sansQuantite = options.tubes ? medicaments.filter((l) => estDermocorticoide(l) && !(options.tubes[l.id] > 0)) : [];
+  if (sansQuantite.length) ajouter("info", `Nombre de tubes non précisé : ${listeNoms(sansQuantite)}.`);
+
   const aValider = triees.filter((l) => l.statut !== "Validée");
   if (aValider.length) ajouter("info", `${aValider.length} ligne(s) non encore validée(s) dans la base.`);
 
@@ -609,6 +689,8 @@ function construireConseilsDetailles(pathologiesChoisies, index) {
     editions: {}, // texte modifié à la main, par bloc : { texte, base }
     liees: new Map(), // lignes à cocher ensemble (symétrique)
     nomsParId: new Map(),
+    duree: null, // durée globale en mois (null : non précisée)
+    tubes: {}, // id de dermocorticoïde -> nombre de tubes (ou flacons, boîtes)
   };
 
   const $ = (id) => document.getElementById(id);
@@ -814,8 +896,33 @@ function construireConseilsDetailles(pathologiesChoisies, index) {
     }
   }
 
+  // Groupe de boutons à choix unique. valeurs : [[valeur, libellé], ...]
+  function groupeChoix(valeurs, actuelle, surChoix, etiquette) {
+    return el("div", { class: "choix", role: "group", "aria-label": etiquette }, valeurs.map(([v, libelle]) =>
+      el("button", { type: "button", "aria-pressed": String(v === actuelle), text: libelle, onclick: () => surChoix(v) })));
+  }
+
+  function rendreReglages(selection) {
+    $("choix-duree").replaceWith(Object.assign(groupeChoix(
+      [[null, "Non précisée"]].concat(DUREES_ORDONNANCE.map((m) => [m, m + " mois"])),
+      etat.duree, (v) => { etat.duree = v; rendreOrdonnance(); }, "Durée de l'ordonnance"), { id: "choix-duree" }));
+    const dc = selection.filter(estDermocorticoide).sort(comparerLignes);
+    for (const id of Object.keys(etat.tubes)) if (!etat.selection.has(id)) delete etat.tubes[id];
+    $("reglage-tubes").hidden = dc.length === 0;
+    $("choix-tubes").replaceChildren(...dc.map((l) => {
+      const u = uniteConditionnement(l);
+      return el("div", { class: "ligne-tubes" }, [
+        el("span", { class: "nom-tubes", text: l.nom }),
+        groupeChoix([[null, "?"]].concat(NOMBRES_CONDITIONNEMENTS.map((n) => [n, n + " " + (n >= 2 ? u.p : u.s)])),
+          etat.tubes[l.id] || null, (v) => { if (v) etat.tubes[l.id] = v; else delete etat.tubes[l.id]; rendreOrdonnance(); },
+          "Nombre de " + u.p + " pour " + l.nom),
+      ]);
+    }));
+  }
+
   function rendreOrdonnance() {
     const selection = [...etat.selection].map(([id, p]) => etat.parId.get(id) ? avecContexte(etat.parId.get(id), p) : null).filter(Boolean);
+    rendreReglages(selection);
     const brut = poidsCourant();
     const poids = brut === -1 ? NaN : brut;
     const res = construireOrdonnance(selection, poids, {
@@ -823,6 +930,8 @@ function construireConseilsDetailles(pathologiesChoisies, index) {
       separerExceptions: $("opt-exception").checked,
       consignes: $("opt-consignes").checked,
       nomsParId: etat.nomsParId,
+      duree: etat.duree,
+      tubes: etat.tubes,
     });
     const sortie = $("sortie");
     if (!res.texteException) delete etat.editions.exception;
@@ -914,6 +1023,7 @@ function construireConseilsDetailles(pathologiesChoisies, index) {
   $("opt-conseils").addEventListener("change", rendreOrdonnance);
   $("effacer").addEventListener("click", () => {
     etat.selection.clear(); etat.pathologiesChoisies = []; etat.individuelles = []; etat.editions = {};
+    etat.duree = null; etat.tubes = {};
     rendre();
   });
 

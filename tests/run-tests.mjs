@@ -15,7 +15,7 @@ assert.ok(debut > 0 && fin > debut, "Marqueurs LOGIQUE DEBUT / FIN introuvables 
 const code = html.slice(debut, fin);
 const ctx = {};
 vm.createContext(ctx);
-vm.runInContext(code + "\n;globalThis.__ = { MENTION_PMR, calculerDose, genererTexteLigne, construireOrdonnance, comparerLignes, formatMg, lirePoids, descriptionCalcul, filtrerAge, ammDansContexte, TITRE_CONSEILS, MENTION_HORS_AMM, indexPathologies, rechercherPathologies, memeNom, indexLiees, construireConseilsDetailles, PREFIXE_CONSIGNES };", ctx);
+vm.runInContext(code + "\n;globalThis.__ = { texteDuree, dureeLigneJours, MENTION_PMR, calculerDose, genererTexteLigne, construireOrdonnance, comparerLignes, formatMg, lirePoids, descriptionCalcul, filtrerAge, ammDansContexte, TITRE_CONSEILS, MENTION_HORS_AMM, indexPathologies, rechercherPathologies, memeNom, indexLiees, construireConseilsDetailles, PREFIXE_CONSIGNES };", ctx);
 const M = ctx.__;
 
 const fixture = JSON.parse(await readFile(new URL("tests/fixture.json", racine), "utf8")).lignes;
@@ -197,6 +197,59 @@ test("AMM selon l'indication sans indications renseignées : à vérifier", () =
 test("Sans pathologie choisie (ajout individuel) : pas de mention ajoutée", () => {
   const r = M.construireOrdonnance([L("gel-indication")], null);
   assert.equal(r.texte.split("\n").length, 1);
+});
+
+// ---------- Durée de l'ordonnance et nombre de tubes ----------
+test("Durée globale : QSP placé après les médicaments, avant les conseils", () => {
+  const r = M.construireOrdonnance([L("nerisone-corps"), L("conseil-toilette")], null, { duree: 3 });
+  const lignes = r.texte.split("\n");
+  assert.equal(lignes[1], "QSP 3 mois");
+  assert.equal(lignes[3], M.TITRE_CONSEILS);
+});
+test("Durée globale : aussi dans le bloc des médicaments d'exception", () => {
+  const r = M.construireOrdonnance([L("dupixent"), L("nerisone-corps")], null, { duree: 6 });
+  assert.match(r.texteException, /\nQSP 6 mois$/);
+  assert.match(r.texte, /\nQSP 6 mois$/);
+});
+test("Durée non précisée : aucune ligne QSP", () => {
+  const r = M.construireOrdonnance([L("nerisone-corps")], null);
+  assert.ok(!/QSP/.test(r.texte));
+});
+test("Durée lue dans le texte de la ligne", () => {
+  assert.equal(M.dureeLigneJours(L("protopic")), 120);
+  assert.equal(M.dureeLigneJours(L("enbrel")), 365);
+  assert.equal(M.dureeLigneJours(L("doliprane")), null);
+  const renouvelee = Object.assign({}, L("pmr"), { ligne: "Préparation : 1 application par jour pendant 30 jours, à renouveler 5 fois" });
+  assert.equal(M.dureeLigneJours(renouvelee), 180);
+});
+test("Ligne plus longue que la durée de l'ordonnance : alerte", () => {
+  const r = M.construireOrdonnance([L("protopic")], null, { duree: 3 });
+  assert.ok(r.alertes.some((a) => /Durée écrite dans la ligne supérieure .*Protopic/.test(a.texte)));
+  const r2 = M.construireOrdonnance([L("protopic")], null, { duree: 6 });
+  assert.ok(!r2.alertes.some((a) => /Durée écrite dans la ligne/.test(a.texte)));
+});
+test("Stupéfiants : la durée globale ne s'applique pas", () => {
+  const r = M.construireOrdonnance([L("morphine")], 15, { duree: 3 });
+  assert.ok(r.alertes.some((a) => /Stupéfiants : durée maximale de 7 à 28 jours/.test(a.texte)));
+});
+test("Isotrétinoïne : alerte au-delà de 1 mois", () => {
+  assert.ok(M.construireOrdonnance([L("isotretinoine")], null, { duree: 3 }).alertes.some((a) => /Isotrétinoïne .* limitée à 1 mois/.test(a.texte)));
+  assert.ok(!M.construireOrdonnance([L("isotretinoine")], null, { duree: 1 }).alertes.some((a) => /Isotrétinoïne/.test(a.texte)));
+});
+test("Dermocorticoïdes : nombre de tubes accordé ajouté en fin de ligne", () => {
+  const un = M.construireOrdonnance([L("nerisone-corps")], null, { tubes: { "nerisone-corps": 1 } });
+  assert.match(un.texte, /pendant 7 jours \(1 tube\)$/);
+  const deux = M.construireOrdonnance([L("nerisone-corps")], null, { tubes: { "nerisone-corps": 2 } });
+  assert.match(deux.texte, /\(2 tubes\)$/);
+});
+test("Dermocorticoïde en lotion : flacons", () => {
+  const r = M.construireOrdonnance([L("diprosone-lotion")], null, { tubes: { "diprosone-lotion": 3 } });
+  assert.match(r.texte, /\(3 flacons\)$/);
+});
+test("Nombre de tubes : ignoré hors dermocorticoïdes, signalé si absent", () => {
+  const r = M.construireOrdonnance([L("mupirocine"), L("locapred-corps")], null, { tubes: { mupirocine: 2 } });
+  assert.ok(!/tube/.test(r.texte));
+  assert.ok(r.alertes.some((a) => /Nombre de tubes non précisé : Locapred/.test(a.texte)));
 });
 
 // ---------- Alertes ----------
