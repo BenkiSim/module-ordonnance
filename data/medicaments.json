@@ -1,5 +1,5 @@
 {
-  "genere": "2026-11-26T20:01:42.179Z",
+  "genere": "2026-12-01T19:14:05.680Z",
   "source": "Notion, bases Médicaments et Pathologies",
   "pathologies": [
     {
@@ -4270,19 +4270,19 @@
     },
     {
       "id": "42319207651b81efb01edbdb79bdc233",
-      "nom": "Cibinqo 200 mg",
-      "ligne": "Cibinqo (abrocitinib) comprimé 200 mg : 1 comprimé (200 mg) par prise, 1 fois par jour, au long cours jusqu'à réévaluation",
+      "nom": "Cibinqo 200 mg, adolescent, si réponse insuffisante",
+      "ligne": "Cibinqo (abrocitinib) comprimé pelliculé 200 mg : 1 comprimé (200 mg) par prise, 1 fois par jour, au long cours jusqu'à réévaluation",
       "molecule": "abrocitinib",
       "famille": "6. Traitements systémiques",
       "zone": null,
       "puissance": null,
-      "situation": "Complication ou forme active",
+      "situation": "Alternative",
       "magistrale": false,
       "ages": [
         "Adolescent"
       ],
       "statut": "À valider",
-      "aVerifier": "Dose adulte de la source. Dose de début chez l'adolescent à vérifier dans le RCP avant toute prescription. Arrêt si fièvre ou infection.",
+      "aVerifier": "Source : Images en Dermatologie, vol. XIX n° 5, 2026, tableau I. De 25 à 58 kg : 200 mg seulement en cas d'inefficacité après 24 semaines à 100 mg. 59 kg et plus : 100 à 200 mg. Réduire à 100 mg, voire 50 mg, en cas d'interaction médicamenteuse ou d'insuffisance rénale.",
       "doseMgKg": null,
       "prises": null,
       "concentration": null,
@@ -4290,16 +4290,16 @@
       "doseMax": null,
       "arrondi": null,
       "statutAMM": "AMM",
-      "remboursement": "À vérifier",
+      "remboursement": "Remboursement sous conditions",
       "conditions": [
         "Ordonnance de médicament d exception",
         "Prescription initiale hospitalière",
-        "Conditions à vérifier"
+        "Réservé à certains spécialistes"
       ],
       "mention": null,
-      "consignes": null,
+      "consignes": "Consulter en cas de fièvre ou d'infection. Acné possible. Contraception efficace chez l'adolescente. Signaler le traitement avant toute vaccination.",
       "liees": [],
-      "ageAMM": null,
+      "ageAMM": "dès 12 ans",
       "indicationsAMM": [],
       "pathologies": [
         "Dermatite atopique"
@@ -6730,7 +6730,7 @@
         "Enfant"
       ],
       "statut": "À valider",
-      "aVerifier": "Erreur de la source pour la tranche 15 à 30 kg (texte tronqué « 15 à 80 kg : 6 cp », copié d'un barème d'ivermectine) : ligne non créée, dose à vérifier dans le RCP.",
+      "aVerifier": "6 mois à 5 ans, 5 à 15 kg (Images en Dermatologie 2026, tableau I). Tranche 15 à 30 kg : ligne séparée.",
       "doseMgKg": null,
       "prises": null,
       "concentration": null,
@@ -6747,7 +6747,7 @@
       "mention": null,
       "consignes": "Conjonctivite possible : consulter en cas d'yeux rouges ou douloureux. Conserver au réfrigérateur et sortir la seringue ou le stylo 30 à 45 minutes avant l'injection. Signaler le traitement avant toute vaccination.",
       "liees": [],
-      "ageAMM": null,
+      "ageAMM": "dès 6 mois",
       "indicationsAMM": [],
       "pathologies": [
         "Dermatite atopique"
@@ -6785,7 +6785,7 @@
       "mention": null,
       "consignes": "Conjonctivite possible : consulter en cas d'yeux rouges ou douloureux. Conserver au réfrigérateur et sortir la seringue ou le stylo 30 à 45 minutes avant l'injection. Signaler le traitement avant toute vaccination.",
       "liees": [],
-      "ageAMM": null,
+      "ageAMM": "dès 6 mois",
       "indicationsAMM": [],
       "pathologies": [
         "Dermatite atopique"
@@ -6822,7 +6822,7 @@
       "mention": null,
       "consignes": "Conjonctivite possible : consulter en cas d'yeux rouges ou douloureux. Conserver au réfrigérateur et sortir la seringue ou le stylo 30 à 45 minutes avant l'injection. Signaler le traitement avant toute vaccination.",
       "liees": [],
-      "ageAMM": null,
+      "ageAMM": "dès 6 mois",
       "indicationsAMM": [],
       "pathologies": [
         "Dermatite atopique"
@@ -6859,7 +6859,7 @@
       "mention": null,
       "consignes": "Conjonctivite possible : consulter en cas d'yeux rouges ou douloureux. Conserver au réfrigérateur et sortir la seringue ou le stylo 30 à 45 minutes avant l'injection. Signaler le traitement avant toute vaccination.",
       "liees": [],
-      "ageAMM": null,
+      "ageAMM": "dès 6 mois",
       "indicationsAMM": [],
       "pathologies": [
         "Dermatite atopique"
@@ -9817,8 +9817,8 @@
     },
     {
       "id": "42319207651b819a9a6afe9c5d491d29",
-      "nom": "Olumiant 4 mg",
-      "ligne": "Olumiant (baricitinib) comprimé 4 mg : 1 comprimé (4 mg) par prise, 1 fois par jour, au long cours jusqu'à réévaluation",
+      "nom": "Olumiant 4 mg, 30 kg et plus",
+      "ligne": "Olumiant (baricitinib) comprimé pelliculé 4 mg : 1 comprimé (4 mg) par prise, 1 fois par jour, au long cours jusqu'à réévaluation",
       "molecule": "baricitinib",
       "famille": "6. Traitements systémiques",
       "zone": null,
@@ -9826,27 +9826,31 @@
       "situation": "Complication ou forme active",
       "magistrale": false,
       "ages": [
+        "Enfant",
         "Adolescent"
       ],
       "statut": "À valider",
-      "aVerifier": "Dose adulte de la source. AMM et dose chez l'enfant et l'adolescent à vérifier (dose de 2 mg également citée). Prescription initiale hospitalière, ordonnance d'exception. Arrêt si fièvre ou infection.",
+      "aVerifier": "Source : Images en Dermatologie, vol. XIX n° 5, 2026, tableau I : 10 à 29 kg : 2 mg par jour ; 30 kg et plus : 4 mg par jour ; AMM dans la DA dès 2 ans. Pelade : non couverte par l'AMM pédiatrique (AMM pelade chez l'adulte), à confirmer dans le RCP.",
       "doseMgKg": null,
       "prises": null,
       "concentration": null,
       "dosageUnitaire": null,
       "doseMax": null,
       "arrondi": null,
-      "statutAMM": "À vérifier",
-      "remboursement": "À vérifier",
+      "statutAMM": "AMM selon l indication",
+      "remboursement": "Remboursement sous conditions",
       "conditions": [
         "Ordonnance de médicament d exception",
-        "Prescription initiale hospitalière"
+        "Prescription initiale hospitalière",
+        "Réservé à certains spécialistes"
       ],
       "mention": null,
-      "consignes": null,
+      "consignes": "Consulter en cas de fièvre ou d'infection. Acné possible. Contraception efficace chez l'adolescente. Signaler le traitement avant toute vaccination.",
       "liees": [],
-      "ageAMM": null,
-      "indicationsAMM": [],
+      "ageAMM": "dès 2 ans",
+      "indicationsAMM": [
+        "Dermatite atopique"
+      ],
       "pathologies": [
         "Dermatite atopique",
         "Pelade"
@@ -10920,7 +10924,7 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": "Appliquer en couche mince sur les lésions puis se laver les mains. Sensation de brûlure ou de chaleur fréquente les premiers jours, qui s'atténue habituellement. Éviter le soleil et les UV, protection solaire. Ne pas appliquer sur une lésion infectée (bouton de fièvre, impétigo).",
       "liees": [],
-      "ageAMM": null,
+      "ageAMM": "dès 2 ans",
       "indicationsAMM": [],
       "pathologies": [
         "Lichen nitidus",
@@ -10960,7 +10964,7 @@
       "mention": "Prescription au titre d un accès compassionnel en dehors du cadre d une autorisation de mise sur le marché",
       "consignes": "Appliquer en couche mince sur les lésions puis se laver les mains. Sensation de brûlure ou de chaleur fréquente les premiers jours, qui s'atténue habituellement. Éviter le soleil et les UV, protection solaire. Ne pas appliquer sur une lésion infectée (bouton de fièvre, impétigo).",
       "liees": [],
-      "ageAMM": null,
+      "ageAMM": "dès 2 ans",
       "indicationsAMM": [],
       "pathologies": [
         "Vitiligo"
@@ -10996,7 +11000,7 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": "Appliquer en couche mince sur les lésions puis se laver les mains. Sensation de brûlure ou de chaleur fréquente les premiers jours, qui s'atténue habituellement. Éviter le soleil et les UV, protection solaire. Ne pas appliquer sur une lésion infectée (bouton de fièvre, impétigo).",
       "liees": [],
-      "ageAMM": null,
+      "ageAMM": "dès 2 ans",
       "indicationsAMM": [],
       "pathologies": [
         "Dermite péri-orale"
@@ -11032,7 +11036,7 @@
       "mention": "NR",
       "consignes": "Appliquer en couche mince sur les lésions puis se laver les mains. Sensation de brûlure ou de chaleur fréquente les premiers jours, qui s'atténue habituellement. Éviter le soleil et les UV, protection solaire. Ne pas appliquer sur une lésion infectée (bouton de fièvre, impétigo).",
       "liees": [],
-      "ageAMM": null,
+      "ageAMM": "dès 2 ans",
       "indicationsAMM": [],
       "pathologies": [
         "Dermatite atopique"
@@ -11068,7 +11072,7 @@
       "mention": "Prescription au titre d un accès compassionnel en dehors du cadre d une autorisation de mise sur le marché",
       "consignes": "Appliquer en couche mince sur les lésions puis se laver les mains. Sensation de brûlure ou de chaleur fréquente les premiers jours, qui s'atténue habituellement. Éviter le soleil et les UV, protection solaire. Ne pas appliquer sur une lésion infectée (bouton de fièvre, impétigo).",
       "liees": [],
-      "ageAMM": null,
+      "ageAMM": "dès 2 ans",
       "indicationsAMM": [],
       "pathologies": [
         "Vitiligo"
@@ -11103,7 +11107,7 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": "Appliquer en couche mince sur les lésions puis se laver les mains. Sensation de brûlure ou de chaleur fréquente les premiers jours, qui s'atténue habituellement. Éviter le soleil et les UV, protection solaire. Ne pas appliquer sur une lésion infectée (bouton de fièvre, impétigo).",
       "liees": [],
-      "ageAMM": null,
+      "ageAMM": "dès 16 ans",
       "indicationsAMM": [],
       "pathologies": [
         "Lichen nitidus",
@@ -11144,7 +11148,7 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": "Appliquer en couche mince sur les lésions puis se laver les mains. Sensation de brûlure ou de chaleur fréquente les premiers jours, qui s'atténue habituellement. Éviter le soleil et les UV, protection solaire. Ne pas appliquer sur une lésion infectée (bouton de fièvre, impétigo).",
       "liees": [],
-      "ageAMM": null,
+      "ageAMM": "dès 16 ans",
       "indicationsAMM": [],
       "pathologies": [
         "Lichen plan"
@@ -11179,7 +11183,7 @@
       "mention": "Prescription au titre d un accès compassionnel en dehors du cadre d une autorisation de mise sur le marché",
       "consignes": "Appliquer en couche mince sur les lésions puis se laver les mains. Sensation de brûlure ou de chaleur fréquente les premiers jours, qui s'atténue habituellement. Éviter le soleil et les UV, protection solaire. Ne pas appliquer sur une lésion infectée (bouton de fièvre, impétigo).",
       "liees": [],
-      "ageAMM": null,
+      "ageAMM": "dès 16 ans",
       "indicationsAMM": [],
       "pathologies": [
         "Vitiligo"
@@ -11214,7 +11218,7 @@
       "mention": "Prescription au titre d un accès compassionnel en dehors du cadre d une autorisation de mise sur le marché",
       "consignes": "Appliquer en couche mince sur les lésions puis se laver les mains. Sensation de brûlure ou de chaleur fréquente les premiers jours, qui s'atténue habituellement. Éviter le soleil et les UV, protection solaire. Ne pas appliquer sur une lésion infectée (bouton de fièvre, impétigo).",
       "liees": [],
-      "ageAMM": null,
+      "ageAMM": "dès 16 ans",
       "indicationsAMM": [],
       "pathologies": [
         "Vitiligo"
@@ -11258,8 +11262,8 @@
     },
     {
       "id": "42319207651b811e8229c6d15e383a6f",
-      "nom": "Rinvoq 15 mg",
-      "ligne": "Rinvoq (upadacitinib) comprimé 15 mg : 1 comprimé (15 mg) par prise, 1 fois par jour pendant 2 mois",
+      "nom": "Rinvoq 15 mg, adolescent de 30 kg et plus",
+      "ligne": "Rinvoq (upadacitinib) comprimé à libération prolongée 15 mg : 1 comprimé (15 mg) par prise, 1 fois par jour pendant 2 mois",
       "molecule": "upadacitinib",
       "famille": "6. Traitements systémiques",
       "zone": null,
@@ -11270,7 +11274,7 @@
         "Adolescent"
       ],
       "statut": "À valider",
-      "aVerifier": "Dès 12 ans (page Notion Dermatite atopique). Ordonnance d'exception, prescription initiale hospitalière. Éviter le pamplemousse. Pelade : hors AMM (30 mg chez l'adulte).",
+      "aVerifier": "Dès 12 ans, 30 kg et plus. Seul le 15 mg a l'AMM dans la DA de l'adolescent (Images en Dermatologie 2026, tableau I). Conditions de remboursement non précisées par cette source. Durée de 2 mois d'origine antérieure, à confirmer. Éviter le pamplemousse. Pelade : hors AMM (30 mg chez l'adulte).",
       "doseMgKg": null,
       "prises": null,
       "concentration": null,
@@ -11281,12 +11285,13 @@
       "remboursement": "Remboursement sous conditions",
       "conditions": [
         "Ordonnance de médicament d exception",
-        "Prescription initiale hospitalière"
+        "Prescription initiale hospitalière",
+        "Réservé à certains spécialistes"
       ],
       "mention": null,
-      "consignes": null,
+      "consignes": "Consulter en cas de fièvre ou d'infection. Acné possible. Contraception efficace chez l'adolescente. Signaler le traitement avant toute vaccination.",
       "liees": [],
-      "ageAMM": null,
+      "ageAMM": "dès 12 ans",
       "indicationsAMM": [],
       "pathologies": [
         "Dermatite atopique"
