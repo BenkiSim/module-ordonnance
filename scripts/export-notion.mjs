@@ -11,6 +11,8 @@ import { fileURLToPath } from "node:url";
 
 const ID_SOURCE = process.env.NOTION_DATA_SOURCE_ID || "42319207-651b-81d8-bb4a-000b186ddb80";
 const ID_PATHOLOGIES = process.env.NOTION_PATHOLOGIES_ID || "42419207-651b-8177-a31b-000b098f9895";
+const ID_PACKS = process.env.NOTION_PACKS_ID || "42d19207-651b-81ae-8d95-000b8781e44c";
+const ID_EXAMENS = process.env.NOTION_EXAMENS_ID || "42d19207-651b-81a0-af35-000bfbc72cdb";
 const VERSION_API = "2025-09-03";
 const RACINE = fileURLToPath(new URL("..", import.meta.url));
 const SORTIE = RACINE + "data/medicaments.json";
@@ -105,6 +107,34 @@ export function convertirPathologie(page) {
     categories: valeur(p["Catégories"]) || [],
     sousCategorie: valeur(p["Sous-catégorie"]),
     conseilsDetailles: texteMultiligne(valeur(p["Conseils détaillés"])),
+  };
+}
+
+const nomsPathologies = (prop, nomsParId) =>
+  (valeur(prop) || []).map((id) => (nomsParId ? nomsParId.get(sansTirets(id)) : null)).filter(Boolean);
+
+// Base Packs : ensemble de lignes à cocher en un clic, par pathologie et par stade.
+export function convertirPack(page, nomsParId) {
+  const p = page.properties || {};
+  const nom = valeur(p["Nom"]);
+  const lignes = valeur(p["Lignes"]) || [];
+  if (!nom || !lignes.length) return null;
+  return {
+    id: sansTirets(page.id), nom, stade: valeur(p["Stade"]), pathologies: nomsPathologies(p["Pathologie"], nomsParId),
+    lignes, ordre: valeur(p["Ordre"]), statut: valeur(p["Statut"]), notes: valeur(p["Notes"]),
+  };
+}
+
+// Base Examens et soins : une ligne d'ordonnance de biologie, d'imagerie ou de soins infirmiers.
+export function convertirExamen(page, nomsParId) {
+  const p = page.properties || {};
+  const nom = valeur(p["Nom"]);
+  const ligne = valeur(p["Ligne d'ordonnance"]);
+  if (!nom || !ligne || /\[[^\]]+\]/.test(ligne)) return null;
+  return {
+    id: sansTirets(page.id), nom, type: valeur(p["Type"]) || "Autre examen", ligne,
+    pathologies: nomsPathologies(p["Pathologies"], nomsParId), medicaments: valeur(p["Médicaments liés"]) || [],
+    situation: valeur(p["Situation"]), statut: valeur(p["Statut"]), aVerifier: valeur(p["À vérifier"]), ordre: valeur(p["Ordre"]),
   };
 }
 
@@ -239,21 +269,39 @@ async function principal() {
 
   for (const a of controler(lignes)) console.warn("Avertissement :", a);
 
+  // Packs et examens : facultatifs (intégration éventuellement non connectée à ces bases).
+  const lireFacultatif = async (id, conv, nom) => {
+    try {
+      const res = (await interroger(jeton, id)).filter((pg) => !pg.in_trash && !pg.archived)
+        .map((pg) => conv(pg, nomsParId)).filter(Boolean)
+        .sort((a, b) => (a.ordre ?? 999) - (b.ordre ?? 999) || a.nom.localeCompare(b.nom, "fr"));
+      console.log(`${res.length} ${nom} lus.`);
+      return res;
+    } catch (e) {
+      console.warn(`Avertissement : base ${nom} illisible (connecter l'intégration à cette base).`, e.message);
+      return null;
+    }
+  };
+
   let ancien = null;
   try {
     ancien = JSON.parse(await readFile(SORTIE, "utf8"));
   } catch {
     /* premier export */
   }
+  const packs = (await lireFacultatif(ID_PACKS, convertirPack, "packs")) ?? (ancien && ancien.packs) ?? [];
+  const examens = (await lireFacultatif(ID_EXAMENS, convertirExamen, "examens et soins")) ?? (ancien && ancien.examens) ?? [];
   if (ancien && !ancien.echantillon && JSON.stringify(ancien.lignes) === JSON.stringify(lignes)
-    && JSON.stringify(ancien.pathologies || []) === JSON.stringify(pathologies)) {
+    && JSON.stringify(ancien.pathologies || []) === JSON.stringify(pathologies)
+    && JSON.stringify(ancien.packs || []) === JSON.stringify(packs)
+    && JSON.stringify(ancien.examens || []) === JSON.stringify(examens)) {
     console.log(`Aucun changement (${lignes.length} lignes).`);
     return;
   }
-  const sortie = { genere: new Date().toISOString(), source: "Notion, bases Médicaments et Pathologies", pathologies, lignes };
+  const sortie = { genere: new Date().toISOString(), source: "Notion, bases Médicaments, Pathologies, Packs, Examens et soins", pathologies, packs, examens, lignes };
   await mkdir(dirname(SORTIE), { recursive: true });
   await writeFile(SORTIE, JSON.stringify(sortie, null, 2) + "\n", "utf8");
-  console.log(`${lignes.length} lignes et ${pathologies.length} pathologies exportées vers data/medicaments.json.`);
+  console.log(`${lignes.length} lignes, ${pathologies.length} pathologies, ${packs.length} packs et ${examens.length} examens exportés vers data/medicaments.json.`);
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

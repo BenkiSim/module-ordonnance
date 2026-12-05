@@ -14,6 +14,9 @@ Settings, Pages, Build and deployment, Source : **GitHub Actions**.
 2. Capacités : cocher uniquement "Lire le contenu". Copier le jeton secret.
 3. Dans Notion, ouvrir la base "Médicaments" puis la base "Pathologies" (sous WikiPédiatrie), menu "...", "Connexions", ajouter l'intégration sur chacune. Ne la connecter à aucune autre page.
 
+### 2 bis. Connecter l'intégration aux autres bases
+Dans Notion, menu "...", "Connexions", ajouter la même intégration aux bases "Pathologies", "Packs" et "Examens et soins" (sous WikiPédiatrie).
+
 ### 3. Enregistrer le jeton dans GitHub
 Settings, Secrets and variables, Actions, "New repository secret" : nom `NOTION_TOKEN`, valeur : le jeton. Le jeton n'est écrit nulle part ailleurs.
 

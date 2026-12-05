@@ -5,7 +5,7 @@
 import { readFile } from "node:fs/promises";
 import vm from "node:vm";
 import assert from "node:assert/strict";
-import { convertirPage, convertirPathologie, controler, texteMultiligne } from "../scripts/export-notion.mjs";
+import { convertirPack, convertirExamen, convertirPage, convertirPathologie, controler, texteMultiligne } from "../scripts/export-notion.mjs";
 
 const racine = new URL("..", import.meta.url);
 const html = await readFile(new URL("index.html", racine), "utf8");
@@ -15,7 +15,7 @@ assert.ok(debut > 0 && fin > debut, "Marqueurs LOGIQUE DEBUT / FIN introuvables 
 const code = html.slice(debut, fin);
 const ctx = {};
 vm.createContext(ctx);
-vm.runInContext(code + "\n;globalThis.__ = { fichesConseils, fusionnerEdition, formaterPreparation, texteDuree, dureeLigneJours, MENTION_PMR, calculerDose, genererTexteLigne, construireOrdonnance, comparerLignes, formatMg, lirePoids, descriptionCalcul, filtrerAge, ammDansContexte, TITRE_CONSEILS, MENTION_HORS_AMM, indexPathologies, rechercherPathologies, memeNom, indexLiees, PREFIXE_CONSIGNES };", ctx);
+vm.runInContext(code + "\n;globalThis.__ = { construireExamens, examensProposes, fichesConseils, fusionnerEdition, formaterPreparation, texteDuree, dureeLigneJours, MENTION_PMR, calculerDose, genererTexteLigne, construireOrdonnance, comparerLignes, formatMg, lirePoids, descriptionCalcul, filtrerAge, ammDansContexte, TITRE_CONSEILS, MENTION_HORS_AMM, indexPathologies, rechercherPathologies, memeNom, indexLiees, PREFIXE_CONSIGNES };", ctx);
 const M = ctx.__;
 
 const fixture = JSON.parse(await readFile(new URL("tests/fixture.json", racine), "utf8")).lignes;
@@ -252,6 +252,25 @@ test("Nombre de tubes : ignoré hors dermocorticoïdes, signalé si absent", () 
   assert.ok(r.alertes.some((a) => /Nombre de tubes non précisé : Locapred/.test(a.texte)));
 });
 
+// ---------- Examens et soins ----------
+const EX = [
+  { id: "x1", nom: "Bilan JAK", type: "Biologie", ligne: "NFS", ordre: 2, medicaments: ["m1"] },
+  { id: "x2", nom: "Écho", type: "Imagerie", ligne: "Échographie doppler", ordre: 1, medicaments: [] },
+  { id: "x3", nom: "Bilan lipides", type: "Biologie", ligne: "Bilan lipidique", ordre: 1, medicaments: ["m1", "m2"] },
+  { id: "x4", nom: "IDE", type: "Soins infirmiers", ligne: "Injection", medicaments: ["m2"] },
+];
+test("Examens : un bloc par type, dans l'ordre biologie, imagerie, soins infirmiers", () => {
+  const b = M.construireExamens(EX);
+  assert.deepEqual([...b.map((x) => x.type)], ["Biologie", "Imagerie", "Soins infirmiers"]);
+  assert.equal(b[0].texte, "- Bilan lipidique\n- NFS");
+  assert.equal(b[0].titre, "Ordonnance de biologie");
+});
+test("Examens proposés : liés aux médicaments cochés, pas déjà choisis", () => {
+  const r = M.examensProposes(EX, new Set(["m1"]), new Set(["x3"]));
+  assert.deepEqual([...r.map((x) => x.id)], ["x1"]);
+  assert.equal(M.examensProposes(EX, new Set(), new Set()).length, 0);
+});
+
 // ---------- Alertes ----------
 test("Doublon de molécule signalé (amoxicilline)", () => {
   const r = M.construireOrdonnance([L("clamoxyl"), L("augmentin")], 15);
@@ -458,6 +477,29 @@ test("Export : consignes, lignes liées et conseils détaillés", () => {
   assert.equal(l2.bilan, "NFS.");
   assert.equal(l2.conditionsRemboursement, "DA sévère.");
   assert.equal(texteMultiligne("- a<br />- b\n\n- c "), "- a\n- b\n- c");
+});
+test("Export : pack et examen", () => {
+  const noms = new Map([["aa11", "Acné"]]);
+  const pack = convertirPack({ id: "pk-1", properties: {
+    "Nom": { type: "title", title: [{ plain_text: "Acné légère" }] },
+    "Pathologie": { type: "relation", relation: [{ id: "aa-11" }] },
+    "Lignes": { type: "relation", relation: [{ id: "l-1" }, { id: "l-2" }] },
+    "Ordre": { type: "number", number: 1 },
+    "Statut": { type: "select", select: { name: "À valider" } } } }, noms);
+  assert.deepEqual(pack.pathologies, ["Acné"]);
+  assert.deepEqual(pack.lignes, ["l1", "l2"]);
+  assert.equal(convertirPack({ id: "p", properties: { "Nom": { type: "title", title: [{ plain_text: "Vide" }] } } }, noms), null);
+  const ex = convertirExamen({ id: "ex-1", properties: {
+    "Nom": { type: "title", title: [{ plain_text: "Bilan" }] },
+    "Type": { type: "select", select: { name: "Biologie" } },
+    "Ligne d'ordonnance": { type: "rich_text", rich_text: [{ plain_text: "NFS" }] },
+    "Médicaments liés": { type: "relation", relation: [{ id: "m-1" }] } } }, noms);
+  assert.equal(ex.type, "Biologie");
+  assert.deepEqual(ex.medicaments, ["m1"]);
+  const modele = convertirExamen({ id: "ex-2", properties: {
+    "Nom": { type: "title", title: [{ plain_text: "Modèle" }] },
+    "Ligne d'ordonnance": { type: "rich_text", rich_text: [{ plain_text: "Échographie de [localisation]" }] } } }, noms);
+  assert.equal(modele, null);
 });
 test("Export : modèle non rempli ignoré", () => {
   const modele = structuredClone(pageNotion);

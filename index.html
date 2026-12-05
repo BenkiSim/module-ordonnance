@@ -139,6 +139,9 @@
   .ligne-tubes { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 6px 0; border-top: 1px solid var(--bord); }
   .ligne-tubes:first-of-type { border-top: 0; }
   .ligne-tubes .nom-tubes { flex: 1 1 180px; font-size: .9rem; font-weight: 600; }
+  .packs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0 4px; }
+  .packs .bouton.pack { min-height: 42px; background: var(--accent-doux); border-color: var(--accent-doux); color: var(--accent); }
+  .packs .bouton.pack:hover { border-color: var(--accent); }
   .note-modif { font-size: .85rem; color: var(--orange); margin: 0 0 6px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 </style>
 </head>
@@ -195,12 +198,18 @@
         </div>
         <p class="discret" style="margin:8px 0 0">Le texte de l'ordonnance peut être modifié directement avant la copie.</p>
         <div id="sortie"></div>
+        <div class="reglage" id="examens-proposes" hidden>
+          <div class="titre-reglage">Examens et soins proposés avec les traitements cochés</div>
+          <div class="choix" id="liste-examens-proposes"></div>
+        </div>
         <div class="reglage" id="fiches" hidden>
           <div class="titre-reglage">Fiches conseils à remettre</div>
           <div class="choix" id="liste-fiches"></div>
         </div>
         <div class="rangee" style="margin-top:6px">
           <button class="bouton" id="effacer">Tout effacer</button>
+          <button class="bouton" id="signaler" title="Ouvre le formulaire de signalement (base Corrections) ; les lignes cochées sont copiées pour être collées dans le formulaire">Signaler une erreur</button>
+          <span class="message-copie" id="message-signaler"></span>
         </div>
         <ul class="alertes" id="alertes"></ul>
         <details class="calculs" id="bloc-calculs" hidden>
@@ -736,6 +745,28 @@ function fusionnerEdition(ancienneBase, nouvelleBase, texteModifie) {
   });
   return resultat.join("\n");
 }
+// Examens et soins : un bloc à copier par type (biologie, imagerie, soins infirmiers), chaque
+// examen précédé d'un tiret, dans l'ordre de la base.
+const TYPES_EXAMENS = [
+  ["Biologie", "Ordonnance de biologie"],
+  ["Imagerie", "Ordonnance d'imagerie"],
+  ["Soins infirmiers", "Ordonnance de soins infirmiers"],
+  ["Autre examen", "Autres examens"],
+];
+function construireExamens(examens) {
+  const blocs = [];
+  for (const [type, titre] of TYPES_EXAMENS) {
+    const liste = examens.filter((e) => (TYPES_EXAMENS.some(([t]) => t === e.type) ? e.type : "Autre examen") === type)
+      .sort((a, b) => (a.ordre ?? 999) - (b.ordre ?? 999) || String(a.nom).localeCompare(String(b.nom), "fr"));
+    if (liste.length) blocs.push({ type, titre, texte: liste.map((e) => PUCE + e.ligne).join("\n") });
+  }
+  return blocs;
+}
+
+// Examens rattachés aux médicaments cochés et pas encore sélectionnés.
+function examensProposes(examens, idsMedicaments, idsExamens) {
+  return examens.filter((e) => !idsExamens.has(e.id) && (e.medicaments || []).some((id) => idsMedicaments.has(id)));
+}
 // === LOGIQUE FIN ===
 
 // ---------- Interface ----------
@@ -753,6 +784,9 @@ function fusionnerEdition(ancienneBase, nouvelleBase, texteModifie) {
     editions: {}, // texte modifié à la main, par bloc : { texte, base }
     liees: new Map(), // lignes à cocher ensemble (symétrique)
     nomsParId: new Map(),
+    packs: [],
+    examens: [],
+    examensChoisis: new Set(),
     duree: null, // durée globale en mois (null : non précisée)
     tubes: {}, // id de dermocorticoïde -> nombre de tubes (ou flacons, boîtes)
   };
@@ -788,6 +822,7 @@ function fusionnerEdition(ancienneBase, nouvelleBase, texteModifie) {
     const amm = ammDansContexte(l);
     if (amm) b.push(el("span", { class: "badge " + (amm.aVerifier && amm.statut === "AMM selon l indication" ? "b-orange" : COULEUR_AMM[amm.statut] || "b-gris"), text: amm.libelle }));
     if (l.ageAMM) b.push(el("span", { class: "badge b-bleu", text: /^(dès|à partir|>|≥)/i.test(l.ageAMM) ? "AMM " + l.ageAMM : "Âge AMM : " + l.ageAMM }));
+    else if (!estConseil(l)) b.push(el("span", { class: "badge b-gris", title: "Âge minimal de l'AMM à renseigner dans la base", text: "Âge AMM ?" }));
     return b;
   }
 
@@ -812,6 +847,23 @@ function fusionnerEdition(ancienneBase, nouvelleBase, texteModifie) {
     if (l.statut !== "Validée") b.push(el("span", { class: "badge b-gris", text: "À valider" }));
     if (l.aVerifier) b.push(el("span", { class: "badge long b-orange", text: "À vérifier : " + l.aVerifier }));
     return el("div", { class: "badges" }, b);
+  }
+
+  function examenChoix(e) {
+    const id = "e-" + e.id + "-" + Math.random().toString(36).slice(2, 7);
+    const coche = etat.examensChoisis.has(e.id);
+    const c = el("input", { type: "checkbox", id });
+    c.checked = coche;
+    c.addEventListener("change", () => { if (c.checked) etat.examensChoisis.add(e.id); else etat.examensChoisis.delete(e.id); rendre(); });
+    const badges = el("div", { class: "badges" }, [el("span", { class: "badge b-violet", text: e.type }),
+      e.situation ? el("span", { class: "badge b-gris", text: e.situation }) : null,
+      e.statut !== "Validé" ? el("span", { class: "badge b-gris", text: "À valider" }) : null,
+      e.aVerifier ? el("span", { class: "badge long b-orange", text: "À vérifier : " + e.aVerifier }) : null]);
+    const contenu = etat.compact
+      ? el("div", null, [el("div", { class: "ligne-nom" }, [el("span", { class: "nom", text: e.nom })]),
+        el("div", { class: "bulle", role: "tooltip" }, [el("div", { class: "texte", text: e.ligne }), badges])])
+      : el("div", null, [el("div", { class: "nom", text: e.nom }), el("div", { class: "texte", text: e.ligne }), badges]);
+    return el("label", { class: "ligne-choix" + (coche ? " coche" : ""), for: id }, [c, contenu]);
   }
 
   // contexte : pathologie du bloc où la ligne est affichée (null pour un ajout individuel).
@@ -868,6 +920,15 @@ function fusionnerEdition(ancienneBase, nouvelleBase, texteModifie) {
         } }) : null,
       ]));
       if (info && info.synonymes.length) bloc.append(el("p", { class: "synonymes", text: "Synonymes : " + info.synonymes.join(", ") }));
+      const packs = etat.packs.filter((k) => (k.pathologies || []).some((x) => memeNom(x, p)));
+      if (packs.length) {
+        bloc.append(el("div", { class: "packs" }, [el("span", { class: "titre-reglage", text: "Packs :" })].concat(packs.map((k) =>
+          el("button", { type: "button", class: "bouton petit pack", title: [k.stade, k.notes, k.statut !== "Validé" ? "Pack à valider" : ""].filter(Boolean).join(" ; "),
+            text: k.nom + (k.statut !== "Validé" ? " (à valider)" : ""), onclick: () => {
+              for (const id of k.lignes) if (etat.parId.has(id)) etat.selection.set(id, p);
+              rendre();
+            } })))));
+      }
       if (!toutes.length) bloc.append(el("p", { class: "vide", text: "Aucune ligne de traitement pour cette pathologie pour l'instant (à compléter dans la base Médicaments)." }));
       else if (!lignes.length) bloc.append(el("p", { class: "vide", text: "Aucune ligne pour cette tranche d'âge." }));
       const medicaments = lignes.filter((l) => !estConseil(l));
@@ -882,6 +943,11 @@ function fusionnerEdition(ancienneBase, nouvelleBase, texteModifie) {
       if (conseils.length) {
         bloc.append(el("h3", { text: "Conseils" }));
         conseils.forEach((l) => bloc.append(ligneChoix(l, p)));
+      }
+      const examens = etat.examens.filter((e) => (e.pathologies || []).some((x) => memeNom(x, p)));
+      if (examens.length) {
+        bloc.append(el("h3", { text: "Examens et soins" }));
+        examens.forEach((e) => bloc.append(examenChoix(e)));
       }
       conteneur.append(bloc);
     }
@@ -1028,6 +1094,14 @@ function fusionnerEdition(ancienneBase, nouvelleBase, texteModifie) {
     if (!res.texteException) delete etat.editions.exception;
     sortie.replaceChildren(blocTexte("principal", res.texteException ? "Ordonnance" : null, res.texte));
     if (res.texteException) sortie.append(blocTexte("exception", "Ordonnance de médicament d'exception", res.texteException));
+    const examensSel = etat.examens.filter((e) => etat.examensChoisis.has(e.id));
+    const blocsExamens = construireExamens(examensSel);
+    for (const [type] of TYPES_EXAMENS) if (!blocsExamens.some((b) => b.type === type)) delete etat.editions["examens-" + type];
+    for (const b of blocsExamens) sortie.append(blocTexte("examens-" + b.type, b.titre, b.texte));
+    const proposes = examensProposes(etat.examens, new Set(selection.map((l) => l.id)), etat.examensChoisis);
+    $("examens-proposes").hidden = proposes.length === 0;
+    $("liste-examens-proposes").replaceChildren(...proposes.map((e) => el("button", { type: "button",
+      title: e.ligne, text: "+ " + e.nom, onclick: () => { etat.examensChoisis.add(e.id); rendre(); } })));
     const fiches = fichesConseils(etat.pathologiesChoisies, etat.pathologies);
     $("fiches").hidden = fiches.length === 0;
     $("liste-fiches").replaceChildren(...fiches.map((f) =>
@@ -1114,8 +1188,21 @@ function fusionnerEdition(ancienneBase, nouvelleBase, texteModifie) {
   $("opt-consignes").addEventListener("change", rendreOrdonnance);
   $("effacer").addEventListener("click", () => {
     etat.selection.clear(); etat.pathologiesChoisies = []; etat.individuelles = []; etat.editions = {};
-    etat.duree = null; etat.tubes = {};
+    etat.duree = null; etat.tubes = {}; etat.examensChoisis.clear();
     rendre();
+  });
+
+  // Formulaire de signalement : vue formulaire de la base Notion "Corrections".
+  // Remplacer par le lien public du formulaire une fois partagé depuis Notion.
+  const URL_SIGNALEMENT = "https://www.notion.so/42d19207651b8176857ed5543db2b8d3?v=42d19207651b81dabc21000c627162e6";
+  $("signaler").addEventListener("click", async () => {
+    const noms = [...etat.selection.keys()].map((id) => etat.parId.get(id)).filter(Boolean).map((l) => l.nom);
+    const message = $("message-signaler");
+    if (noms.length) {
+      try { await navigator.clipboard.writeText(noms.join(" ; ")); message.textContent = "Noms des lignes cochées copiés : les coller dans « Ligne concernée »."; }
+      catch (e) { message.textContent = ""; }
+    }
+    window.open(URL_SIGNALEMENT, "_blank", "noopener");
   });
 
   function bandeau(niveau, texte) { $("bandeaux").append(el("div", { class: "bandeau " + niveau, text: texte })); }
@@ -1129,6 +1216,8 @@ function fusionnerEdition(ancienneBase, nouvelleBase, texteModifie) {
       for (const l of etat.lignes) l.liees = Array.from(etat.liees.get(l.id) || []);
       etat.nomsParId = new Map(etat.lignes.map((l) => [l.id, l.nom]));
       etat.pathologies = indexPathologies(etat.lignes, json.pathologies);
+      etat.packs = (json.packs || []).filter((x) => x && x.id && (x.lignes || []).length);
+      etat.examens = (json.examens || []).filter((x) => x && x.id && x.ligne);
       const date = json.genere ? new Date(json.genere).toLocaleString("fr-FR", { dateStyle: "long", timeStyle: "short" }) : "date inconnue";
       $("infos-donnees").textContent = `${etat.lignes.length} lignes, ${etat.pathologies.length} pathologies (${etat.pathologies.filter((x) => x.n > 0).length} avec traitement). Données du ${date}. Aide à la prescription : le prescripteur reste décisionnaire.`;
       if (json.echantillon) bandeau("attention", "Données d'exemple : la synchronisation avec la base Notion n'a pas encore été faite (voir le README du dépôt).");
