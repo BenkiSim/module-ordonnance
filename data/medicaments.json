@@ -1,6 +1,6 @@
 {
-  "genere": "2026-12-05T14:17:47.869Z",
-  "source": "Notion, bases Médicaments et Pathologies",
+  "genere": "2026-12-05T15:06:26.503Z",
+  "source": "Notion, bases Médicaments, Pathologies, Packs, Examens et soins",
   "pathologies": [
     {
       "id": "42419207651b81119abfc913d69e2097",
@@ -3021,6 +3021,261 @@
       ],
       "sousCategorie": "Infections virales",
       "conseilsDetailles": null
+    }
+  ],
+  "packs": [
+    {
+      "id": "42d19207651b81308f7ec3921132594b",
+      "nom": "Acné légère à modérée",
+      "stade": "Acné légère à modérée, rétentionnelle ou mixte",
+      "pathologies": [
+        "Acné"
+      ],
+      "lignes": [
+        "42419207651b811e98d7fbfd8b26faa2",
+        "42419207651b81469b35c9c3115ff126",
+        "42319207651b81f7803beb2f5863a602"
+      ],
+      "ordre": 1,
+      "statut": "À valider",
+      "notes": "Adapalène le soir et peroxyde de benzoyle le matin (lignes liées), photoprotection."
+    },
+    {
+      "id": "42d19207651b81d3bd1ce25632c78633",
+      "nom": "Poussée légère à modérée",
+      "stade": "Poussée légère à modérée",
+      "pathologies": [
+        "Dermatite atopique"
+      ],
+      "lignes": [
+        "42319207651b811fb2a4cb647b0da825",
+        "42319207651b81beaabbebb1e2452ca8",
+        "42319207651b81199a20d40dde01cc8b",
+        "42319207651b814b90aac25bc32e5d34",
+        "42319207651b81f5a79de8b07405e6ce",
+        "42319207651b819e87fcf8457dc72c3e"
+      ],
+      "ordre": 1,
+      "statut": "À valider",
+      "notes": "Traitement de base actuel de la base : dermocorticoïdes en poussée (corps, visage et plis), émollient, conseils."
+    },
+    {
+      "id": "42d19207651b816f9eddcbabc8692f35",
+      "nom": "Acné inflammatoire modérée à sévère",
+      "stade": "Acné inflammatoire modérée à sévère",
+      "pathologies": [
+        "Acné"
+      ],
+      "lignes": [
+        "42319207651b813b8db5cb00576bf813",
+        "42419207651b811e98d7fbfd8b26faa2",
+        "42419207651b81469b35c9c3115ff126",
+        "42319207651b81f7803beb2f5863a602"
+      ],
+      "ordre": 2,
+      "statut": "À valider",
+      "notes": "Doxycycline 3 mois associée au traitement local, jamais seule ; photoprotection (photosensibilisation)."
+    },
+    {
+      "id": "42d19207651b81beac4bce57dabfa064",
+      "nom": "Poussée avec impétiginisation limitée",
+      "stade": "Poussée surinfectée localisée",
+      "pathologies": [
+        "Dermatite atopique"
+      ],
+      "lignes": [
+        "42319207651b811fb2a4cb647b0da825",
+        "42319207651b81beaabbebb1e2452ca8",
+        "42319207651b8184a654ea8d5c408332",
+        "42319207651b81199a20d40dde01cc8b",
+        "42319207651b81f5a79de8b07405e6ce"
+      ],
+      "ordre": 2,
+      "statut": "À valider",
+      "notes": "Pack de poussée plus mupirocine sur les zones impétiginisées."
+    },
+    {
+      "id": "42d19207651b81eabd9ff16bbd382603",
+      "nom": "Acné sévère ou résistante : isotrétinoïne",
+      "stade": "Acné sévère ou résistante à un traitement bien conduit",
+      "pathologies": [
+        "Acné"
+      ],
+      "lignes": [
+        "42319207651b817b89afc62589284f01",
+        "42319207651b81f7803beb2f5863a602"
+      ],
+      "ordre": 3,
+      "statut": "À valider",
+      "notes": "Initiation d'isotrétinoïne. Chez la fille pubère : contraception efficace et test de grossesse (programme de prévention), prescription limitée à 1 mois. Bilan avant traitement : voir Examens et soins."
+    },
+    {
+      "id": "42d19207651b81d98515eacd206132e5",
+      "nom": "Entretien (poussées fréquentes)",
+      "stade": "Entretien proactif",
+      "pathologies": [
+        "Dermatite atopique"
+      ],
+      "lignes": [
+        "42319207651b81bd8ec4f9da362bfdbd",
+        "42319207651b81b3b5e9e2aeef9fd894",
+        "42319207651b81199a20d40dde01cc8b",
+        "42319207651b81f5a79de8b07405e6ce"
+      ],
+      "ordre": 3,
+      "statut": "À valider",
+      "notes": "Dermocorticoïdes 2 jours par semaine sur les zones habituellement atteintes, émollient. Alternative : tacrolimus en entretien (ligne séparée)."
+    }
+  ],
+  "examens": [
+    {
+      "id": "42d19207651b816ab6f2eca106512ded",
+      "nom": "Bilan avant anti-JAK",
+      "type": "Biologie",
+      "ligne": "Prélèvement sanguin : NFS-plaquettes, ASAT, ALAT, gamma-GT, créatininémie, bilan lipidique (cholestérol total, HDL, LDL, triglycérides), sérologies VHB (Ag HBs, Ac anti-HBs, Ac anti-HBc), VHC, VIH et VZV, test QuantiFERON-TB",
+      "pathologies": [
+        "Dermatite atopique"
+      ],
+      "medicaments": [
+        "42d19207651b818691cac4e97bf53cd7",
+        "42319207651b81efb01edbdb79bdc233",
+        "42d19207651b81dfb289dead9020dcdb",
+        "42319207651b819a9a6afe9c5d491d29",
+        "42319207651b811e8229c6d15e383a6f",
+        "42d19207651b81608b6fc345dca6cb97"
+      ],
+      "situation": "Avant traitement",
+      "statut": "À valider",
+      "aVerifier": "Source : Images en Dermatologie 2026, tableau II (NFS, bilan hépatique, rénal et lipidique, sérologies virales, QuantiFERON). Le détail des sérologies (VHB, VHC, VIH, VZV) n'est pas donné par la source : à valider. Statut vaccinal et contraception chez l'adolescente à vérifier en consultation.",
+      "ordre": 1
+    },
+    {
+      "id": "42d19207651b81d0a728c2398bd2a0b5",
+      "nom": "Suivi biologique sous anti-JAK",
+      "type": "Biologie",
+      "ligne": "Prélèvement sanguin : NFS-plaquettes, ASAT, ALAT, bilan lipidique (cholestérol total, HDL, LDL, triglycérides)",
+      "pathologies": [
+        "Dermatite atopique"
+      ],
+      "medicaments": [
+        "42d19207651b818691cac4e97bf53cd7",
+        "42319207651b81efb01edbdb79bdc233",
+        "42d19207651b81dfb289dead9020dcdb",
+        "42319207651b819a9a6afe9c5d491d29",
+        "42319207651b811e8229c6d15e383a6f",
+        "42d19207651b81608b6fc345dca6cb97"
+      ],
+      "situation": "Suivi",
+      "statut": "À valider",
+      "aVerifier": "Source : tableau II (NFS, bilan lipidique et hépatique). Rythme du suivi non précisé par la source : à ajouter (RCP).",
+      "ordre": 2
+    },
+    {
+      "id": "42d19207651b819b8289f372a1494489",
+      "nom": "Bilan avant isotrétinoïne",
+      "type": "Biologie",
+      "ligne": "Prélèvement sanguin à jeun : ASAT, ALAT, cholestérol total, triglycérides",
+      "pathologies": [
+        "Acné"
+      ],
+      "medicaments": [
+        "42319207651b817b89afc62589284f01",
+        "42319207651b815aae01f72186511119",
+        "42319207651b813bb611df628abf022e"
+      ],
+      "situation": "Avant traitement",
+      "statut": "À valider",
+      "aVerifier": "Contrôle habituel avant traitement, après 1 mois puis tous les 3 mois : à confirmer dans le RCP.",
+      "ordre": 3
+    },
+    {
+      "id": "42d19207651b81098b96f3b65a8d5576",
+      "nom": "Test de grossesse avant isotrétinoïne",
+      "type": "Biologie",
+      "ligne": "Dosage plasmatique des bêta-hCG, à réaliser dans les 3 jours précédant la prescription",
+      "pathologies": [
+        "Acné"
+      ],
+      "medicaments": [
+        "42319207651b817b89afc62589284f01",
+        "42319207651b815aae01f72186511119",
+        "42319207651b813bb611df628abf022e"
+      ],
+      "situation": "Avant traitement",
+      "statut": "À valider",
+      "aVerifier": "Fille pubère ou en âge de procréer : test mensuel, puis 1 mois après l'arrêt (programme de prévention de la grossesse). Délai de 3 jours à confirmer dans le RCP.",
+      "ordre": 4
+    },
+    {
+      "id": "42d19207651b8186862ad3e3bade0ea7",
+      "nom": "Échographie doppler d'une lésion vasculaire",
+      "type": "Imagerie",
+      "ligne": "Échographie doppler couleur des parties molles de la lésion cutanée (localisation et taille à préciser)",
+      "pathologies": [
+        "Hémangiome infantile",
+        "Malformation veineuse"
+      ],
+      "medicaments": [],
+      "situation": "Diagnostic",
+      "statut": "À valider",
+      "aVerifier": null,
+      "ordre": 5
+    },
+    {
+      "id": "42d19207651b81c5aa4de7eae49645dc",
+      "nom": "Échographie des parties molles",
+      "type": "Imagerie",
+      "ligne": "Échographie des parties molles de la lésion sous-cutanée (localisation à préciser)",
+      "pathologies": [
+        "Hidradénite suppurée"
+      ],
+      "medicaments": [],
+      "situation": "Diagnostic",
+      "statut": "À valider",
+      "aVerifier": null,
+      "ordre": 6
+    },
+    {
+      "id": "42d19207651b815da03dce4db30aa8f6",
+      "nom": "Injection sous-cutanée de biothérapie par infirmier",
+      "type": "Soins infirmiers",
+      "ligne": "Soins infirmiers à domicile, dimanches et jours fériés compris : injection sous-cutanée du traitement prescrit (stylo ou seringue préremplie), au rythme indiqué sur l'ordonnance médicamenteuse, pendant 3 mois",
+      "pathologies": [
+        "Dermatite atopique",
+        "Psoriasis"
+      ],
+      "medicaments": [
+        "42d19207651b8131a81dd20c0cdf1901",
+        "42319207651b81b2be16e1968535a833",
+        "42319207651b81a2935efa9d71462053",
+        "42319207651b811fa065e98b96446af5",
+        "42319207651b816cae3cdb73be622cf5",
+        "42d19207651b813492d7f64d29472de3",
+        "42d19207651b8176aa27c2ee24476e1c",
+        "42d19207651b81c9a5a6fb71a5b37d48",
+        "42d19207651b814a82a7c937b23f7e03",
+        "42d19207651b8164823cf0291f3271b6",
+        "42d19207651b81f88862c7fa606afccd"
+      ],
+      "situation": "Soins",
+      "statut": "À valider",
+      "aVerifier": "Durée de 3 mois par défaut, à adapter. Formulation à valider.",
+      "ordre": 7
+    },
+    {
+      "id": "42d19207651b8135a545da8893abcb0e",
+      "nom": "Réfection de pansements par infirmier",
+      "type": "Soins infirmiers",
+      "ligne": "Soins infirmiers à domicile, dimanches et jours fériés compris : réfection du pansement (nettoyage au sérum physiologique, interface non adhérente), tous les 2 jours pendant 15 jours",
+      "pathologies": [
+        "Épidermolyse bulleuse héréditaire",
+        "Hidradénite suppurée"
+      ],
+      "medicaments": [],
+      "situation": "Soins",
+      "statut": "À valider",
+      "aVerifier": "Modèle générique : fréquence, durée et type de pansement à adapter.",
+      "ordre": 8
     }
   ],
   "lignes": [
