@@ -1,5 +1,5 @@
 {
-  "genere": "2026-12-01T19:14:05.680Z",
+  "genere": "2026-12-05T14:17:47.869Z",
   "source": "Notion, bases Médicaments et Pathologies",
   "pathologies": [
     {
@@ -3025,6 +3025,82 @@
   ],
   "lignes": [
     {
+      "id": "42d19207651b8176aa27c2ee24476e1c",
+      "nom": "Adtralza, adolescent, entretien toutes les 4 semaines",
+      "ligne": "Adtralza (tralokinumab) 300 mg solution injectable en stylo prérempli : 1 injection sous-cutanée (300 mg) toutes les 4 semaines, au long cours jusqu'à réévaluation",
+      "molecule": "tralokinumab",
+      "famille": "6. Traitements systémiques",
+      "zone": "Sans objet",
+      "puissance": null,
+      "situation": "Entretien",
+      "magistrale": false,
+      "ages": [
+        "Adolescent"
+      ],
+      "statut": "À valider",
+      "aVerifier": "Espacement toutes les 4 semaines selon la réponse clinique (Images en Dermatologie 2026, tableau I).",
+      "doseMgKg": null,
+      "prises": null,
+      "concentration": null,
+      "dosageUnitaire": null,
+      "doseMax": null,
+      "arrondi": null,
+      "statutAMM": "AMM",
+      "remboursement": "Remboursement sous conditions",
+      "conditions": [
+        "Ordonnance de médicament d exception",
+        "Réservé à certains spécialistes"
+      ],
+      "mention": null,
+      "consignes": "Réaction possible au point d'injection. Consulter en cas d'yeux rouges ou douloureux ou de bouton de fièvre. Signaler le traitement avant toute vaccination.",
+      "liees": [],
+      "bilan": "Avant traitement : vérifier et mettre à jour le statut vaccinal, vaccins vivants atténués à faire avant la mise en route. Suivi biologique : pas en routine.",
+      "conditionsRemboursement": "DA modérée à sévère de l'adolescent de 12 ans et plus nécessitant un traitement systémique.",
+      "ageAMM": "dès 12 ans",
+      "indicationsAMM": [],
+      "pathologies": [
+        "Dermatite atopique"
+      ]
+    },
+    {
+      "id": "42d19207651b813492d7f64d29472de3",
+      "nom": "Adtralza, adolescent, induction",
+      "ligne": "Adtralza (tralokinumab) 300 mg solution injectable en stylo prérempli : 2 injections sous-cutanées (600 mg) à J1, puis 1 injection (300 mg) toutes les 2 semaines, au long cours jusqu'à réévaluation",
+      "molecule": "tralokinumab",
+      "famille": "6. Traitements systémiques",
+      "zone": "Sans objet",
+      "puissance": null,
+      "situation": "Complication ou forme active",
+      "magistrale": false,
+      "ages": [
+        "Adolescent"
+      ],
+      "statut": "À valider",
+      "aVerifier": "Source : Images en Dermatologie, vol. XIX n° 5, 2026, tableau I (150 mg en seringue ou 300 mg en stylo ; 600 mg à J1 puis 300 mg toutes les 2 semaines). Prescription initiale hospitalière non mentionnée par la source.",
+      "doseMgKg": null,
+      "prises": null,
+      "concentration": null,
+      "dosageUnitaire": null,
+      "doseMax": null,
+      "arrondi": null,
+      "statutAMM": "AMM",
+      "remboursement": "Remboursement sous conditions",
+      "conditions": [
+        "Ordonnance de médicament d exception",
+        "Réservé à certains spécialistes"
+      ],
+      "mention": null,
+      "consignes": "Réaction possible au point d'injection. Consulter en cas d'yeux rouges ou douloureux ou de bouton de fièvre. Signaler le traitement avant toute vaccination.",
+      "liees": [],
+      "bilan": "Avant traitement : vérifier et mettre à jour le statut vaccinal, vaccins vivants atténués à faire avant la mise en route. Suivi biologique : pas en routine.",
+      "conditionsRemboursement": "DA modérée à sévère de l'adolescent de 12 ans et plus nécessitant un traitement systémique.",
+      "ageAMM": "dès 12 ans",
+      "indicationsAMM": [],
+      "pathologies": [
+        "Dermatite atopique"
+      ]
+    },
+    {
       "id": "42319207651b8153af82c946ed976227",
       "nom": "Advil dose-poids, fièvre ou douleur",
       "ligne": "Advil (ibuprofène) suspension buvable : 1 dose-poids par prise, jusqu'à 4 fois par jour, en cas de fièvre ou de douleur, pendant 3 jours au maximum",
@@ -3053,6 +3129,8 @@
       "mention": null,
       "consignes": "À prendre au cours d'un repas. Ne pas utiliser en cas de varicelle, ni sans avis médical en cas d'infection (angine, otite, infection de la peau) : préférer le paracétamol. Ne pas associer à un autre anti-inflammatoire.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -3089,6 +3167,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -3133,6 +3213,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -3167,6 +3249,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -3212,6 +3296,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -3257,6 +3343,8 @@
       "mention": null,
       "consignes": "Appliquer le soir en couche fine sur peau propre et sèche, en évitant les yeux, les lèvres et les narines. Rougeurs, picotements et sécheresse possibles les premières semaines : espacer les applications si besoin et utiliser une crème hydratante non comédogène. Protection solaire. Ne pas utiliser en cas de grossesse.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -3291,6 +3379,8 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": "Appliquer en couche mince le soir, laisser en contact environ 8 heures puis laver le matin. Se laver les mains avant et après. Rougeur et irritation attendues : espacer ou suspendre les applications si l'irritation est importante.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -3324,6 +3414,8 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -3359,6 +3451,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -3401,6 +3495,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -3435,6 +3531,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -3469,6 +3567,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -3505,6 +3605,8 @@
       "mention": null,
       "consignes": "Appliquer avec une compresse sur tout le corps sauf le visage, en insistant sur les plis, les mains, les ongles et les organes génitaux, puis rincer abondamment après le temps de contact indiqué. Éviter les yeux et les muqueuses. Ne pas appliquer près d'une flamme (contient de l'alcool). Traiter en même temps toutes les personnes vivant sous le même toit. Laver le linge, les draps et les serviettes à 60 °C ou les isoler 3 jours dans un sac fermé.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -3538,6 +3640,8 @@
       "mention": null,
       "consignes": "Appliquer avec une compresse sur tout le corps sauf le visage, en insistant sur les plis, les mains et le siège, puis rincer abondamment après le temps de contact indiqué, sans le dépasser. Éviter les yeux et les muqueuses et empêcher l'enfant de porter les mains à la bouche (moufles). Ne pas appliquer près d'une flamme (contient de l'alcool). Traiter en même temps toutes les personnes vivant sous le même toit. Laver le linge, les draps et les serviettes à 60 °C ou les isoler 3 jours dans un sac fermé.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -3572,6 +3676,8 @@
       "mention": null,
       "consignes": "À prendre au cours d'un repas. Arrêter et consulter en cas de fièvre avec syndrome grippal ou de varicelle (risque de syndrome de Reye). Ne pas associer à un anti-inflammatoire.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -3606,6 +3712,8 @@
       "mention": null,
       "consignes": "Peut provoquer une somnolence.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -3641,6 +3749,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -3677,6 +3787,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -3716,6 +3828,8 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -3751,6 +3865,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -3786,6 +3902,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -3819,6 +3937,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -3856,6 +3976,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -3909,6 +4031,8 @@
       "mention": null,
       "consignes": "Refroidir d'abord la brûlure sous l'eau tempérée pendant 10 à 15 minutes. Ne pas appliquer sur une plaie qui saigne ou infectée. Consulter en cas de cloques étendues ou de fièvre.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -3945,6 +4069,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -3980,6 +4106,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -4018,6 +4146,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -4054,6 +4184,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -4090,6 +4222,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -4124,6 +4258,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -4158,6 +4294,8 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -4193,6 +4331,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -4227,6 +4367,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -4261,11 +4403,52 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
         "Furonculose",
         "Folliculite bactérienne"
+      ]
+    },
+    {
+      "id": "42d19207651b818691cac4e97bf53cd7",
+      "nom": "Cibinqo 100 mg, adolescent de 25 kg et plus",
+      "ligne": "Cibinqo (abrocitinib) comprimé pelliculé 100 mg : 1 comprimé (100 mg) par prise, 1 fois par jour, au long cours jusqu'à réévaluation",
+      "molecule": "abrocitinib",
+      "famille": "6. Traitements systémiques",
+      "zone": "Sans objet",
+      "puissance": null,
+      "situation": "Complication ou forme active",
+      "magistrale": false,
+      "ages": [
+        "Adolescent"
+      ],
+      "statut": "À valider",
+      "aVerifier": "Source : Images en Dermatologie, vol. XIX n° 5, 2026, tableau I. 25 à 58 kg : 100 mg (200 mg si inefficacité après 24 semaines). 59 kg et plus : 100 à 200 mg. Réduire à 50 mg en cas d'interaction médicamenteuse ou d'insuffisance rénale : dosage 50 mg non prévu en ligne.",
+      "doseMgKg": null,
+      "prises": null,
+      "concentration": null,
+      "dosageUnitaire": null,
+      "doseMax": null,
+      "arrondi": null,
+      "statutAMM": "AMM",
+      "remboursement": "Remboursement sous conditions",
+      "conditions": [
+        "Ordonnance de médicament d exception",
+        "Prescription initiale hospitalière",
+        "Réservé à certains spécialistes"
+      ],
+      "mention": null,
+      "consignes": "Consulter en cas de fièvre ou d'infection. Acné possible. Contraception efficace chez l'adolescente. Signaler le traitement avant toute vaccination.",
+      "liees": [],
+      "bilan": "Avant traitement : vérifier et mettre à jour le statut vaccinal (tous vaccins), NFS, bilan hépatique, rénal et lipidique, sérologies virales, QuantiFERON, contraception chez l'adolescente. Suivi : NFS, bilan lipidique et hépatique.",
+      "conditionsRemboursement": "DA modérée à sévère de l'adolescent de 12 ans et plus nécessitant un traitement systémique.",
+      "ageAMM": "dès 12 ans",
+      "indicationsAMM": [],
+      "pathologies": [
+        "Dermatite atopique"
       ]
     },
     {
@@ -4299,6 +4482,8 @@
       "mention": null,
       "consignes": "Consulter en cas de fièvre ou d'infection. Acné possible. Contraception efficace chez l'adolescente. Signaler le traitement avant toute vaccination.",
       "liees": [],
+      "bilan": "Avant traitement : vérifier et mettre à jour le statut vaccinal (tous vaccins), NFS, bilan hépatique, rénal et lipidique, sérologies virales, QuantiFERON, contraception chez l'adolescente. Suivi : NFS, bilan lipidique et hépatique.",
+      "conditionsRemboursement": "DA modérée à sévère de l'adolescent de 12 ans et plus nécessitant un traitement systémique.",
       "ageAMM": "dès 12 ans",
       "indicationsAMM": [],
       "pathologies": [
@@ -4333,6 +4518,8 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -4368,6 +4555,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -4405,6 +4594,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -4440,6 +4631,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -4475,6 +4668,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -4508,6 +4703,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -4542,6 +4739,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -4575,6 +4774,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -4609,6 +4810,8 @@
       "mention": null,
       "consignes": "Somnolence possible. Constipation fréquente : boire suffisamment, laxatif si besoin. Ne pas dépasser la dose prescrite et ne pas associer à un autre médicament contenant de la codéine, du tramadol ou de la morphine.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -4642,6 +4845,8 @@
       "mention": null,
       "consignes": "À prendre tous les jours à heure fixe, sans interruption. Diarrhée possible : consulter si elle est importante ou persistante. Ne pas associer sans avis médical à la clarithromycine, à l'érythromycine ni au jus de pamplemousse.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -4678,6 +4883,8 @@
       "mention": null,
       "consignes": "À prendre tous les jours à heure fixe, sans interruption. Diarrhée possible : consulter si elle est importante ou persistante. Ne pas associer sans avis médical à la clarithromycine, à l'érythromycine ni au jus de pamplemousse.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -4711,6 +4918,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -4742,6 +4951,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -4773,6 +4984,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -4804,6 +5017,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -4835,6 +5050,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -4866,6 +5083,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -4907,6 +5126,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -4939,6 +5160,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -4970,6 +5193,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -5004,6 +5229,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -5036,6 +5263,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -5067,6 +5296,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -5098,6 +5329,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -5129,6 +5362,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -5167,6 +5402,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -5205,6 +5442,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -5239,6 +5478,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -5279,6 +5520,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -5315,6 +5558,8 @@
       "mention": null,
       "consignes": "À prendre au cours d'un repas. Sécheresse des lèvres et de la peau attendue : baume à lèvres et crème hydratante. Éviter le soleil et les UV, crème solaire indice 50+. Ne pas associer à une cycline ni à de la vitamine A. Ne pas donner son sang pendant le traitement et 1 mois après. Signaler sans attendre toute tristesse, irritabilité ou idée noire. Jeune fille : contraception efficace obligatoire 1 mois avant, pendant et 1 mois après le traitement, test de grossesse chaque mois, délivrance en pharmacie dans les 7 jours suivant la prescription.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -5351,6 +5596,8 @@
       "mention": null,
       "consignes": "À prendre au cours d'un repas. Sécheresse des lèvres et de la peau attendue : baume à lèvres et crème hydratante. Éviter le soleil et les UV, crème solaire indice 50+. Ne pas associer à une cycline ni à de la vitamine A. Ne pas donner son sang pendant le traitement et 1 mois après. Signaler sans attendre toute tristesse, irritabilité ou idée noire. Jeune fille : contraception efficace obligatoire 1 mois avant, pendant et 1 mois après le traitement, test de grossesse chaque mois, délivrance en pharmacie dans les 7 jours suivant la prescription.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -5387,6 +5634,8 @@
       "mention": null,
       "consignes": "À prendre au cours d'un repas. Sécheresse des lèvres et de la peau attendue : baume à lèvres et crème hydratante. Éviter le soleil et les UV, crème solaire indice 50+. Ne pas associer à une cycline ni à de la vitamine A. Ne pas donner son sang pendant le traitement et 1 mois après. Signaler sans attendre toute tristesse, irritabilité ou idée noire. Jeune fille : contraception efficace obligatoire 1 mois avant, pendant et 1 mois après le traitement, test de grossesse chaque mois, délivrance en pharmacie dans les 7 jours suivant la prescription.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -5420,6 +5669,8 @@
       "mention": null,
       "consignes": "Appliquer sur peau mouillée, faire mousser, laisser agir 1 à 5 minutes puis rincer abondamment. Décolore les serviettes, le linge et les cheveux. Rougeurs et sécheresse possibles au début.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -5454,6 +5705,8 @@
       "mention": null,
       "consignes": "Appliquer sur peau propre et bien sèche et laisser sécher avant de s'habiller : le peroxyde de benzoyle décolore les vêtements, le linge et les cheveux. Rougeurs et sécheresse possibles au début : espacer les applications si besoin. Protection solaire.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -5492,6 +5745,8 @@
       "liees": [
         "42319207651b8109a8dcc7ad42698147"
       ],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -5528,6 +5783,8 @@
       "liees": [
         "42419207651b811e98d7fbfd8b26faa2"
       ],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -5562,6 +5819,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -5595,6 +5854,8 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -5630,6 +5891,8 @@
       "mention": null,
       "consignes": "Bien sécher le pied après le bain. Ne pas associer à un autre antiseptique.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -5664,6 +5927,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -5698,6 +5963,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -5734,6 +6001,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -5768,6 +6037,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -5802,6 +6073,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -5835,6 +6108,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -5883,6 +6158,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -5917,6 +6194,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -5950,6 +6229,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -5983,6 +6264,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -6016,6 +6299,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -6051,6 +6336,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -6084,6 +6371,8 @@
       "mention": null,
       "consignes": "Appliquer le soir en couche fine sur peau propre et sèche, en évitant les yeux, les lèvres et les narines. Rougeurs, picotements et sécheresse possibles les premières semaines : espacer les applications si besoin et utiliser une crème hydratante non comédogène. Protection solaire. Ne pas utiliser en cas de grossesse.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -6123,6 +6412,8 @@
       "liees": [
         "42419207651b81469b35c9c3115ff126"
       ],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -6158,6 +6449,8 @@
       "liees": [
         "42319207651b81d18d3af7258cc518d5"
       ],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -6191,6 +6484,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -6224,6 +6519,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -6258,6 +6555,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -6312,6 +6611,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -6347,6 +6648,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -6397,6 +6700,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -6437,6 +6742,8 @@
       "mention": null,
       "consignes": "À prendre au milieu d'un repas avec un grand verre d'eau, en position assise ou debout, au moins 1 heure avant le coucher : ne pas s'allonger après la prise. Espacer d'au moins 2 heures la prise de lait, de calcium, de fer, de zinc ou d'un pansement gastrique. Médicament photosensibilisant : éviter le soleil et les UV, vêtements couvrants et crème solaire indice 50+ ; arrêter et consulter en cas de coup de soleil.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -6472,6 +6779,8 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": "À prendre au milieu d'un repas avec un grand verre d'eau, en position assise ou debout, au moins 1 heure avant le coucher : ne pas s'allonger après la prise. Espacer d'au moins 2 heures la prise de lait, de calcium, de fer, de zinc ou d'un pansement gastrique. Médicament photosensibilisant : éviter le soleil et les UV, vêtements couvrants et crème solaire indice 50+ ; arrêter et consulter en cas de coup de soleil.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -6505,6 +6814,8 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": "À prendre au milieu d'un repas avec un grand verre d'eau, en position assise ou debout, au moins 1 heure avant le coucher : ne pas s'allonger après la prise. Espacer d'au moins 2 heures la prise de lait, de calcium, de fer, de zinc ou d'un pansement gastrique. Médicament photosensibilisant : éviter le soleil et les UV, vêtements couvrants et crème solaire indice 50+ ; arrêter et consulter en cas de coup de soleil.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -6539,6 +6850,8 @@
       "mention": null,
       "consignes": "À prendre au milieu d'un repas avec un grand verre d'eau, en position assise ou debout, au moins 1 heure avant le coucher : ne pas s'allonger après la prise. Espacer d'au moins 2 heures la prise de lait, de calcium, de fer, de zinc ou d'un pansement gastrique. Médicament photosensibilisant : éviter le soleil et les UV, vêtements couvrants et crème solaire indice 50+ ; arrêter et consulter en cas de coup de soleil.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -6573,6 +6886,8 @@
       "mention": null,
       "consignes": "À prendre au milieu d'un repas avec un grand verre d'eau, en position assise ou debout, au moins 1 heure avant le coucher : ne pas s'allonger après la prise. Espacer d'au moins 2 heures la prise de lait, de calcium, de fer, de zinc ou d'un pansement gastrique. Médicament photosensibilisant : éviter le soleil et les UV, vêtements couvrants et crème solaire indice 50+ ; arrêter et consulter en cas de coup de soleil.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -6607,6 +6922,8 @@
       "mention": null,
       "consignes": "À prendre au milieu d'un repas avec un grand verre d'eau, en position assise ou debout, au moins 1 heure avant le coucher : ne pas s'allonger après la prise. Espacer d'au moins 2 heures la prise de lait, de calcium, de fer, de zinc ou d'un pansement gastrique. Médicament photosensibilisant : éviter le soleil et les UV, vêtements couvrants et crème solaire indice 50+ ; arrêter et consulter en cas de coup de soleil.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -6641,6 +6958,8 @@
       "mention": null,
       "consignes": "À prendre au milieu d'un repas avec un grand verre d'eau, en position assise ou debout, au moins 1 heure avant le coucher : ne pas s'allonger après la prise. Espacer d'au moins 2 heures la prise de lait, de calcium, de fer, de zinc ou d'un pansement gastrique. Médicament photosensibilisant : éviter le soleil et les UV, vêtements couvrants et crème solaire indice 50+ ; arrêter et consulter en cas de coup de soleil.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -6675,6 +6994,8 @@
       "mention": null,
       "consignes": "À prendre au milieu d'un repas avec un grand verre d'eau, en position assise ou debout, au moins 1 heure avant le coucher : ne pas s'allonger après la prise. Espacer d'au moins 2 heures la prise de lait, de calcium, de fer, de zinc ou d'un pansement gastrique. Médicament photosensibilisant : éviter le soleil et les UV, vêtements couvrants et crème solaire indice 50+ ; arrêter et consulter en cas de coup de soleil.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -6709,10 +7030,51 @@
       "mention": null,
       "consignes": "Limer la surface de la verrue avant chaque application, appliquer sans déborder sur la peau saine et laisser sécher. Ne pas appliquer sur le visage, les muqueuses ou une peau irritée. Arrêter en cas de saignement ou d'irritation importante.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": "dès 4 ans",
       "indicationsAMM": [],
       "pathologies": [
         "Verrues"
+      ]
+    },
+    {
+      "id": "42d19207651b8131a81dd20c0cdf1901",
+      "nom": "Dupixent, 6 mois à 5 ans, 15 à 30 kg",
+      "ligne": "Dupixent (dupilumab) 300 mg solution injectable en seringue préremplie : 1 injection sous-cutanée (300 mg) toutes les 4 semaines, au long cours jusqu'à réévaluation",
+      "molecule": "dupilumab",
+      "famille": "6. Traitements systémiques",
+      "zone": "Sans objet",
+      "puissance": null,
+      "situation": "Complication ou forme active",
+      "magistrale": false,
+      "ages": [
+        "Enfant"
+      ],
+      "statut": "À valider",
+      "aVerifier": "Source : Images en Dermatologie, vol. XIX n° 5, 2026, tableau I (6 mois à 5 ans, 15 à 30 kg : 300 mg toutes les 4 semaines, sans dose de charge).",
+      "doseMgKg": null,
+      "prises": null,
+      "concentration": null,
+      "dosageUnitaire": null,
+      "doseMax": null,
+      "arrondi": null,
+      "statutAMM": "AMM",
+      "remboursement": "Remboursement sous conditions",
+      "conditions": [
+        "Ordonnance de médicament d exception",
+        "Prescription initiale hospitalière",
+        "Réservé à certains spécialistes"
+      ],
+      "mention": null,
+      "consignes": "Conjonctivite possible : consulter en cas d'yeux rouges ou douloureux. Conserver au réfrigérateur et sortir la seringue ou le stylo 30 à 45 minutes avant l'injection. Signaler le traitement avant toute vaccination.",
+      "liees": [],
+      "bilan": "Avant traitement : vérifier et mettre à jour le statut vaccinal, vaccins vivants atténués à faire avant la mise en route. Suivi biologique : pas en routine.",
+      "conditionsRemboursement": "DA sévère de l'enfant de 6 mois à 11 ans nécessitant un traitement systémique ; DA modérée à sévère de l'adolescent de 12 ans et plus nécessitant un traitement systémique.",
+      "ageAMM": "dès 6 mois",
+      "indicationsAMM": [],
+      "pathologies": [
+        "Dermatite atopique"
       ]
     },
     {
@@ -6747,6 +7109,8 @@
       "mention": null,
       "consignes": "Conjonctivite possible : consulter en cas d'yeux rouges ou douloureux. Conserver au réfrigérateur et sortir la seringue ou le stylo 30 à 45 minutes avant l'injection. Signaler le traitement avant toute vaccination.",
       "liees": [],
+      "bilan": "Avant traitement : vérifier et mettre à jour le statut vaccinal, vaccins vivants atténués à faire avant la mise en route. Suivi biologique : pas en routine.",
+      "conditionsRemboursement": "DA sévère de l'enfant de 6 mois à 11 ans nécessitant un traitement systémique ; DA modérée à sévère de l'adolescent de 12 ans et plus nécessitant un traitement systémique.",
       "ageAMM": "dès 6 mois",
       "indicationsAMM": [],
       "pathologies": [
@@ -6785,6 +7149,8 @@
       "mention": null,
       "consignes": "Conjonctivite possible : consulter en cas d'yeux rouges ou douloureux. Conserver au réfrigérateur et sortir la seringue ou le stylo 30 à 45 minutes avant l'injection. Signaler le traitement avant toute vaccination.",
       "liees": [],
+      "bilan": "Avant traitement : vérifier et mettre à jour le statut vaccinal, vaccins vivants atténués à faire avant la mise en route. Suivi biologique : pas en routine.",
+      "conditionsRemboursement": "DA sévère de l'enfant de 6 mois à 11 ans nécessitant un traitement systémique ; DA modérée à sévère de l'adolescent de 12 ans et plus nécessitant un traitement systémique.",
       "ageAMM": "dès 6 mois",
       "indicationsAMM": [],
       "pathologies": [
@@ -6822,6 +7188,8 @@
       "mention": null,
       "consignes": "Conjonctivite possible : consulter en cas d'yeux rouges ou douloureux. Conserver au réfrigérateur et sortir la seringue ou le stylo 30 à 45 minutes avant l'injection. Signaler le traitement avant toute vaccination.",
       "liees": [],
+      "bilan": "Avant traitement : vérifier et mettre à jour le statut vaccinal, vaccins vivants atténués à faire avant la mise en route. Suivi biologique : pas en routine.",
+      "conditionsRemboursement": "DA sévère de l'enfant de 6 mois à 11 ans nécessitant un traitement systémique ; DA modérée à sévère de l'adolescent de 12 ans et plus nécessitant un traitement systémique.",
       "ageAMM": "dès 6 mois",
       "indicationsAMM": [],
       "pathologies": [
@@ -6859,7 +7227,85 @@
       "mention": null,
       "consignes": "Conjonctivite possible : consulter en cas d'yeux rouges ou douloureux. Conserver au réfrigérateur et sortir la seringue ou le stylo 30 à 45 minutes avant l'injection. Signaler le traitement avant toute vaccination.",
       "liees": [],
+      "bilan": "Avant traitement : vérifier et mettre à jour le statut vaccinal, vaccins vivants atténués à faire avant la mise en route. Suivi biologique : pas en routine.",
+      "conditionsRemboursement": "DA sévère de l'enfant de 6 mois à 11 ans nécessitant un traitement systémique ; DA modérée à sévère de l'adolescent de 12 ans et plus nécessitant un traitement systémique.",
       "ageAMM": "dès 6 mois",
+      "indicationsAMM": [],
+      "pathologies": [
+        "Dermatite atopique"
+      ]
+    },
+    {
+      "id": "42d19207651b814a82a7c937b23f7e03",
+      "nom": "Ebglyss, adolescent de 40 kg et plus, entretien toutes les 4 semaines",
+      "ligne": "Ebglyss (lébrikizumab) 250 mg solution injectable en stylo prérempli : 1 injection sous-cutanée (250 mg) toutes les 4 semaines, au long cours jusqu'à réévaluation",
+      "molecule": "lébrikizumab",
+      "famille": "6. Traitements systémiques",
+      "zone": "Sans objet",
+      "puissance": null,
+      "situation": "Entretien",
+      "magistrale": false,
+      "ages": [
+        "Adolescent"
+      ],
+      "statut": "À valider",
+      "aVerifier": "Espacement toutes les 4 semaines selon la réponse clinique (Images en Dermatologie 2026, tableau I). Conditions de remboursement non indiquées par la source.",
+      "doseMgKg": null,
+      "prises": null,
+      "concentration": null,
+      "dosageUnitaire": null,
+      "doseMax": null,
+      "arrondi": null,
+      "statutAMM": "AMM",
+      "remboursement": "À vérifier",
+      "conditions": [
+        "Ordonnance de médicament d exception",
+        "Réservé à certains spécialistes"
+      ],
+      "mention": null,
+      "consignes": "Réaction possible au point d'injection. Consulter en cas d'yeux rouges ou douloureux ou de bouton de fièvre. Signaler le traitement avant toute vaccination.",
+      "liees": [],
+      "bilan": "Avant traitement : vérifier et mettre à jour le statut vaccinal, vaccins vivants atténués à faire avant la mise en route. Suivi biologique : pas en routine.",
+      "conditionsRemboursement": null,
+      "ageAMM": "dès 12 ans et 40 kg",
+      "indicationsAMM": [],
+      "pathologies": [
+        "Dermatite atopique"
+      ]
+    },
+    {
+      "id": "42d19207651b81c9a5a6fb71a5b37d48",
+      "nom": "Ebglyss, adolescent de 40 kg et plus, induction",
+      "ligne": "Ebglyss (lébrikizumab) 250 mg solution injectable en stylo prérempli : 2 injections sous-cutanées (500 mg) à J1 et à J15, puis 1 injection (250 mg) toutes les 2 semaines, au long cours jusqu'à réévaluation",
+      "molecule": "lébrikizumab",
+      "famille": "6. Traitements systémiques",
+      "zone": "Sans objet",
+      "puissance": null,
+      "situation": "Complication ou forme active",
+      "magistrale": false,
+      "ages": [
+        "Adolescent"
+      ],
+      "statut": "À valider",
+      "aVerifier": "Source : Images en Dermatologie, vol. XIX n° 5, 2026, tableau I (250 mg en seringue ou stylo ; 500 mg à J1 et J15, puis 250 mg toutes les 2 semaines). Conditions de remboursement non indiquées par la source. Prescription initiale hospitalière non mentionnée.",
+      "doseMgKg": null,
+      "prises": null,
+      "concentration": null,
+      "dosageUnitaire": null,
+      "doseMax": null,
+      "arrondi": null,
+      "statutAMM": "AMM",
+      "remboursement": "À vérifier",
+      "conditions": [
+        "Ordonnance de médicament d exception",
+        "Réservé à certains spécialistes"
+      ],
+      "mention": null,
+      "consignes": "Réaction possible au point d'injection. Consulter en cas d'yeux rouges ou douloureux ou de bouton de fièvre. Signaler le traitement avant toute vaccination.",
+      "liees": [],
+      "bilan": "Avant traitement : vérifier et mettre à jour le statut vaccinal, vaccins vivants atténués à faire avant la mise en route. Suivi biologique : pas en routine.",
+      "conditionsRemboursement": null,
+      "ageAMM": "dès 12 ans et 40 kg",
       "indicationsAMM": [],
       "pathologies": [
         "Dermatite atopique"
@@ -6892,6 +7338,8 @@
       "mention": null,
       "consignes": "Appliquer le soir en couche fine sur peau propre et sèche, en évitant les yeux, les lèvres et les narines. Rougeurs, picotements et sécheresse possibles les premières semaines : espacer les applications si besoin et utiliser une crème hydratante non comédogène. Protection solaire. Ne pas utiliser en cas de grossesse.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -6929,6 +7377,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -6964,6 +7414,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -7005,6 +7457,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -7040,6 +7494,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -7099,6 +7555,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -7138,6 +7596,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -7171,6 +7631,8 @@
       "mention": null,
       "consignes": "Appliquer sur peau propre et bien sèche et laisser sécher avant de s'habiller : le peroxyde de benzoyle décolore les vêtements, le linge et les cheveux. Rougeurs et sécheresse possibles au début : espacer les applications si besoin. Protection solaire.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -7204,6 +7666,8 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -7237,6 +7701,8 @@
       "mention": null,
       "consignes": "Appliquer le soir en couche fine sur peau propre et sèche, en évitant les yeux, les lèvres et les narines. Décolore les vêtements, le linge et les cheveux. Rougeurs, picotements et sécheresse possibles les premières semaines : espacer les applications si besoin et utiliser une crème hydratante non comédogène. Protection solaire. Ne pas utiliser en cas de grossesse.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -7271,6 +7737,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -7307,6 +7775,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -7343,6 +7813,8 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -7378,6 +7850,8 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -7412,6 +7886,8 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -7447,6 +7923,8 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -7481,6 +7959,8 @@
       "mention": null,
       "consignes": "Appliquer sur une peau parfaitement sèche, jamais après un rasage ou une épilation ni sur une peau irritée. Rincer le matin.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -7515,6 +7995,8 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -7548,6 +8030,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -7585,6 +8069,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -7620,6 +8106,8 @@
       "mention": null,
       "consignes": "Bien agiter le flacon. Peut être pris pendant ou en dehors des repas.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -7654,6 +8142,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -7690,6 +8180,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -7724,6 +8216,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -7759,6 +8253,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -7793,6 +8289,8 @@
       "mention": null,
       "consignes": "À prendre à distance des repas. Espacer d'au moins 2 heures la prise d'une cycline, de fer ou de calcium. Douleurs d'estomac possibles.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -7829,6 +8327,8 @@
       "mention": null,
       "consignes": "Donner au milieu ou juste après un repas ou un biberon, jamais peu avant le coucher, avec la seringue fournie. Ne pas donner la dose si l'enfant mange mal ou vomit, et ne pas redonner une dose recrachée. Suspendre et consulter en cas de bronchiolite, de sifflement ou de gêne respiratoire, ou en cas de pâleur, sueurs, somnolence inhabituelle ou malaise (hypoglycémie).",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -7865,6 +8365,8 @@
       "mention": null,
       "consignes": "Donner au milieu ou juste après un repas ou un biberon, jamais peu avant le coucher, avec la seringue fournie. Ne pas donner la dose si l'enfant mange mal ou vomit, et ne pas redonner une dose recrachée. Suspendre et consulter en cas de bronchiolite, de sifflement ou de gêne respiratoire, ou en cas de pâleur, sueurs, somnolence inhabituelle ou malaise (hypoglycémie).",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -7901,6 +8403,8 @@
       "mention": null,
       "consignes": "Donner au milieu ou juste après un repas ou un biberon, jamais peu avant le coucher, avec la seringue fournie. Ne pas donner la dose si l'enfant mange mal ou vomit, et ne pas redonner une dose recrachée. Suspendre et consulter en cas de bronchiolite, de sifflement ou de gêne respiratoire, ou en cas de pâleur, sueurs, somnolence inhabituelle ou malaise (hypoglycémie).",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -7939,6 +8443,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -7977,6 +8483,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -8013,6 +8521,8 @@
       "mention": null,
       "consignes": "Appliquer en couche fine uniquement sur les lésions, en évitant les yeux, les paupières et les muqueuses, puis se laver les mains. Ne pas appliquer sur une peau lésée ou infectée. Éviter le soleil et les UV, protection solaire.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": "dès 6 ans",
       "indicationsAMM": [],
       "pathologies": [
@@ -8050,6 +8560,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -8089,6 +8601,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -8124,6 +8638,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -8158,6 +8674,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -8194,6 +8712,8 @@
       "mention": null,
       "consignes": "Mouiller la peau et le cuir chevelu, faire mousser en insistant sur les zones atteintes, laisser agir au moins 5 minutes puis rincer abondamment. Éviter le contact avec les yeux.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": "dès 12 ans",
       "indicationsAMM": [],
       "pathologies": [
@@ -8229,6 +8749,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -8270,6 +8792,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -8304,6 +8828,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -8338,6 +8864,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -8373,6 +8901,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -8409,6 +8939,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -8447,6 +8979,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -8480,6 +9014,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -8513,6 +9049,8 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": "Perte ou modification du goût possible. Arrêter et consulter en cas de fatigue inhabituelle, nausées persistantes, urines foncées, jaunisse ou éruption cutanée.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -8546,6 +9084,8 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": "Perte ou modification du goût possible. Arrêter et consulter en cas de fatigue inhabituelle, nausées persistantes, urines foncées, jaunisse ou éruption cutanée.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -8580,6 +9120,8 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": "Perte ou modification du goût possible. Arrêter et consulter en cas de fatigue inhabituelle, nausées persistantes, urines foncées, jaunisse ou éruption cutanée.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -8614,6 +9156,8 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": "Perte ou modification du goût possible. Arrêter et consulter en cas de fatigue inhabituelle, nausées persistantes, urines foncées, jaunisse ou éruption cutanée.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -8648,6 +9192,8 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": "Perte ou modification du goût possible. Arrêter et consulter en cas de fatigue inhabituelle, nausées persistantes, urines foncées, jaunisse ou éruption cutanée.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -8682,6 +9228,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -8717,6 +9265,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -8751,6 +9301,8 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -8784,6 +9336,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -8821,6 +9375,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -8854,6 +9410,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -8887,6 +9445,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -8920,6 +9480,8 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -8953,6 +9515,8 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -8986,6 +9550,8 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -9020,6 +9586,8 @@
       "mention": null,
       "consignes": "Appliquer uniquement sur les lésions sans déborder sur la peau saine, puis laisser sécher. Ne pas appliquer sur les muqueuses, le contour des yeux ni sur une lésion infectée ou grattée. Arrêter dès l'apparition d'une rougeur : la lésion disparaît ensuite en 2 à 6 semaines.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": "dès 2 ans",
       "indicationsAMM": [],
       "pathologies": [
@@ -9056,6 +9624,8 @@
       "mention": null,
       "consignes": "Somnolence possible. Constipation fréquente : boire suffisamment, laxatif si besoin. Ne pas dépasser la dose prescrite et ne pas associer à un autre médicament contenant de la codéine, du tramadol ou de la morphine.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -9090,6 +9660,8 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -9125,6 +9697,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -9160,6 +9734,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -9201,6 +9777,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -9236,6 +9814,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -9271,6 +9851,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -9311,6 +9893,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -9345,6 +9929,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -9379,6 +9965,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -9413,6 +10001,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -9447,10 +10037,88 @@
       "mention": null,
       "consignes": "À prendre au cours d'un repas. Ne pas utiliser en cas de varicelle, ni sans avis médical en cas d'infection (angine, otite, infection de la peau) : préférer le paracétamol. Ne pas associer à un autre anti-inflammatoire.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
         "Purpura rhumatoïde"
+      ]
+    },
+    {
+      "id": "42d19207651b81f88862c7fa606afccd",
+      "nom": "Nemluvio, adolescent, entretien toutes les 8 semaines",
+      "ligne": "Nemluvio (némolizumab) 30 mg stylo prérempli : 1 injection sous-cutanée (30 mg) toutes les 8 semaines, au long cours jusqu'à réévaluation",
+      "molecule": "némolizumab",
+      "famille": "6. Traitements systémiques",
+      "zone": "Sans objet",
+      "puissance": null,
+      "situation": "Entretien",
+      "magistrale": false,
+      "ages": [
+        "Adolescent"
+      ],
+      "statut": "À valider",
+      "aVerifier": "Espacement toutes les 8 semaines selon la réponse clinique (Images en Dermatologie 2026, tableau I). Conditions de remboursement non indiquées.",
+      "doseMgKg": null,
+      "prises": null,
+      "concentration": null,
+      "dosageUnitaire": null,
+      "doseMax": null,
+      "arrondi": null,
+      "statutAMM": "AMM",
+      "remboursement": "À vérifier",
+      "conditions": [
+        "Ordonnance de médicament d exception",
+        "Réservé à certains spécialistes"
+      ],
+      "mention": null,
+      "consignes": "Réaction possible au point d'injection. Consulter en cas d'yeux rouges ou douloureux ou de bouton de fièvre. Signaler le traitement avant toute vaccination.",
+      "liees": [],
+      "bilan": "Avant traitement : vérifier et mettre à jour le statut vaccinal, vaccins vivants atténués à faire avant la mise en route. Suivi biologique : pas en routine.",
+      "conditionsRemboursement": null,
+      "ageAMM": "dès 12 ans",
+      "indicationsAMM": [],
+      "pathologies": [
+        "Dermatite atopique"
+      ]
+    },
+    {
+      "id": "42d19207651b8164823cf0291f3271b6",
+      "nom": "Nemluvio, adolescent, induction",
+      "ligne": "Nemluvio (némolizumab) 30 mg stylo prérempli : 2 injections sous-cutanées (60 mg) à J1, puis 1 injection (30 mg) toutes les 4 semaines, au long cours jusqu'à réévaluation",
+      "molecule": "némolizumab",
+      "famille": "6. Traitements systémiques",
+      "zone": "Sans objet",
+      "puissance": null,
+      "situation": "Complication ou forme active",
+      "magistrale": false,
+      "ages": [
+        "Adolescent"
+      ],
+      "statut": "À valider",
+      "aVerifier": "Source : Images en Dermatologie, vol. XIX n° 5, 2026, tableau I (30 mg en stylo ; 60 mg à J1, puis 30 mg toutes les 4 semaines). Âge dès 12 ans d'après le texte de l'article (le tableau ne le précise pas). Conditions de remboursement non indiquées. Forme pharmaceutique exacte à vérifier dans le RCP.",
+      "doseMgKg": null,
+      "prises": null,
+      "concentration": null,
+      "dosageUnitaire": null,
+      "doseMax": null,
+      "arrondi": null,
+      "statutAMM": "AMM",
+      "remboursement": "À vérifier",
+      "conditions": [
+        "Ordonnance de médicament d exception",
+        "Réservé à certains spécialistes"
+      ],
+      "mention": null,
+      "consignes": "Réaction possible au point d'injection. Consulter en cas d'yeux rouges ou douloureux ou de bouton de fièvre. Signaler le traitement avant toute vaccination.",
+      "liees": [],
+      "bilan": "Avant traitement : vérifier et mettre à jour le statut vaccinal, vaccins vivants atténués à faire avant la mise en route. Suivi biologique : pas en routine.",
+      "conditionsRemboursement": null,
+      "ageAMM": "dès 12 ans",
+      "indicationsAMM": [],
+      "pathologies": [
+        "Dermatite atopique"
       ]
     },
     {
@@ -9483,6 +10151,8 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": "À prendre à heures fixes, matin et soir, toujours de la même façon par rapport aux repas. Pas de jus de pamplemousse. Surveillance régulière de la tension artérielle et de la fonction rénale. Signaler toute nouvelle prise de médicament, y compris sans ordonnance. Protection solaire.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -9520,6 +10190,8 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": "À prendre à heures fixes, matin et soir, toujours de la même façon par rapport aux repas. Pas de jus de pamplemousse. Surveillance régulière de la tension artérielle et de la fonction rénale. Signaler toute nouvelle prise de médicament, y compris sans ordonnance. Protection solaire.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -9555,6 +10227,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -9590,6 +10264,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -9624,6 +10300,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -9658,6 +10336,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -9708,6 +10388,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -9742,6 +10424,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -9776,6 +10460,8 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -9809,10 +10495,51 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
         "Acné"
+      ]
+    },
+    {
+      "id": "42d19207651b81dfb289dead9020dcdb",
+      "nom": "Olumiant 2 mg, 10 à 29 kg",
+      "ligne": "Olumiant (baricitinib) comprimé pelliculé 2 mg : 1 comprimé (2 mg) par prise, 1 fois par jour, au long cours jusqu'à réévaluation",
+      "molecule": "baricitinib",
+      "famille": "6. Traitements systémiques",
+      "zone": "Sans objet",
+      "puissance": null,
+      "situation": "Complication ou forme active",
+      "magistrale": false,
+      "ages": [
+        "Enfant"
+      ],
+      "statut": "À valider",
+      "aVerifier": "Source : Images en Dermatologie, vol. XIX n° 5, 2026, tableau I. Sirop en cours de développement : déglutition du comprimé à vérifier chez le jeune enfant.",
+      "doseMgKg": null,
+      "prises": null,
+      "concentration": null,
+      "dosageUnitaire": null,
+      "doseMax": null,
+      "arrondi": null,
+      "statutAMM": "AMM",
+      "remboursement": "Remboursement sous conditions",
+      "conditions": [
+        "Ordonnance de médicament d exception",
+        "Prescription initiale hospitalière",
+        "Réservé à certains spécialistes"
+      ],
+      "mention": null,
+      "consignes": "Consulter en cas de fièvre ou d'infection. Acné possible. Signaler le traitement avant toute vaccination.",
+      "liees": [],
+      "bilan": "Avant traitement : vérifier et mettre à jour le statut vaccinal (tous vaccins), NFS, bilan hépatique, rénal et lipidique, sérologies virales, QuantiFERON, contraception chez l'adolescente. Suivi : NFS, bilan lipidique et hépatique.",
+      "conditionsRemboursement": "DA modérée à sévère des patients pédiatriques de 2 ans et plus nécessitant un traitement systémique (remboursé depuis début 2026).",
+      "ageAMM": "dès 2 ans",
+      "indicationsAMM": [],
+      "pathologies": [
+        "Dermatite atopique"
       ]
     },
     {
@@ -9847,6 +10574,8 @@
       "mention": null,
       "consignes": "Consulter en cas de fièvre ou d'infection. Acné possible. Contraception efficace chez l'adolescente. Signaler le traitement avant toute vaccination.",
       "liees": [],
+      "bilan": "Avant traitement : vérifier et mettre à jour le statut vaccinal (tous vaccins), NFS, bilan hépatique, rénal et lipidique, sérologies virales, QuantiFERON, contraception chez l'adolescente. Suivi : NFS, bilan lipidique et hépatique.",
+      "conditionsRemboursement": "DA modérée à sévère des patients pédiatriques de 2 ans et plus nécessitant un traitement systémique (remboursé depuis début 2026).",
       "ageAMM": "dès 2 ans",
       "indicationsAMM": [
         "Dermatite atopique"
@@ -9883,6 +10612,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -9918,6 +10649,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -9952,6 +10685,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -9988,6 +10723,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -10023,6 +10760,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -10059,6 +10798,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -10094,6 +10835,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -10132,6 +10875,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -10166,6 +10911,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -10201,6 +10948,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -10235,6 +10984,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -10270,6 +11021,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -10305,6 +11058,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -10340,6 +11095,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -10374,6 +11131,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -10408,6 +11167,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -10442,6 +11203,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -10476,6 +11239,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -10510,6 +11275,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -10544,6 +11311,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -10578,6 +11347,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -10612,6 +11383,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -10646,6 +11419,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -10682,6 +11457,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -10715,6 +11492,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -10749,6 +11528,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -10783,6 +11564,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -10818,6 +11601,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -10853,6 +11638,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -10887,6 +11674,8 @@
       "mention": null,
       "consignes": "Peut provoquer une somnolence.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -10924,6 +11713,8 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": "Appliquer en couche mince sur les lésions puis se laver les mains. Sensation de brûlure ou de chaleur fréquente les premiers jours, qui s'atténue habituellement. Éviter le soleil et les UV, protection solaire. Ne pas appliquer sur une lésion infectée (bouton de fièvre, impétigo).",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": "dès 2 ans",
       "indicationsAMM": [],
       "pathologies": [
@@ -10964,6 +11755,8 @@
       "mention": "Prescription au titre d un accès compassionnel en dehors du cadre d une autorisation de mise sur le marché",
       "consignes": "Appliquer en couche mince sur les lésions puis se laver les mains. Sensation de brûlure ou de chaleur fréquente les premiers jours, qui s'atténue habituellement. Éviter le soleil et les UV, protection solaire. Ne pas appliquer sur une lésion infectée (bouton de fièvre, impétigo).",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": "dès 2 ans",
       "indicationsAMM": [],
       "pathologies": [
@@ -11000,6 +11793,8 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": "Appliquer en couche mince sur les lésions puis se laver les mains. Sensation de brûlure ou de chaleur fréquente les premiers jours, qui s'atténue habituellement. Éviter le soleil et les UV, protection solaire. Ne pas appliquer sur une lésion infectée (bouton de fièvre, impétigo).",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": "dès 2 ans",
       "indicationsAMM": [],
       "pathologies": [
@@ -11036,6 +11831,8 @@
       "mention": "NR",
       "consignes": "Appliquer en couche mince sur les lésions puis se laver les mains. Sensation de brûlure ou de chaleur fréquente les premiers jours, qui s'atténue habituellement. Éviter le soleil et les UV, protection solaire. Ne pas appliquer sur une lésion infectée (bouton de fièvre, impétigo).",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": "dès 2 ans",
       "indicationsAMM": [],
       "pathologies": [
@@ -11072,6 +11869,8 @@
       "mention": "Prescription au titre d un accès compassionnel en dehors du cadre d une autorisation de mise sur le marché",
       "consignes": "Appliquer en couche mince sur les lésions puis se laver les mains. Sensation de brûlure ou de chaleur fréquente les premiers jours, qui s'atténue habituellement. Éviter le soleil et les UV, protection solaire. Ne pas appliquer sur une lésion infectée (bouton de fièvre, impétigo).",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": "dès 2 ans",
       "indicationsAMM": [],
       "pathologies": [
@@ -11107,6 +11906,8 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": "Appliquer en couche mince sur les lésions puis se laver les mains. Sensation de brûlure ou de chaleur fréquente les premiers jours, qui s'atténue habituellement. Éviter le soleil et les UV, protection solaire. Ne pas appliquer sur une lésion infectée (bouton de fièvre, impétigo).",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": "dès 16 ans",
       "indicationsAMM": [],
       "pathologies": [
@@ -11148,6 +11949,8 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": "Appliquer en couche mince sur les lésions puis se laver les mains. Sensation de brûlure ou de chaleur fréquente les premiers jours, qui s'atténue habituellement. Éviter le soleil et les UV, protection solaire. Ne pas appliquer sur une lésion infectée (bouton de fièvre, impétigo).",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": "dès 16 ans",
       "indicationsAMM": [],
       "pathologies": [
@@ -11183,6 +11986,8 @@
       "mention": "Prescription au titre d un accès compassionnel en dehors du cadre d une autorisation de mise sur le marché",
       "consignes": "Appliquer en couche mince sur les lésions puis se laver les mains. Sensation de brûlure ou de chaleur fréquente les premiers jours, qui s'atténue habituellement. Éviter le soleil et les UV, protection solaire. Ne pas appliquer sur une lésion infectée (bouton de fièvre, impétigo).",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": "dès 16 ans",
       "indicationsAMM": [],
       "pathologies": [
@@ -11218,6 +12023,8 @@
       "mention": "Prescription au titre d un accès compassionnel en dehors du cadre d une autorisation de mise sur le marché",
       "consignes": "Appliquer en couche mince sur les lésions puis se laver les mains. Sensation de brûlure ou de chaleur fréquente les premiers jours, qui s'atténue habituellement. Éviter le soleil et les UV, protection solaire. Ne pas appliquer sur une lésion infectée (bouton de fièvre, impétigo).",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": "dès 16 ans",
       "indicationsAMM": [],
       "pathologies": [
@@ -11252,6 +12059,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -11291,7 +12100,48 @@
       "mention": null,
       "consignes": "Consulter en cas de fièvre ou d'infection. Acné possible. Contraception efficace chez l'adolescente. Signaler le traitement avant toute vaccination.",
       "liees": [],
+      "bilan": "Avant traitement : vérifier et mettre à jour le statut vaccinal (tous vaccins), NFS, bilan hépatique, rénal et lipidique, sérologies virales, QuantiFERON, contraception chez l'adolescente. Suivi : NFS, bilan lipidique et hépatique.",
+      "conditionsRemboursement": null,
       "ageAMM": "dès 12 ans",
+      "indicationsAMM": [],
+      "pathologies": [
+        "Dermatite atopique"
+      ]
+    },
+    {
+      "id": "42d19207651b81608b6fc345dca6cb97",
+      "nom": "Rinvoq 30 mg, adolescent, si nécessaire (hors AMM)",
+      "ligne": "Rinvoq (upadacitinib) comprimé à libération prolongée 30 mg : 1 comprimé (30 mg) par prise, 1 fois par jour, au long cours jusqu'à réévaluation",
+      "molecule": "upadacitinib",
+      "famille": "6. Traitements systémiques",
+      "zone": "Sans objet",
+      "puissance": null,
+      "situation": "Alternative",
+      "magistrale": false,
+      "ages": [
+        "Adolescent"
+      ],
+      "statut": "À valider",
+      "aVerifier": "Le tableau I (Images en Dermatologie 2026) indique 30 mg par jour si nécessaire chez l'adolescent de 30 kg et plus, mais précise que seul le 15 mg a l'AMM dans la DA de l'adolescent : prescription hors AMM, remboursement à vérifier.",
+      "doseMgKg": null,
+      "prises": null,
+      "concentration": null,
+      "dosageUnitaire": null,
+      "doseMax": null,
+      "arrondi": null,
+      "statutAMM": "Hors AMM",
+      "remboursement": "À vérifier",
+      "conditions": [
+        "Ordonnance de médicament d exception",
+        "Prescription initiale hospitalière",
+        "Réservé à certains spécialistes"
+      ],
+      "mention": "Prescription hors autorisation de mise sur le marché",
+      "consignes": "Consulter en cas de fièvre ou d'infection. Acné possible. Contraception efficace chez l'adolescente. Signaler le traitement avant toute vaccination.",
+      "liees": [],
+      "bilan": "Avant traitement : vérifier et mettre à jour le statut vaccinal (tous vaccins), NFS, bilan hépatique, rénal et lipidique, sérologies virales, QuantiFERON, contraception chez l'adolescente. Suivi : NFS, bilan lipidique et hépatique.",
+      "conditionsRemboursement": null,
+      "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
         "Dermatite atopique"
@@ -11324,6 +12174,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -11359,6 +12211,8 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -11393,6 +12247,8 @@
       "mention": null,
       "consignes": "À prendre à distance des repas. Espacer d'au moins 2 heures la prise d'une cycline, de fer ou de calcium. Douleurs d'estomac possibles.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -11427,6 +12283,8 @@
       "mention": null,
       "consignes": "À prendre à distance des repas. Espacer d'au moins 2 heures la prise d'une cycline, de fer ou de calcium. Douleurs d'estomac possibles.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -11460,6 +12318,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -11495,6 +12355,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -11529,6 +12391,8 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -11565,6 +12429,8 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -11598,6 +12464,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -11633,6 +12501,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -11667,6 +12537,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -11701,6 +12573,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -11734,6 +12608,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -11768,6 +12644,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -11802,6 +12680,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -11836,6 +12716,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -11871,6 +12753,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -11905,6 +12789,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -11938,6 +12824,8 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -11974,6 +12862,8 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": "Avaler la gélule sans l'ouvrir, immédiatement après un repas.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -12008,6 +12898,8 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": "À prendre à jeun, sans manger pendant au moins 1 heure après la prise. Garder la solution environ 20 secondes en bouche avant d'avaler.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -12041,6 +12933,8 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": "À prendre à jeun, sans manger pendant au moins 1 heure après la prise. Garder la solution environ 20 secondes en bouche avant d'avaler.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -12079,6 +12973,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -12117,6 +13013,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -12151,6 +13049,8 @@
       "mention": null,
       "consignes": "Avaler avec un verre d'eau, à distance des repas (2 heures avant ou après). Avant 6 ans, écraser les comprimés.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -12191,6 +13091,8 @@
       "mention": null,
       "consignes": "Avaler avec un verre d'eau, à distance des repas (2 heures avant ou après). Avant 6 ans, écraser les comprimés.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -12225,6 +13127,8 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": "Avaler avec un verre d'eau, à distance des repas (2 heures avant ou après). Avant 6 ans, écraser les comprimés.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -12259,6 +13163,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -12293,6 +13199,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -12331,6 +13239,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -12369,6 +13279,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -12402,6 +13314,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -12435,6 +13349,8 @@
       "mention": null,
       "consignes": "Perte ou modification du goût possible. Arrêter et consulter en cas de fatigue inhabituelle, nausées persistantes, urines foncées, jaunisse ou éruption cutanée.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -12469,6 +13385,8 @@
       "mention": null,
       "consignes": "À prendre de préférence en dehors des repas, avec un grand verre d'eau, en position assise ou debout : ne pas s'allonger dans l'heure qui suit la prise. Espacer d'au moins 2 heures la prise de lait, de calcium, de fer, de zinc ou d'un pansement gastrique. Médicament photosensibilisant : éviter le soleil et les UV, vêtements couvrants et crème solaire indice 50+ ; arrêter et consulter en cas de coup de soleil.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -12503,6 +13421,8 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": "À prendre de préférence en dehors des repas, avec un grand verre d'eau, en position assise ou debout : ne pas s'allonger dans l'heure qui suit la prise. Espacer d'au moins 2 heures la prise de lait, de calcium, de fer, de zinc ou d'un pansement gastrique. Médicament photosensibilisant : éviter le soleil et les UV, vêtements couvrants et crème solaire indice 50+ ; arrêter et consulter en cas de coup de soleil.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -12536,6 +13456,8 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": "À prendre de préférence en dehors des repas, avec un grand verre d'eau, en position assise ou debout : ne pas s'allonger dans l'heure qui suit la prise. Espacer d'au moins 2 heures la prise de lait, de calcium, de fer, de zinc ou d'un pansement gastrique. Médicament photosensibilisant : éviter le soleil et les UV, vêtements couvrants et crème solaire indice 50+ ; arrêter et consulter en cas de coup de soleil.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -12570,6 +13492,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -12604,6 +13528,8 @@
       "mention": null,
       "consignes": "Somnolence possible. Constipation fréquente : boire suffisamment, laxatif si besoin. Ne pas dépasser la dose prescrite et ne pas associer à un autre médicament contenant de la codéine, du tramadol ou de la morphine.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -12639,6 +13565,8 @@
       "mention": null,
       "consignes": "Appliquer le soir sur peau sèche, sur tout le corps du cou aux pieds, en insistant sur les plis, les mains, les ongles et les organes génitaux ; chez le nourrisson, appliquer aussi sur le cuir chevelu et le visage en évitant les yeux et la bouche. Rincer après le temps de contact. Traiter en même temps toutes les personnes vivant sous le même toit. Laver le linge, les draps et les serviettes à 60 °C ou les isoler 3 jours dans un sac fermé.",
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -12673,6 +13601,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -12708,6 +13638,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -12743,6 +13675,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -12786,6 +13720,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -12821,6 +13757,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -12856,6 +13794,8 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -12889,6 +13829,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -12922,6 +13864,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -12957,6 +13901,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -12992,6 +13938,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -13025,6 +13973,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -13058,6 +14008,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -13094,6 +14046,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -13128,6 +14082,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -13165,6 +14121,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -13200,6 +14158,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -13235,6 +14195,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -13269,6 +14231,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -13303,6 +14267,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -13336,6 +14302,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -13370,6 +14338,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -13404,6 +14374,8 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -13440,6 +14412,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -13475,6 +14449,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -13512,6 +14488,8 @@
       "liees": [
         "42419207651b81c8b8dbeb9e959a65e3"
       ],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -13547,6 +14525,8 @@
       "mention": "Prescription hors autorisation de mise sur le marché",
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -13581,6 +14561,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -13615,6 +14597,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -13649,6 +14633,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -13682,6 +14668,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -13715,6 +14703,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -13749,6 +14739,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -13782,6 +14774,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -13823,6 +14817,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
@@ -13864,6 +14860,8 @@
       "mention": null,
       "consignes": null,
       "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
       "ageAMM": null,
       "indicationsAMM": [],
       "pathologies": [
