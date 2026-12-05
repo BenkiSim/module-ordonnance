@@ -1194,7 +1194,7 @@ function examensProposes(examens, idsMedicaments, idsExamens) {
 
   // Formulaire de signalement : vue formulaire de la base Notion "Corrections".
   // Remplacer par le lien public du formulaire une fois partagé depuis Notion.
-  const URL_SIGNALEMENT = "https://www.notion.so/42d19207651b8176857ed5543db2b8d3?v=42d19207651b81dabc21000c627162e6";
+  const URL_SIGNALEMENT = "https://app.notion.com/p/42d19207651b8176857ed5543db2b8d3?v=42d19207651b81dabc21000c627162e6";
   $("signaler").addEventListener("click", async () => {
     const noms = [...etat.selection.keys()].map((id) => etat.parId.get(id)).filter(Boolean).map((l) => l.nom);
     const message = $("message-signaler");
