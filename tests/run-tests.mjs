@@ -15,7 +15,7 @@ assert.ok(debut > 0 && fin > debut, "Marqueurs LOGIQUE DEBUT / FIN introuvables 
 const code = html.slice(debut, fin);
 const ctx = {};
 vm.createContext(ctx);
-vm.runInContext(code + "\n;globalThis.__ = { cleProduit, construireExamens, examensProposes, fichesConseils, fusionnerEdition, formaterPreparation, texteDuree, dureeLigneJours, MENTION_PMR, calculerDose, surfaceCorporelle, genererTexteLigne, construireOrdonnance, comparerLignes, formatMg, lirePoids, descriptionCalcul, filtrerAge, ammDansContexte, TITRE_CONSEILS, MENTION_HORS_AMM, indexPathologies, rechercherPathologies, memeNom, indexLiees, PREFIXE_CONSIGNES };", ctx);
+vm.runInContext(code + "\n;globalThis.__ = { cleProduit, construireExamens, examensProposes, fichesConseils, fusionnerEdition, formaterPreparation, texteDuree, dureeLigneJours, MENTION_PMR, calculerDose, surfaceCorporelle, nombreInjections, comptePatchs, estPatchInjection, genererTexteLigne, construireOrdonnance, comparerLignes, formatMg, lirePoids, descriptionCalcul, filtrerAge, ammDansContexte, TITRE_CONSEILS, MENTION_HORS_AMM, indexPathologies, rechercherPathologies, memeNom, indexLiees, PREFIXE_CONSIGNES };", ctx);
 const M = ctx.__;
 
 const fixture = JSON.parse(await readFile(new URL("tests/fixture.json", racine), "utf8")).lignes;
@@ -32,6 +32,42 @@ function test(nom, fn) {
   try { fn(); } catch (e) { echecs.push(nom + "\n   " + e.message); }
 }
 const ligne = (id, poids) => M.genererTexteLigne(L(id), M.calculerDose(L(id), poids));
+
+// ---------- Injections répétées et patchs anesthésiants ----------
+const inj = (o) => Object.assign({ id: "inj", nom: "Injectable", ligne: "Produit (molécule) stylo : 1 injection", molecule: "x",
+  famille: "6. Traitements systémiques", conditions: [] }, o);
+const patchEmla = { id: "emla", nom: "Emla patch", molecule: "lidocaïne, prilocaïne", famille: "7. Traitements symptomatiques",
+  ligne: "Emlapatch (lidocaïne, prilocaïne) pansement adhésif cutané : 1 patch sur le site d'injection, 1 heure avant l'injection", conditions: [] };
+test("Injections : rythme régulier, dose d'attaque et début différé", () => {
+  assert.equal(M.nombreInjections(inj({ injIntervalle: 14, injAttaque: 2, injDebutRegulier: 14 }), 90), 8);
+  assert.equal(M.nombreInjections(inj({ injIntervalle: 56, injAttaque: 2, injDebutRegulier: 84 }), 90), 3);
+  assert.equal(M.nombreInjections(inj({ injIntervalle: 28, injAttaque: 5, injDebutRegulier: 56 }), 90), 7);
+  assert.equal(M.nombreInjections(inj({ injIntervalle: 7 }), 91), 13);
+  assert.equal(M.nombreInjections(inj({ injIntervalle: 28, injParAdministration: 2 }), 182), 14);
+  assert.equal(M.nombreInjections(inj({}), 90), null);
+  assert.equal(M.nombreInjections(inj({ injIntervalle: 7 }), null), null);
+});
+test("Patchs : reconnaissance de la ligne Emlapatch", () => {
+  assert.equal(M.estPatchInjection(patchEmla), true);
+  assert.equal(M.estPatchInjection(Object.assign({}, patchEmla, { ligne: "Emla (lidocaïne, prilocaïne) crème : avant ponction" })), false);
+});
+test("Patchs : nombre ajouté en fin de ligne selon la durée de l'ordonnance", () => {
+  const mtx = inj({ injIntervalle: 7, ligne: "Metoject (méthotrexate) stylo : 1 injection par semaine pendant 3 mois" });
+  const r = M.construireOrdonnance([mtx, patchEmla], null, { duree: 3 });
+  assert.ok(r.texte.includes("1 heure avant l'injection (13 pansements)"), r.texte);
+  assert.ok(r.alertes.some((a) => a.niveau === "info" && a.texte.startsWith("Patchs anesthésiants : 13 pansements")));
+  assert.equal(r.propositionPatch, null);
+  const sansDuree = M.construireOrdonnance([inj({ injIntervalle: 7 }), patchEmla], null, {});
+  assert.ok(sansDuree.alertes.some((a) => a.niveau === "attention" && a.texte.includes("Nombre de pansements non calculé")));
+  assert.ok(!sansDuree.texte.includes("pansements)"));
+  const dureeLigne = M.construireOrdonnance([mtx, patchEmla], null, {});
+  assert.ok(dureeLigne.texte.includes("(13 pansements)"), dureeLigne.texte);
+});
+test("Patchs : proposés quand une ligne injectable est cochée sans patch", () => {
+  const r = M.construireOrdonnance([inj({ injIntervalle: 14, injAttaque: 2, injDebutRegulier: 14 })], null, { duree: 3 });
+  assert.equal(r.propositionPatch.total, 8);
+  assert.equal(M.construireOrdonnance([inj({})], null, {}).propositionPatch, null);
+});
 
 // ---------- Calcul à la surface corporelle (mg/m²) ----------
 const mtx = { id: "mtx", nom: "Méthotrexate 2,5 mg (mg/m²)", famille: "6. Traitements systémiques", magistrale: false,
@@ -528,6 +564,7 @@ test("Export : conversion d'une page Notion", () => {
   assert.deepEqual(l.pathologies, ["Gale"]);
   assert.equal(l.doseMgKg, 10);
   assert.equal(l.doseMgM2, null);
+  assert.equal(l.injIntervalle, null);
   assert.equal(l.mention, null);
   assert.deepEqual(l.ages, []);
   assert.equal(l.magistrale, false);

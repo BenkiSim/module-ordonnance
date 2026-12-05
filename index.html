@@ -244,7 +244,7 @@
         <p class="discret" style="margin:8px 0 0">Le texte de l'ordonnance peut être modifié directement avant la copie.</p>
         <div id="sortie"></div>
         <div class="reglage" id="examens-proposes" hidden>
-          <div class="titre-reglage">Examens et soins proposés avec les traitements cochés</div>
+          <div class="titre-reglage">Proposés avec les traitements cochés</div>
           <div class="choix" id="liste-examens-proposes"></div>
         </div>
         <div class="reglage" id="fiches" hidden>
@@ -487,6 +487,48 @@ function texteConditionnements(l, n) {
   return n + " " + (n >= 2 ? u.p : u.s);
 }
 
+// Injections répétées et patchs anesthésiants (Emlapatch). Une ligne injectable au long cours porte
+// son rythme dans la base : intervalle (jours), injections par administration, injections d'attaque
+// et jour de début du rythme régulier. Injections sur D jours = attaque + par administration x
+// nombre d'administrations régulières entre le jour de début et D (bornes : J0 compris, JD exclu).
+const JOURS_PAR_MOIS = 365 / 12;
+
+function estPatchInjection(l) {
+  const m = normaliser(l.molecule);
+  const t = normaliser(l.ligne);
+  return m.includes("lidocaine") && m.includes("prilocaine") && /(pansement|patch)/.test(t) && t.includes("injection");
+}
+
+function nombreInjections(l, jours) {
+  if (!(l.injIntervalle > 0) || !(jours > 0)) return null;
+  const parAdministration = l.injParAdministration > 0 ? l.injParAdministration : 1;
+  const attaque = l.injAttaque > 0 ? l.injAttaque : 0;
+  const debut = l.injDebutRegulier > 0 ? l.injDebutRegulier : 0;
+  const regulieres = jours > debut ? Math.ceil((jours - debut) / l.injIntervalle - 1e-9) : 0;
+  return attaque + parAdministration * regulieres;
+}
+
+// Durée retenue pour compter les injections : durée de l'ordonnance si elle est choisie, sinon durée écrite dans la ligne.
+function joursTraitement(l, dureeMois) {
+  return dureeMois ? Math.round(dureeMois * JOURS_PAR_MOIS) : dureeLigneJours(l);
+}
+
+// Total des patchs pour les lignes injectables de la sélection. total null si une durée manque.
+function comptePatchs(selection, dureeMois) {
+  const injectables = selection.filter((l) => l.injIntervalle > 0);
+  const details = injectables.map((l) => {
+    const jours = joursTraitement(l, dureeMois);
+    return { ligne: l, jours, injections: nombreInjections(l, jours) };
+  });
+  const manquants = details.filter((d) => d.injections === null).map((d) => d.ligne);
+  const total = injectables.length && !manquants.length ? details.reduce((s, d) => s + d.injections, 0) : null;
+  return { injectables, details, manquants, total };
+}
+
+function textePatchs(n) {
+  return n + (n > 1 ? " pansements" : " pansement");
+}
+
 // Chaque médicament est précédé d'un tiret simple ; les mentions restent sans tiret.
 // Préparation magistrale : "Préparation magistrale (A 1 g, B qsp 50 g) pommade : posologie"
 // devient un nom ("Préparation magistrale (pommade) :"), la composition en liste, puis la posologie.
@@ -562,7 +604,8 @@ function rendreBloc(liste, poids, options) {
   const groupes = regrouperProduits(liste);
   groupes.forEach((g, i) => {
     const l = g[0];
-    const quantite = options.tubes && estDermocorticoide(l) ? texteConditionnements(l, options.tubes[cleProduit(l)]) : "";
+    const quantite = options.tubes && estDermocorticoide(l) ? texteConditionnements(l, options.tubes[cleProduit(l)])
+      : options.patchs > 0 && estPatchInjection(l) ? textePatchs(options.patchs) : "";
     const texte = texteGroupe(g, poids);
     sortie.push(PUCE + (l.magistrale ? formaterPreparation(texte) : texte) + (quantite ? " (" + quantite + ")" : ""));
     // Mention hors AMM : écrite seulement si l'option est activée (vignette dans la liste dans tous les cas).
@@ -743,6 +786,21 @@ function construireOrdonnance(selection, poids, options) {
   const aValider = triees.filter((l) => l.statut !== "Validée");
   if (aValider.length) ajouter("info", `${aValider.length} ligne(s) non encore validée(s) dans la base.`);
 
+  // Patchs anesthésiants : un pansement par injection, nombre déduit du rythme des lignes injectables.
+  const patchs = comptePatchs(medicaments, options.duree);
+  const lignesPatch = medicaments.filter(estPatchInjection);
+  options = Object.assign({}, options, { patchs: lignesPatch.length ? patchs.total : null });
+  if (lignesPatch.length) {
+    if (!patchs.injectables.length) {
+      ajouter("info", `Patch anesthésiant sans ligne injectable à rythme renseigné : nombre de pansements à préciser (${listeNoms(lignesPatch)}).`);
+    } else if (patchs.manquants.length) {
+      ajouter("attention", `Nombre de pansements non calculé : durée de traitement inconnue pour ${listeNoms(patchs.manquants)}. Choisir la durée de l'ordonnance ou préciser la durée dans la ligne.`);
+    } else {
+      const detail = patchs.details.map((d) => `${d.ligne.nom} : ${d.injections} injection(s) sur ${d.jours} jours`).join(" ; ");
+      ajouter("info", `Patchs anesthésiants : ${textePatchs(patchs.total)}, un par injection (${detail}).`);
+    }
+  }
+
   const blocConseils = rendreConseils(conseils);
   const texteMedicaments = rendreBloc(principales, poids, options);
   return {
@@ -750,6 +808,8 @@ function construireOrdonnance(selection, poids, options) {
     texteException: exceptions.length ? rendreBloc(exceptions, poids, options) : "",
     alertes,
     details,
+    propositionPatch: patchs.injectables.length && !lignesPatch.length
+      ? { injectables: patchs.injectables, total: patchs.total } : null,
   };
 }
 
@@ -1248,9 +1308,18 @@ function examensProposes(examens, idsMedicaments, idsExamens) {
     for (const [type] of TYPES_EXAMENS) if (!blocsExamens.some((b) => b.type === type)) delete etat.editions["examens-" + type];
     for (const b of blocsExamens) sortie.append(blocTexte("examens-" + b.type, b.titre, b.texte));
     const proposes = examensProposes(etat.examens, new Set(selection.map((l) => l.id)), etat.examensChoisis);
-    $("examens-proposes").hidden = proposes.length === 0;
-    $("liste-examens-proposes").replaceChildren(...proposes.map((e) => el("button", { type: "button",
-      title: e.ligne, text: "+ " + e.nom, onclick: () => { etat.examensChoisis.add(e.id); rendre(); } })));
+    const boutons = proposes.map((e) => el("button", { type: "button",
+      title: e.ligne, text: "+ " + e.nom, onclick: () => { etat.examensChoisis.add(e.id); rendre(); } }));
+    const patch = res.propositionPatch ? etat.lignes.find(estPatchInjection) : null;
+    if (patch) {
+      const contexte = etat.selection.get(res.propositionPatch.injectables[0].id) || null;
+      const n = res.propositionPatch.total;
+      boutons.unshift(el("button", { type: "button", title: patch.ligne,
+        text: "+ Patch anesthésiant (" + (n ? textePatchs(n) : "nombre à préciser") + ")",
+        onclick: () => { etat.selection.set(patch.id, contexte); rendre(); } }));
+    }
+    $("examens-proposes").hidden = boutons.length === 0;
+    $("liste-examens-proposes").replaceChildren(...boutons);
     const fiches = fichesConseils(etat.pathologiesChoisies, etat.pathologies);
     $("fiches").hidden = fiches.length === 0;
     $("liste-fiches").replaceChildren(...fiches.map((f) =>
