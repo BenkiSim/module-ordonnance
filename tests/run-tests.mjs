@@ -15,7 +15,7 @@ assert.ok(debut > 0 && fin > debut, "Marqueurs LOGIQUE DEBUT / FIN introuvables 
 const code = html.slice(debut, fin);
 const ctx = {};
 vm.createContext(ctx);
-vm.runInContext(code + "\n;globalThis.__ = { construireExamens, examensProposes, fichesConseils, fusionnerEdition, formaterPreparation, texteDuree, dureeLigneJours, MENTION_PMR, calculerDose, genererTexteLigne, construireOrdonnance, comparerLignes, formatMg, lirePoids, descriptionCalcul, filtrerAge, ammDansContexte, TITRE_CONSEILS, MENTION_HORS_AMM, indexPathologies, rechercherPathologies, memeNom, indexLiees, PREFIXE_CONSIGNES };", ctx);
+vm.runInContext(code + "\n;globalThis.__ = { cleProduit, construireExamens, examensProposes, fichesConseils, fusionnerEdition, formaterPreparation, texteDuree, dureeLigneJours, MENTION_PMR, calculerDose, genererTexteLigne, construireOrdonnance, comparerLignes, formatMg, lirePoids, descriptionCalcul, filtrerAge, ammDansContexte, TITRE_CONSEILS, MENTION_HORS_AMM, indexPathologies, rechercherPathologies, memeNom, indexLiees, PREFIXE_CONSIGNES };", ctx);
 const M = ctx.__;
 
 const fixture = JSON.parse(await readFile(new URL("tests/fixture.json", racine), "utf8")).lignes;
@@ -105,8 +105,8 @@ test("Ordre : dermocorticoïdes corps avant visage, puis familles 2 à 7", () =>
   const sel = ["doliprane", "protopic", "pmr", "nerisone-visage", "nerisone-corps", "clamoxyl", "mupirocine"].map(L);
   const r = M.construireOrdonnance(sel, 15, { mentions: false, separerExceptions: false });
   const ordre = r.texte.split("\n").map((t) => t.split(" ").slice(0, 2).join(" "));
-  assert.deepEqual(ordre, ["- Nérisone", "- Nérisone", "- Protopic", "- Mupiderm", "- Préparation", "Prescription à", "- Clamoxyl", "- Doliprane"]);
-  assert.match(r.texte.split("\n")[0], /corps/);
+  assert.deepEqual(ordre, ["- Nérisone", "- Protopic", "- Mupiderm", "- Préparation", "Prescription à", "- Clamoxyl", "- Doliprane"]);
+  assert.match(r.texte.split("\n")[0], /corps, pendant 7 jours ; 1 application par jour, sur les lésions du visage/);
 });
 test("Puissance décroissante à zone égale", () => {
   const sel = ["locapred-corps", "nerisone-corps"].map(L);
@@ -237,17 +237,17 @@ test("Isotrétinoïne : alerte au-delà de 1 mois", () => {
   assert.ok(!M.construireOrdonnance([L("isotretinoine")], null, { duree: 1 }).alertes.some((a) => /Isotrétinoïne/.test(a.texte)));
 });
 test("Dermocorticoïdes : nombre de tubes accordé ajouté en fin de ligne", () => {
-  const un = M.construireOrdonnance([L("nerisone-corps")], null, { tubes: { "nerisone-corps": 1 } });
+  const un = M.construireOrdonnance([L("nerisone-corps")], null, { tubes: { [M.cleProduit(L("nerisone-corps"))]: 1 } });
   assert.match(un.texte, /pendant 7 jours \(1 tube\)$/);
-  const deux = M.construireOrdonnance([L("nerisone-corps")], null, { tubes: { "nerisone-corps": 2 } });
+  const deux = M.construireOrdonnance([L("nerisone-corps")], null, { tubes: { [M.cleProduit(L("nerisone-corps"))]: 2 } });
   assert.match(deux.texte, /\(2 tubes\)$/);
 });
 test("Dermocorticoïde en lotion : flacons", () => {
-  const r = M.construireOrdonnance([L("diprosone-lotion")], null, { tubes: { "diprosone-lotion": 3 } });
+  const r = M.construireOrdonnance([L("diprosone-lotion")], null, { tubes: { [M.cleProduit(L("diprosone-lotion"))]: 3 } });
   assert.match(r.texte, /\(3 flacons\)$/);
 });
 test("Nombre de tubes : ignoré hors dermocorticoïdes, signalé si absent", () => {
-  const r = M.construireOrdonnance([L("mupirocine"), L("locapred-corps")], null, { tubes: { mupirocine: 2 } });
+  const r = M.construireOrdonnance([L("mupirocine"), L("locapred-corps")], null, { tubes: { [M.cleProduit(L("mupirocine"))]: 2 } });
   assert.ok(!/tube/.test(r.texte));
   assert.ok(r.alertes.some((a) => /Nombre de tubes non précisé : Locapred/.test(a.texte)));
 });
@@ -269,6 +269,28 @@ test("Examens proposés : liés aux médicaments cochés, pas déjà choisis", (
   const r = M.examensProposes(EX, new Set(["m1"]), new Set(["x3"]));
   assert.deepEqual([...r.map((x) => x.id)], ["x1"]);
   assert.equal(M.examensProposes(EX, new Set(), new Set()).length, 0);
+});
+
+// ---------- Un produit, une seule ligne ----------
+test("Même produit en attaque et en entretien : une seule ligne, reliée par « puis »", () => {
+  const attaque = Object.assign({}, L("nerisone-corps"), { id: "att", situation: "Traitement de base" });
+  const entretien = Object.assign({}, L("nerisone-corps"), { id: "ent", situation: "Entretien",
+    ligne: "Nérisone (diflucortolone valérate) crème : 1 application le samedi et le dimanche, pendant 3 mois", consignes: "Couche mince." });
+  attaque.consignes = "Couche mince.";
+  const r = M.construireOrdonnance([entretien, attaque], null, { tubes: { [M.cleProduit(attaque)]: 2 } });
+  const lignes = r.texte.split("\n");
+  assert.equal(lignes[0], "- Nérisone (diflucortolone valérate) crème : 1 application par jour, sur les lésions du corps, pendant 7 jours, puis 1 application le samedi et le dimanche, pendant 3 mois (2 tubes)");
+  assert.equal(lignes.filter((t) => /Couche mince/.test(t)).length, 1);
+  assert.ok(!r.alertes.some((a) => /Même molécule/.test(a.texte)));
+  assert.ok(r.alertes.some((a) => /regroupée en une seule ligne/.test(a.texte)));
+  assert.ok(!r.alertes.some((a) => /Nombre de tubes non précisé/.test(a.texte)));
+});
+test("Produits différents de même molécule : pas de regroupement, alerte conservée", () => {
+  const r = M.construireOrdonnance([L("clamoxyl"), L("augmentin")], 15);
+  assert.equal(r.texte.split("\n").filter((t) => t.startsWith("- ")).length, 2);
+});
+test("Préparations magistrales jamais regroupées", () => {
+  assert.notEqual(M.cleProduit(L("pmr")), M.cleProduit(L("pmr2")));
 });
 
 // ---------- Alertes ----------

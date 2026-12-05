@@ -444,17 +444,57 @@ function formaterPreparation(texte) {
     .join("\n");
 }
 
+// Produit d'une ligne : texte écrit avant " : " ("Nérisone (diflucortolone valérate) crème").
+// Deux lignes du même produit (attaque puis entretien) forment une seule ligne d'ordonnance.
+// Préparations magistrales, conseils et lignes sans " : " ne sont jamais regroupés.
+function cleProduit(l) {
+  const i = (l.ligne || "").indexOf(" : ");
+  if (l.magistrale || estConseil(l) || i < 0) return "id:" + l.id;
+  return normaliser(l.ligne.slice(0, i));
+}
+
+const rangSituation = (l) => { const i = ORDRE_SITUATION.indexOf(l.situation); return i < 0 ? 9 : i; };
+
+// Groupes de lignes par produit, à la place de la première ligne du groupe ; dans un groupe,
+// ordre des situations (traitement de base et forme active avant entretien).
+function regrouperProduits(liste) {
+  const groupes = new Map();
+  for (const l of liste) {
+    const k = cleProduit(l);
+    if (!groupes.has(k)) groupes.set(k, []);
+    groupes.get(k).push(l);
+  }
+  return [...groupes.values()].map((g) => g.slice().sort((a, b) => rangSituation(a) - rangSituation(b)));
+}
+
+// Une ligne d'ordonnance pour un groupe : le produit une seule fois, puis les posologies,
+// reliées par ", puis " quand la situation change (attaque puis entretien), sinon par " ; ".
+function texteGroupe(groupe, poids) {
+  const textes = groupe.map((l) => genererTexteLigne(l, calculerDose(l, poids)));
+  if (groupe.length === 1) return textes[0];
+  const i = textes[0].indexOf(" : ");
+  let t = textes[0];
+  for (let k = 1; k < groupe.length; k++) {
+    const posologie = textes[k].slice(textes[k].indexOf(" : ") + 3);
+    t += (rangSituation(groupe[k]) !== rangSituation(groupe[k - 1]) ? ", puis " : " ; ") + posologie;
+  }
+  return i < 0 ? textes.join(" ; ") : t;
+}
+
 function rendreBloc(liste, poids, options) {
   const sortie = [];
-  liste.forEach((l, i) => {
-    const quantite = options.tubes && estDermocorticoide(l) ? texteConditionnements(l, options.tubes[l.id]) : "";
-    const texte = genererTexteLigne(l, calculerDose(l, poids));
+  const groupes = regrouperProduits(liste);
+  groupes.forEach((g, i) => {
+    const l = g[0];
+    const quantite = options.tubes && estDermocorticoide(l) ? texteConditionnements(l, options.tubes[cleProduit(l)]) : "";
+    const texte = texteGroupe(g, poids);
     sortie.push(PUCE + (l.magistrale ? formaterPreparation(texte) : texte) + (quantite ? " (" + quantite + ")" : ""));
-    const mention = texteMention(l);
-    if (options.mentions && mention) sortie.push(mention);
-    if (options.consignes && l.consignes) sortie.push(PREFIXE_CONSIGNES + l.consignes);
-    const suivante = liste[i + 1];
-    if (l.magistrale && !(suivante && suivante.magistrale)) sortie.push(MENTION_PMR);
+    const mentions = [...new Set(g.map(texteMention).filter(Boolean))];
+    if (options.mentions) mentions.forEach((m) => sortie.push(m));
+    const consignes = [...new Set(g.map((x) => x.consignes).filter(Boolean))];
+    if (options.consignes) consignes.forEach((c) => sortie.push(PREFIXE_CONSIGNES + c));
+    const suivante = groupes[i + 1];
+    if (l.magistrale && !(suivante && suivante[0].magistrale)) sortie.push(MENTION_PMR);
   });
   if (sortie.length && options.duree) sortie.push(texteDuree(options.duree));
   return sortie.join("\n");
@@ -523,7 +563,11 @@ function construireOrdonnance(selection, poids, options) {
     }
   }
   for (const [m, ls] of vues) {
-    if (ls.length > 1) ajouter("attention", `Même molécule (${m}) dans plusieurs lignes : ${listeNoms(ls)}.`);
+    // Lignes d'un même produit : regroupées en une seule ligne, pas de doublon à signaler.
+    if (new Set(ls.map(cleProduit)).size > 1) ajouter("attention", `Même molécule (${m}) dans plusieurs lignes : ${listeNoms(ls)}.`);
+  }
+  for (const g of regrouperProduits(medicaments)) {
+    if (g.length > 1) ajouter("info", `Même spécialité, regroupée en une seule ligne : ${listeNoms(g)}.`);
   }
 
   // Cadre de prescription
@@ -594,7 +638,8 @@ function construireOrdonnance(selection, poids, options) {
       ajouter("attention", `Isotrétinoïne chez la patiente en âge de procréer : prescription limitée à 1 mois (délivrance dans les 7 jours, test de grossesse mensuel) : ${listeNoms(isotretinoine)}.`);
     }
   }
-  const sansQuantite = options.tubes ? medicaments.filter((l) => estDermocorticoide(l) && !(options.tubes[l.id] > 0)) : [];
+  const sansQuantite = options.tubes ? regrouperProduits(medicaments).map((g) => g[0])
+    .filter((l) => estDermocorticoide(l) && !(options.tubes[cleProduit(l)] > 0)) : [];
   if (sansQuantite.length) ajouter("info", `Nombre de tubes non précisé : ${listeNoms(sansQuantite)}.`);
 
   // Bilan avant traitement et conditions de remboursement : regroupés quand le texte est identique.
@@ -1063,16 +1108,21 @@ function examensProposes(examens, idsMedicaments, idsExamens) {
     $("choix-duree").replaceWith(Object.assign(groupeChoix(
       [[null, "Non précisée"]].concat(DUREES_ORDONNANCE.map((m) => [m, m + " mois"])),
       etat.duree, (v) => { etat.duree = v; rendreOrdonnance(); }, "Durée de l'ordonnance"), { id: "choix-duree" }));
-    const dc = selection.filter(estDermocorticoide).sort(comparerLignes);
-    for (const id of Object.keys(etat.tubes)) if (!etat.selection.has(id)) delete etat.tubes[id];
-    $("reglage-tubes").hidden = dc.length === 0;
-    $("choix-tubes").replaceChildren(...dc.map((l) => {
+    // Un seul choix par produit, même si plusieurs lignes (attaque, entretien) le prescrivent.
+    const produits = regrouperProduits(selection.filter(estDermocorticoide).sort(comparerLignes));
+    const cles = new Set(produits.map((g) => cleProduit(g[0])));
+    for (const k of Object.keys(etat.tubes)) if (!cles.has(k)) delete etat.tubes[k];
+    $("reglage-tubes").hidden = produits.length === 0;
+    $("choix-tubes").replaceChildren(...produits.map((g) => {
+      const l = g[0];
+      const k = cleProduit(l);
       const u = uniteConditionnement(l);
+      const nom = g.length > 1 ? (l.ligne || "").split(" : ")[0] : l.nom;
       return el("div", { class: "ligne-tubes" }, [
-        el("span", { class: "nom-tubes", text: l.nom }),
+        el("span", { class: "nom-tubes", text: nom }),
         groupeChoix([[null, "?"]].concat(NOMBRES_CONDITIONNEMENTS.map((n) => [n, n + " " + (n >= 2 ? u.p : u.s)])),
-          etat.tubes[l.id] || null, (v) => { if (v) etat.tubes[l.id] = v; else delete etat.tubes[l.id]; rendreOrdonnance(); },
-          "Nombre de " + u.p + " pour " + l.nom),
+          etat.tubes[k] || null, (v) => { if (v) etat.tubes[k] = v; else delete etat.tubes[k]; rendreOrdonnance(); },
+          "Nombre de " + u.p + " pour " + nom),
       ]);
     }));
   }
