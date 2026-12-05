@@ -103,7 +103,7 @@ test("Saisie du poids avec virgule", () => {
 // ---------- Ordre des lignes ----------
 test("Ordre : dermocorticoïdes corps avant visage, puis familles 2 à 7", () => {
   const sel = ["doliprane", "protopic", "pmr", "nerisone-visage", "nerisone-corps", "clamoxyl", "mupirocine"].map(L);
-  const r = M.construireOrdonnance(sel, 15, { mentions: false, separerExceptions: false });
+  const r = M.construireOrdonnance(sel, 15, { mentions: false, separerExceptions: false, equivalentDC: false });
   const ordre = r.texte.split("\n").map((t) => t.split(" ").slice(0, 2).join(" "));
   assert.deepEqual(ordre, ["- Nérisone", "- Protopic", "- Mupiderm", "- Préparation", "Prescription à", "- Clamoxyl", "- Doliprane"]);
   assert.match(r.texte.split("\n")[0], /corps, pendant 7 jours ; 1 application par jour, sur les lésions du visage/);
@@ -201,7 +201,7 @@ test("Sans pathologie choisie (ajout individuel) : pas de mention ajoutée", () 
 
 // ---------- Durée de l'ordonnance et nombre de tubes ----------
 test("Durée globale : QSP placé après les médicaments, avant les conseils", () => {
-  const r = M.construireOrdonnance([L("nerisone-corps"), L("conseil-toilette")], null, { duree: 3 });
+  const r = M.construireOrdonnance([L("nerisone-corps"), L("conseil-toilette")], null, { duree: 3, equivalentDC: false });
   const lignes = r.texte.split("\n");
   assert.equal(lignes[1], "QSP 3 mois");
   assert.equal(lignes[3], M.TITRE_CONSEILS);
@@ -237,13 +237,13 @@ test("Isotrétinoïne : alerte au-delà de 1 mois", () => {
   assert.ok(!M.construireOrdonnance([L("isotretinoine")], null, { duree: 1 }).alertes.some((a) => /Isotrétinoïne/.test(a.texte)));
 });
 test("Dermocorticoïdes : nombre de tubes accordé ajouté en fin de ligne", () => {
-  const un = M.construireOrdonnance([L("nerisone-corps")], null, { tubes: { [M.cleProduit(L("nerisone-corps"))]: 1 } });
+  const un = M.construireOrdonnance([L("nerisone-corps")], null, { tubes: { [M.cleProduit(L("nerisone-corps"))]: 1 }, equivalentDC: false });
   assert.match(un.texte, /pendant 7 jours \(1 tube\)$/);
-  const deux = M.construireOrdonnance([L("nerisone-corps")], null, { tubes: { [M.cleProduit(L("nerisone-corps"))]: 2 } });
+  const deux = M.construireOrdonnance([L("nerisone-corps")], null, { tubes: { [M.cleProduit(L("nerisone-corps"))]: 2 }, equivalentDC: false });
   assert.match(deux.texte, /\(2 tubes\)$/);
 });
 test("Dermocorticoïde en lotion : flacons", () => {
-  const r = M.construireOrdonnance([L("diprosone-lotion")], null, { tubes: { [M.cleProduit(L("diprosone-lotion"))]: 3 } });
+  const r = M.construireOrdonnance([L("diprosone-lotion")], null, { tubes: { [M.cleProduit(L("diprosone-lotion"))]: 3 }, equivalentDC: false });
   assert.match(r.texte, /\(3 flacons\)$/);
 });
 test("Nombre de tubes : ignoré hors dermocorticoïdes, signalé si absent", () => {
@@ -291,6 +291,22 @@ test("Produits différents de même molécule : pas de regroupement, alerte cons
 });
 test("Préparations magistrales jamais regroupées", () => {
   assert.notEqual(M.cleProduit(L("pmr")), M.cleProduit(L("pmr2")));
+});
+
+// ---------- Équivalent de classe des dermocorticoïdes ----------
+test("Dermocorticoïdes : mention d'équivalent de classe sous le dernier, avec la classe de chacun", () => {
+  const r = M.construireOrdonnance([L("nerisone-corps"), L("locapred-corps"), L("mupirocine")], null);
+  const lignes = r.texte.split("\n");
+  const i = lignes.findIndex((t) => /^En cas d'indisponibilité/.test(t));
+  assert.ok(i > 0, "mention absente");
+  assert.equal(lignes.filter((t) => /^En cas d'indisponibilité/.test(t)).length, 1);
+  assert.match(lignes[i - 1], /^- Locapred/);
+  assert.match(lignes[i + 1], /^- Mupiderm/);
+  assert.match(lignes[i], /même classe de puissance \(classe .+ pour Nérisone, classe .+ pour Locapred\) et de même forme galénique\.$/);
+});
+test("Dermocorticoïdes : mention désactivable, absente sans dermocorticoïde", () => {
+  assert.ok(!/indisponibilité/.test(M.construireOrdonnance([L("nerisone-corps")], null, { equivalentDC: false }).texte));
+  assert.ok(!/indisponibilité/.test(M.construireOrdonnance([L("mupirocine")], null).texte));
 });
 
 // ---------- Alertes ----------

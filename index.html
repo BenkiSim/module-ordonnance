@@ -186,6 +186,7 @@
           <label><input type="checkbox" id="opt-mentions" checked> Insérer les mentions réglementaires sous les lignes concernées</label>
           <label><input type="checkbox" id="opt-consignes" checked> Insérer les précautions de prise sous les lignes concernées</label>
           <label><input type="checkbox" id="opt-exception" checked> Séparer les médicaments d'exception dans un second bloc</label>
+          <label><input type="checkbox" id="opt-equivalent" checked> Dermocorticoïdes : autoriser un équivalent de même classe en cas d'indisponibilité</label>
         </div>
         <div class="reglage">
           <div class="titre-reglage">Durée de l'ordonnance</div>
@@ -481,6 +482,22 @@ function texteGroupe(groupe, poids) {
   return i < 0 ? textes.join(" ; ") : t;
 }
 
+// Mention placée sous le dernier dermocorticoïde d'un bloc : délivrance d'un équivalent de même
+// classe de puissance et de même forme si le produit prescrit n'est pas disponible.
+function mentionEquivalentDC(groupes) {
+  const produits = groupes.map((g) => g[0]).filter(estDermocorticoide);
+  if (!produits.length) return null;
+  const classes = [];
+  for (const l of produits) {
+    const c = /Classe (I{1,3}|IV)/.exec(l.puissance || "");
+    const marque = (l.ligne || "").split(" (")[0].trim();
+    if (c && marque) classes.push("classe " + c[1] + " pour " + marque);
+  }
+  const detail = classes.length ? " (" + [...new Set(classes)].join(", ") + ")" : "";
+  return "En cas d'indisponibilité " + (produits.length > 1 ? "d'un dermocorticoïde prescrit" : "du dermocorticoïde prescrit")
+    + ", délivrance possible d'un dermocorticoïde de même classe de puissance" + detail + " et de même forme galénique.";
+}
+
 function rendreBloc(liste, poids, options) {
   const sortie = [];
   const groupes = regrouperProduits(liste);
@@ -495,6 +512,9 @@ function rendreBloc(liste, poids, options) {
     if (options.consignes) consignes.forEach((c) => sortie.push(PREFIXE_CONSIGNES + c));
     const suivante = groupes[i + 1];
     if (l.magistrale && !(suivante && suivante[0].magistrale)) sortie.push(MENTION_PMR);
+    if (options.equivalentDC !== false && estDermocorticoide(l) && !groupes.slice(i + 1).some((x) => estDermocorticoide(x[0]))) {
+      sortie.push(mentionEquivalentDC(groupes));
+    }
   });
   if (sortie.length && options.duree) sortie.push(texteDuree(options.duree));
   return sortie.join("\n");
@@ -1135,6 +1155,7 @@ function examensProposes(examens, idsMedicaments, idsExamens) {
     const res = construireOrdonnance(selection, poids, {
       mentions: $("opt-mentions").checked,
       separerExceptions: $("opt-exception").checked,
+      equivalentDC: $("opt-equivalent").checked,
       consignes: $("opt-consignes").checked,
       nomsParId: etat.nomsParId,
       duree: etat.duree,
@@ -1235,6 +1256,7 @@ function examensProposes(examens, idsMedicaments, idsExamens) {
   $("age").addEventListener("change", rendre);
   $("opt-mentions").addEventListener("change", rendreOrdonnance);
   $("opt-exception").addEventListener("change", rendreOrdonnance);
+  $("opt-equivalent").addEventListener("change", rendreOrdonnance);
   $("opt-consignes").addEventListener("change", rendreOrdonnance);
   $("effacer").addEventListener("click", () => {
     etat.selection.clear(); etat.pathologiesChoisies = []; etat.individuelles = []; etat.editions = {};
