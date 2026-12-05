@@ -223,6 +223,7 @@
             <summary class="bouton petit" aria-label="Réglages de l'ordonnance">Réglages <span id="resume-reglages" class="discret"></span></summary>
         <div class="options">
           <label><input type="checkbox" role="switch" id="opt-mentions" checked> Insérer les mentions réglementaires sous les lignes concernées</label>
+          <label><input type="checkbox" role="switch" id="opt-horsamm"> Écrire la mention « Prescription hors autorisation de mise sur le marché »</label>
           <label><input type="checkbox" role="switch" id="opt-consignes" checked> Insérer les précautions de prise sous les lignes concernées</label>
           <label><input type="checkbox" role="switch" id="opt-exception" checked> Séparer les médicaments d'exception dans un second bloc</label>
           <label><input type="checkbox" role="switch" id="opt-equivalent"> Dermocorticoïdes : autoriser un équivalent de même classe en cas d'indisponibilité</label>
@@ -548,7 +549,9 @@ function rendreBloc(liste, poids, options) {
     const quantite = options.tubes && estDermocorticoide(l) ? texteConditionnements(l, options.tubes[cleProduit(l)]) : "";
     const texte = texteGroupe(g, poids);
     sortie.push(PUCE + (l.magistrale ? formaterPreparation(texte) : texte) + (quantite ? " (" + quantite + ")" : ""));
-    const mentions = [...new Set(g.map(texteMention).filter(Boolean))];
+    // Mention hors AMM : écrite seulement si l'option est activée (vignette dans la liste dans tous les cas).
+    const mentions = [...new Set(g.map(texteMention).filter(Boolean))]
+      .filter((m) => m !== MENTION_HORS_AMM || options.mentionHorsAMM === true);
     if (options.mentions) mentions.forEach((m) => sortie.push(m));
     const consignes = [...new Set(g.map((x) => x.consignes).filter(Boolean))];
     if (options.consignes) consignes.forEach((c) => sortie.push(PREFIXE_CONSIGNES + c));
@@ -657,7 +660,14 @@ function construireOrdonnance(selection, poids, options) {
   const horsIndication = triees.filter((l) => { const a = ammDansContexte(l); return a && a.horsIndication; });
   if (horsIndication.length) {
     ajouter("attention", "Hors AMM dans l'indication choisie : "
-      + horsIndication.map((l) => `${l.nom} (${l.contexte})`).join(" ; ") + ". Mention hors AMM ajoutée sous la ligne.");
+      + horsIndication.map((l) => `${l.nom} (${l.contexte})`).join(" ; ") + "."
+      + (options.mentionHorsAMM === true ? " Mention hors AMM ajoutée sous la ligne." : ""));
+  }
+  const sansMentionHorsAMM = triees.filter((l) => texteMention(l) === MENTION_HORS_AMM);
+  if (sansMentionHorsAMM.length && options.mentionHorsAMM !== true) {
+    ajouter("attention", "Mention « Prescription hors autorisation de mise sur le marché » non écrite sur l'ordonnance, "
+      + "alors que la loi la demande pour une prescription hors AMM (art. L. 5121-12-1 du code de la santé publique) : "
+      + listeNoms(sansMentionHorsAMM) + ". À ajouter à la main ou à réactiver dans Réglages.");
   }
   const ammAVerifier = triees.filter((l) => l.statutAMM === "AMM selon l indication" && ammDansContexte(l).aVerifier);
   if (ammAVerifier.length) {
@@ -667,7 +677,7 @@ function construireOrdonnance(selection, poids, options) {
   if (compa.length) ajouter("info", `Accès compassionnel : ${listeNoms(compa)}.`);
   const nr = triees.filter((l) => l.remboursement === "Non remboursé");
   if (nr.length) ajouter("info", `Non remboursé : ${listeNoms(nr)}.`);
-  const avecMention = triees.filter((l) => texteMention(l));
+  const avecMention = triees.filter((l) => texteMention(l) && (texteMention(l) !== MENTION_HORS_AMM || options.mentionHorsAMM === true));
   if (avecMention.length && !options.mentions) {
     ajouter("erreur", `Mentions réglementaires désactivées alors qu'elles sont obligatoires pour : ${listeNoms(avecMention)}.`);
   }
@@ -1198,6 +1208,7 @@ function examensProposes(examens, idsMedicaments, idsExamens) {
       mentions: $("opt-mentions").checked,
       separerExceptions: $("opt-exception").checked,
       equivalentDC: $("opt-equivalent").checked,
+      mentionHorsAMM: $("opt-horsamm").checked,
       consignes: $("opt-consignes").checked,
       nomsParId: etat.nomsParId,
       duree: etat.duree,
@@ -1314,8 +1325,9 @@ function examensProposes(examens, idsMedicaments, idsExamens) {
   $("opt-mentions").addEventListener("change", rendreOrdonnance);
   $("opt-exception").addEventListener("change", rendreOrdonnance);
   $("opt-equivalent").addEventListener("change", rendreOrdonnance);
+  $("opt-horsamm").addEventListener("change", rendreOrdonnance);
   // Menu des réglages : fermé par un clic à l'extérieur ou la touche Échap ; résumé des écarts aux réglages par défaut.
-  const REGLAGES_DEFAUT = { "opt-mentions": true, "opt-consignes": true, "opt-exception": true, "opt-equivalent": false };
+  const REGLAGES_DEFAUT = { "opt-mentions": true, "opt-horsamm": false, "opt-consignes": true, "opt-exception": true, "opt-equivalent": false };
   function majResumeReglages() {
     const n = Object.entries(REGLAGES_DEFAUT).filter(([id, v]) => $(id).checked !== v).length;
     $("resume-reglages").textContent = n ? "(" + n + " modifié" + (n > 1 ? "s" : "") + ")" : "";

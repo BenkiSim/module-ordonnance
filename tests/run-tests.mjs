@@ -177,13 +177,24 @@ test("AMM dans l'indication choisie : pas de mention", () => {
   assert.equal(r.texte.split("\n").length, 1);
   assert.equal(M.ammDansContexte(dans("gel-indication", "Acné")).libelle, "AMM dans cette indication");
 });
-test("Hors de l'indication d'AMM : mention hors AMM ajoutée et alerte", () => {
-  const r = M.construireOrdonnance([dans("gel-indication", "Rosacée")], null);
+test("Hors de l'indication d'AMM, option activée : mention hors AMM ajoutée et alerte", () => {
+  const r = M.construireOrdonnance([dans("gel-indication", "Rosacée")], null, { mentionHorsAMM: true });
   assert.equal(r.texte.split("\n")[1], M.MENTION_HORS_AMM);
   assert.ok(r.alertes.some((a) => /Hors AMM dans l'indication choisie : Gel fictif \(test d'indication\) \(Rosacée\)/.test(a.texte)));
 });
+test("Hors AMM par défaut : mention non écrite, vignette et alerte de rappel légal", () => {
+  const r = M.construireOrdonnance([dans("gel-indication", "Rosacée")], null);
+  assert.ok(!r.texte.includes(M.MENTION_HORS_AMM));
+  assert.equal(M.ammDansContexte(dans("gel-indication", "Rosacée")).libelle, "Hors AMM dans cette indication");
+  assert.ok(r.alertes.some((a) => a.niveau === "attention" && /L\. 5121-12-1/.test(a.texte) && /Gel fictif/.test(a.texte)));
+  assert.ok(!r.alertes.some((a) => /Mentions réglementaires désactivées/.test(a.texte)));
+});
+test("Hors AMM par défaut : les autres mentions restent écrites", () => {
+  const r = M.construireOrdonnance([L("protopic")], null);
+  assert.equal(r.texte.split("\n")[1], "Prescription au titre d'un accès compassionnel en dehors du cadre d'une autorisation de mise sur le marché");
+});
 test("Hors de l'indication d'AMM, mentions désactivées : alerte bloquante", () => {
-  const r = M.construireOrdonnance([dans("gel-indication", "Rosacée")], null, { mentions: false });
+  const r = M.construireOrdonnance([dans("gel-indication", "Rosacée")], null, { mentions: false, mentionHorsAMM: true });
   assert.ok(r.alertes.some((a) => a.niveau === "erreur" && /Mentions réglementaires désactivées/.test(a.texte)));
 });
 test("AMM selon l'indication sans indications renseignées : à vérifier", () => {
