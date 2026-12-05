@@ -16,6 +16,7 @@ Module HTML de prescription modulaire en pédiatrie (pratique française), publi
 | `data/medicaments.json` | Copie de la base Notion "Médicaments". **Généré automatiquement, ne jamais le modifier à la main** : il est écrasé à chaque synchronisation. |
 | `scripts/export-notion.mjs` | Lit la base Notion (API version 2025-09-03, endpoint data_sources) et écrit le JSON. |
 | `.github/workflows/publier.yml` | À chaque push sur main, chaque nuit et à la demande : export Notion (si le secret `NOTION_TOKEN` existe), tests, puis publication sur GitHub Pages. |
+| `scripts/verifier-bdpm.mjs` | Compare `data/medicaments.json` à la Base de données publique des médicaments (spécialité, commercialisation, molécule, forme et dosage, conditions de prescription, remboursement) et écrit `rapports/verification-bdpm.md`. Signale, ne corrige rien. Lancer : `node scripts/verifier-bdpm.mjs`. |
 | `tests/run-tests.mjs` | Tests de la logique et de l'export. Un test en échec bloque la publication. |
 | `tests/fixture.json` | Jeu de lignes de test (certaines fictives). |
 
