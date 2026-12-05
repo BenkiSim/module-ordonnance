@@ -15,7 +15,7 @@ assert.ok(debut > 0 && fin > debut, "Marqueurs LOGIQUE DEBUT / FIN introuvables 
 const code = html.slice(debut, fin);
 const ctx = {};
 vm.createContext(ctx);
-vm.runInContext(code + "\n;globalThis.__ = { texteDuree, dureeLigneJours, MENTION_PMR, calculerDose, genererTexteLigne, construireOrdonnance, comparerLignes, formatMg, lirePoids, descriptionCalcul, filtrerAge, ammDansContexte, TITRE_CONSEILS, MENTION_HORS_AMM, indexPathologies, rechercherPathologies, memeNom, indexLiees, construireConseilsDetailles, PREFIXE_CONSIGNES };", ctx);
+vm.runInContext(code + "\n;globalThis.__ = { fichesConseils, fusionnerEdition, formaterPreparation, texteDuree, dureeLigneJours, MENTION_PMR, calculerDose, genererTexteLigne, construireOrdonnance, comparerLignes, formatMg, lirePoids, descriptionCalcul, filtrerAge, ammDansContexte, TITRE_CONSEILS, MENTION_HORS_AMM, indexPathologies, rechercherPathologies, memeNom, indexLiees, PREFIXE_CONSIGNES };", ctx);
 const M = ctx.__;
 
 const fixture = JSON.parse(await readFile(new URL("tests/fixture.json", racine), "utf8")).lignes;
@@ -333,13 +333,59 @@ test("Lignes liées : index symétrique et alerte si la ligne liée manque", () 
   assert.ok(r.alertes.some((x) => /à prescrire avec Cutacnyl alternance/.test(x.texte)));
   assert.ok(!M.construireOrdonnance([a, b], null).alertes.some((x) => /à prescrire avec/.test(x.texte)));
 });
-test("Conseils détaillés : un bloc par pathologie choisie qui en a", () => {
+test("Fiches conseils : une fiche par pathologie choisie qui en a", () => {
   const idx = M.indexPathologies([], [
     { nom: "Acné", synonymes: [], conseilsDetailles: "- Conseil 1\n- Conseil 2" },
     { nom: "Gale", synonymes: [] },
   ]);
-  assert.equal(M.construireConseilsDetailles(["Acné", "Gale"], idx), "Conseils : Acné\n- Conseil 1\n- Conseil 2");
-  assert.equal(M.construireConseilsDetailles(["Gale"], idx), "");
+  const f = M.fichesConseils(["Acné", "Gale"], idx);
+  assert.equal(f.length, 1);
+  assert.equal(f[0].nom, "Acné");
+  assert.deepEqual([...f[0].consignes], ["Conseil 1", "Conseil 2"]);
+  assert.equal(M.fichesConseils(["Gale"], idx).length, 0);
+});
+
+// ---------- Texte modifié à la main ----------
+test("Modification manuelle : une ligne ajoutée ensuite est reportée à sa place", () => {
+  const avant = "- A : 1 fois\n- C : 3 fois";
+  const apres = "- A : 1 fois\n- B : 2 fois\n- C : 3 fois";
+  const modifie = "- A : 1 fois\n- C : 4 fois (modifié)";
+  assert.equal(M.fusionnerEdition(avant, apres, modifie), "- A : 1 fois\n- B : 2 fois\n- C : 4 fois (modifié)");
+});
+test("Modification manuelle : une ligne retirée est supprimée, la ligne modifiée est gardée", () => {
+  const avant = "- A : 1 fois\n- B : 2 fois\n- C : 3 fois";
+  const apres = "- A : 1 fois\n- C : 3 fois";
+  assert.equal(M.fusionnerEdition(avant, apres, "- A : 1 fois\n- B : 2 fois\n- C : 3 fois, le soir"), "- A : 1 fois\n- C : 3 fois, le soir");
+});
+test("Modification manuelle : ajout en tête si rien ne précède", () => {
+  assert.equal(M.fusionnerEdition("- B", "- A\n- B", "- B modifié"), "- A\n- B modifié");
+});
+test("Modification manuelle : ajout après la seule ligne, elle-même modifiée", () => {
+  assert.equal(M.fusionnerEdition("- A", "- A\n- B\n- C", "- A modifié"), "- A modifié\n- B\n- C");
+});
+
+// ---------- Préparations magistrales ----------
+test("Préparation magistrale : nom, composition en liste puis posologie", () => {
+  assert.equal(M.formaterPreparation("Préparation magistrale (baclofène 1 g, lidocaïne HCl 5 g, Codexial Obase qsp 50 g) crème : 1 application 3 fois par jour"),
+    "Préparation magistrale (crème) :\n  * Baclofène 1 g\n  * Lidocaïne HCl 5 g\n  * Codexial Obase qsp 50 g\n  1 application 3 fois par jour");
+});
+test("Préparation magistrale : décimales conservées, autre nom en tête", () => {
+  assert.equal(M.formaterPreparation("Émollient (glycérolé d'amidon 35 g, cold cream fluide qsp 300 mL) préparation magistrale : 2 applications par jour"),
+    "Préparation magistrale (émollient) :\n  * Glycérolé d'amidon 35 g\n  * Cold cream fluide qsp 300 mL\n  2 applications par jour");
+  assert.match(M.formaterPreparation("Préparation magistrale (acide salicylique 2,5 g, vaseline qsp 50 g) pommade : x"), /\* Acide salicylique 2,5 g\n/);
+});
+test("Préparation magistrale non reconnue : texte inchangé, mention PMR conservée", () => {
+  const r = M.construireOrdonnance([L("pmr")], null);
+  assert.match(r.texte, /^- Préparation magistrale : substance A/);
+  assert.equal(r.texte.split("\n").pop(), M.MENTION_PMR);
+});
+test("Bilan et conditions de remboursement : alertes regroupées", () => {
+  const a = Object.assign({}, L("dupixent"), { id: "a", nom: "Bio A", bilan: "Vaccins à jour.", conditionsRemboursement: "DA sévère." });
+  const b = Object.assign({}, L("dupixent"), { id: "b", nom: "Bio B", molecule: "autre", bilan: "Vaccins à jour." });
+  const r = M.construireOrdonnance([a, b], null);
+  assert.ok(r.alertes.some((x) => x.texte === "Bilan et suivi (Bio A ; Bio B) : Vaccins à jour."));
+  assert.ok(r.alertes.some((x) => x.texte === "Conditions de remboursement (Bio A) : DA sévère."));
+  assert.ok(!/Vaccins/.test(r.texte));
 });
 
 // ---------- Script d'export ----------
@@ -406,6 +452,11 @@ test("Export : consignes, lignes liées et conseils détaillés", () => {
   assert.equal(l.consignes, "À prendre au repas.");
   assert.deepEqual(l.liees, ["423100aa"]);
   assert.deepEqual(convertirPage(pageNotion).liees, []);
+  page.properties["Bilan et suivi"] = { type: "rich_text", rich_text: [{ plain_text: "NFS." }] };
+  page.properties["Conditions de remboursement"] = { type: "rich_text", rich_text: [{ plain_text: "DA sévère." }] };
+  const l2 = convertirPage(page);
+  assert.equal(l2.bilan, "NFS.");
+  assert.equal(l2.conditionsRemboursement, "DA sévère.");
   assert.equal(texteMultiligne("- a<br />- b\n\n- c "), "- a\n- b\n- c");
 });
 test("Export : modèle non rempli ignoré", () => {

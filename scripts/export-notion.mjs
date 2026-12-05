@@ -40,6 +40,8 @@ export const PROPRIETES = {
   mention: "Mention obligatoire",
   consignes: "Consignes de prise",
   liees: "Lignes liées",
+  bilan: "Bilan et suivi",
+  conditionsRemboursement: "Conditions de remboursement",
   ageAMM: "Âge AMM",
   indicationsAMM: "Indications AMM",
 };

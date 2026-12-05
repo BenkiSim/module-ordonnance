@@ -182,7 +182,6 @@
         <div class="options">
           <label><input type="checkbox" id="opt-mentions" checked> Insérer les mentions réglementaires sous les lignes concernées</label>
           <label><input type="checkbox" id="opt-consignes" checked> Insérer les précautions de prise sous les lignes concernées</label>
-          <label><input type="checkbox" id="opt-conseils" checked> Afficher les conseils détaillés des pathologies choisies</label>
           <label><input type="checkbox" id="opt-exception" checked> Séparer les médicaments d'exception dans un second bloc</label>
         </div>
         <div class="reglage">
@@ -196,6 +195,10 @@
         </div>
         <p class="discret" style="margin:8px 0 0">Le texte de l'ordonnance peut être modifié directement avant la copie.</p>
         <div id="sortie"></div>
+        <div class="reglage" id="fiches" hidden>
+          <div class="titre-reglage">Fiches conseils à remettre</div>
+          <div class="choix" id="liste-fiches"></div>
+        </div>
         <div class="rangee" style="margin-top:6px">
           <button class="bouton" id="effacer">Tout effacer</button>
         </div>
@@ -416,11 +419,28 @@ function texteConditionnements(l, n) {
 }
 
 // Chaque médicament est précédé d'un tiret simple ; les mentions restent sans tiret.
+// Préparation magistrale : "Préparation magistrale (A 1 g, B qsp 50 g) pommade : posologie"
+// devient un nom ("Préparation magistrale (pommade) :"), la composition en liste, puis la posologie.
+// Texte non reconnu : renvoyé tel quel.
+function formaterPreparation(texte) {
+  const m = /^(.*?)\(([^()]+)\)\s*([^:]*?)\s*:\s*(.+)$/.exec(texte || "");
+  if (!m) return texte;
+  const composants = m[2].split(/,\s+/).map((c) => c.trim()).filter(Boolean);
+  if (composants.length < 1) return texte;
+  const forme = [m[1].trim(), m[3].trim()]
+    .filter((x) => x && !/^pr[ée]paration magistrale$/i.test(x)).join(" ").toLowerCase();
+  const majuscule = (x) => x.charAt(0).toUpperCase() + x.slice(1);
+  return ["Préparation magistrale" + (forme ? " (" + forme + ")" : "") + " :"]
+    .concat(composants.map((c) => "  * " + majuscule(c)), ["  " + majuscule(m[4].trim())])
+    .join("\n");
+}
+
 function rendreBloc(liste, poids, options) {
   const sortie = [];
   liste.forEach((l, i) => {
     const quantite = options.tubes && estDermocorticoide(l) ? texteConditionnements(l, options.tubes[l.id]) : "";
-    sortie.push(PUCE + genererTexteLigne(l, calculerDose(l, poids)) + (quantite ? " (" + quantite + ")" : ""));
+    const texte = genererTexteLigne(l, calculerDose(l, poids));
+    sortie.push(PUCE + (l.magistrale ? formaterPreparation(texte) : texte) + (quantite ? " (" + quantite + ")" : ""));
     const mention = texteMention(l);
     if (options.mentions && mention) sortie.push(mention);
     if (options.consignes && l.consignes) sortie.push(PREFIXE_CONSIGNES + l.consignes);
@@ -568,6 +588,15 @@ function construireOrdonnance(selection, poids, options) {
   const sansQuantite = options.tubes ? medicaments.filter((l) => estDermocorticoide(l) && !(options.tubes[l.id] > 0)) : [];
   if (sansQuantite.length) ajouter("info", `Nombre de tubes non précisé : ${listeNoms(sansQuantite)}.`);
 
+  // Bilan avant traitement et conditions de remboursement : regroupés quand le texte est identique.
+  const grouper = (cle) => {
+    const g = new Map();
+    for (const l of medicaments) if (l[cle]) { if (!g.has(l[cle])) g.set(l[cle], []); g.get(l[cle]).push(l); }
+    return g;
+  };
+  for (const [texte, ls] of grouper("bilan")) ajouter("info", `Bilan et suivi (${listeNoms(ls)}) : ${texte}`);
+  for (const [texte, ls] of grouper("conditionsRemboursement")) ajouter("info", `Conditions de remboursement (${listeNoms(ls)}) : ${texte}`);
+
   const aValider = triees.filter((l) => l.statut !== "Validée");
   if (aValider.length) ajouter("info", `${aValider.length} ligne(s) non encore validée(s) dans la base.`);
 
@@ -663,14 +692,49 @@ function indexLiees(lignes) {
   return liees;
 }
 
-// Fiche de conseils détaillés des pathologies choisies (version longue, à remettre aux parents).
-function construireConseilsDetailles(pathologiesChoisies, index) {
-  const blocs = [];
+// Fiches conseils à imprimer : une par pathologie choisie qui a des conseils détaillés.
+function fichesConseils(pathologiesChoisies, index) {
+  const fiches = [];
   for (const p of pathologiesChoisies) {
     const e = trouverPathologie(index, p);
-    if (e && e.conseilsDetailles) blocs.push("Conseils : " + e.nom + "\n" + e.conseilsDetailles);
+    if (e && e.conseilsDetailles) fiches.push({ nom: e.nom, consignes: e.conseilsDetailles.split("\n").map((t) => t.replace(/^-\s*/, "").trim()).filter(Boolean) });
   }
-  return blocs.join("\n\n");
+  return fiches;
+}
+
+// Report d'un changement de sélection dans un texte modifié à la main (comparaison ligne à ligne).
+// Les lignes retirées du texte généré sont retirées du texte modifié si elles y figurent encore
+// telles quelles ; les lignes ajoutées sont insérées après la ligne qui les précède dans le texte
+// généré, sinon avant celle qui la suit, sinon au même rang. Les lignes modifiées à la main sont gardées.
+function fusionnerEdition(ancienneBase, nouvelleBase, texteModifie) {
+  const avant = ancienneBase.split("\n");
+  const apres = nouvelleBase.split("\n");
+  const compte = (t) => t.reduce((m, x) => m.set(x, (m.get(x) || 0) + 1), new Map());
+  const nAvant = compte(avant);
+  const nApres = compte(apres);
+  const resultat = texteModifie.split("\n");
+  for (const [ligne, n] of nAvant) {
+    for (let k = (nApres.get(ligne) || 0); k < n; k++) {
+      const i = resultat.lastIndexOf(ligne);
+      if (i >= 0) resultat.splice(i, 1);
+    }
+  }
+  const restants = new Map(nAvant);
+  apres.forEach((ligne, j) => {
+    if (restants.get(ligne) > 0) { restants.set(ligne, restants.get(ligne) - 1); return; }
+    let pos = -1;
+    for (let k = j - 1; k >= 0 && pos < 0; k--) {
+      const i = resultat.lastIndexOf(apres[k]);
+      if (i >= 0) pos = i + 1;
+    }
+    for (let k = j + 1; k < apres.length && pos < 0; k++) {
+      const i = resultat.indexOf(apres[k]);
+      if (i >= 0) pos = i;
+    }
+    if (pos < 0) pos = Math.min(j, resultat.length);
+    resultat.splice(pos, 0, ligne);
+  });
+  return resultat.join("\n");
 }
 // === LOGIQUE FIN ===
 
@@ -743,6 +807,8 @@ function construireConseilsDetailles(pathologiesChoisies, index) {
     const liees = (l.liees || []).map((id) => etat.parId.get(id)).filter(Boolean);
     if (liees.length) b.push(el("span", { class: "badge long b-bleu", text: "Cochée avec : " + liees.map((x) => x.nom).join(" ; ") }));
     if (l.consignes) b.push(el("span", { class: "badge long b-gris", text: "Précautions : " + l.consignes }));
+    if (l.bilan) b.push(el("span", { class: "badge long b-violet", text: "Bilan et suivi : " + l.bilan }));
+    if (l.conditionsRemboursement) b.push(el("span", { class: "badge long b-orange", text: "Remboursé si : " + l.conditionsRemboursement }));
     if (l.statut !== "Validée") b.push(el("span", { class: "badge b-gris", text: "À valider" }));
     if (l.aVerifier) b.push(el("span", { class: "badge long b-orange", text: "À vérifier : " + l.aVerifier }));
     return el("div", { class: "badges" }, b);
@@ -847,7 +913,12 @@ function construireConseilsDetailles(pathologiesChoisies, index) {
 
   // Bloc de texte modifiable. cle : "principal" ou "exception". texte : texte généré par le module.
   function blocTexte(cle, titre, texte) {
-    const edition = etat.editions[cle];
+    let edition = etat.editions[cle];
+    // Sélection modifiée depuis la modification à la main : les lignes ajoutées ou retirées sont reportées.
+    if (edition && edition.base !== texte) {
+      edition = { texte: fusionnerEdition(edition.base, texte, edition.texte), base: texte };
+      if (edition.texte === texte) { delete etat.editions[cle]; edition = null; } else etat.editions[cle] = edition;
+    }
     const zone = el("textarea", { class: "ordonnance", spellcheck: "false", "aria-label": titre || "Ordonnance",
       placeholder: "Aucune ligne sélectionnée." });
     zone.value = edition ? edition.texte : texte;
@@ -860,9 +931,7 @@ function construireConseilsDetailles(pathologiesChoisies, index) {
       zone.classList.toggle("modifiee", Boolean(e));
       note.replaceChildren();
       if (e) {
-        note.append(el("span", { text: e.base !== texte
-          ? "Texte modifié à la main, et la sélection a changé depuis : les changements de sélection ne sont pas repris."
-          : "Texte modifié à la main : doses et mentions non contrôlées par le module." }));
+        note.append(el("span", { text: "Texte modifié à la main : doses et mentions non contrôlées par le module. Les lignes cochées ou décochées ensuite sont reportées." }));
         note.append(el("button", { type: "button", class: "bouton petit", text: "Rétablir le texte généré", onclick: () => {
           delete etat.editions[cle]; rendreOrdonnance();
         } }));
@@ -871,13 +940,35 @@ function construireConseilsDetailles(pathologiesChoisies, index) {
     }
     zone.addEventListener("input", () => {
       if (zone.value === texte) delete etat.editions[cle];
-      else etat.editions[cle] = { texte: zone.value, base: etat.editions[cle] ? etat.editions[cle].base : texte };
+      else etat.editions[cle] = { texte: zone.value, base: texte };
       ajusterHauteur(zone);
       majNote();
     });
     majNote();
     requestAnimationFrame(() => ajusterHauteur(zone));
     return el("div", null, [titre ? el("h3", { text: titre }) : null, zone, note, el("div", { class: "rangee" }, [bouton, message])]);
+  }
+
+  // Impression d'une fiche conseils dans un cadre caché, sans l'afficher dans le module.
+  function imprimerFiche(fiche) {
+    const cadre = document.createElement("iframe");
+    cadre.setAttribute("aria-hidden", "true");
+    Object.assign(cadre.style, { position: "fixed", right: "0", bottom: "0", width: "0", height: "0", border: "0" });
+    document.body.append(cadre);
+    const doc = cadre.contentDocument;
+    doc.open();
+    doc.write("<!doctype html><html lang=\"fr\"><head><meta charset=\"utf-8\"><title></title><style>"
+      + "body{font:13pt/1.5 Arial,sans-serif;margin:18mm;color:#000}h1{font-size:17pt;margin:0 0 12pt}"
+      + "li{margin:0 0 7pt}</style></head><body></body></html>");
+    doc.close();
+    doc.title = "Conseils : " + fiche.nom;
+    const h1 = doc.createElement("h1"); h1.textContent = "Conseils : " + fiche.nom;
+    const ul = doc.createElement("ul");
+    for (const c of fiche.consignes) { const li = doc.createElement("li"); li.textContent = c; ul.append(li); }
+    doc.body.append(h1, ul);
+    cadre.contentWindow.focus();
+    cadre.contentWindow.print();
+    setTimeout(() => cadre.remove(), 60000);
   }
 
   async function copier(texte, zoneTexte, message) {
@@ -937,9 +1028,10 @@ function construireConseilsDetailles(pathologiesChoisies, index) {
     if (!res.texteException) delete etat.editions.exception;
     sortie.replaceChildren(blocTexte("principal", res.texteException ? "Ordonnance" : null, res.texte));
     if (res.texteException) sortie.append(blocTexte("exception", "Ordonnance de médicament d'exception", res.texteException));
-    const conseils = $("opt-conseils").checked ? construireConseilsDetailles(etat.pathologiesChoisies, etat.pathologies) : "";
-    if (!conseils) delete etat.editions.conseils;
-    else sortie.append(blocTexte("conseils", "Conseils détaillés à remettre", conseils));
+    const fiches = fichesConseils(etat.pathologiesChoisies, etat.pathologies);
+    $("fiches").hidden = fiches.length === 0;
+    $("liste-fiches").replaceChildren(...fiches.map((f) =>
+      el("button", { type: "button", text: "Imprimer : " + f.nom, onclick: () => imprimerFiche(f) })));
     const alertes = $("alertes");
     alertes.replaceChildren(...res.alertes.map((a) => el("li", { class: "a-" + a.niveau, text: a.texte })));
     const calculs = $("calculs");
@@ -1020,7 +1112,6 @@ function construireConseilsDetailles(pathologiesChoisies, index) {
   $("opt-mentions").addEventListener("change", rendreOrdonnance);
   $("opt-exception").addEventListener("change", rendreOrdonnance);
   $("opt-consignes").addEventListener("change", rendreOrdonnance);
-  $("opt-conseils").addEventListener("change", rendreOrdonnance);
   $("effacer").addEventListener("click", () => {
     etat.selection.clear(); etat.pathologiesChoisies = []; etat.individuelles = []; etat.editions = {};
     etat.duree = null; etat.tubes = {};
