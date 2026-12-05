@@ -103,6 +103,22 @@
   }
   .vide { color: var(--texte-doux); font-style: italic; }
   .synonymes { color: var(--texte-doux); font-size: .82rem; margin: 2px 0 6px; }
+  .entete-ordonnance { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .entete-ordonnance h2 { margin: 0; }
+  .menu-reglages { position: relative; }
+  .menu-reglages > summary {
+    list-style: none; display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 6px 12px; user-select: none; cursor: pointer;
+    font-size: .9rem; border: 1px solid var(--bord); border-radius: var(--rayon); background: #fff; color: var(--texte);
+  }
+  .menu-reglages > summary:hover { background: var(--fond-doux); }
+  .menu-reglages > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .menu-reglages > summary::-webkit-details-marker { display: none; }
+  .menu-reglages > summary::after { content: "\25BE"; font-size: .8rem; }
+  .menu-reglages[open] > summary { background: var(--accent-doux); border-color: var(--accent); }
+  .menu-reglages .options {
+    position: absolute; right: 0; top: calc(100% + 6px); z-index: 25; width: min(380px, 88vw); margin: 0; padding: 8px 12px;
+    background: #fff; border: 1px solid var(--bord); border-radius: var(--rayon); box-shadow: 0 8px 24px rgba(0,0,0,.14);
+  }
   .options { display: flex; flex-direction: column; gap: 2px; margin: 6px 0 4px; font-size: .9rem; }
   .options label { display: flex; gap: 10px; align-items: center; cursor: pointer; min-height: 42px; }
   /* Boutons à loquet (interrupteurs) */
@@ -201,12 +217,17 @@
     <section class="colonne-ordonnance" id="colonne-ordonnance">
       <div class="panneau">
         <button type="button" class="bouton retour-liste" id="retour-liste">Retour aux traitements</button>
-        <h2>Ordonnance</h2>
+        <div class="entete-ordonnance">
+          <h2>Ordonnance</h2>
+          <details class="menu-reglages" id="menu-reglages">
+            <summary class="bouton petit" aria-label="Réglages de l'ordonnance">Réglages <span id="resume-reglages" class="discret"></span></summary>
         <div class="options">
           <label><input type="checkbox" role="switch" id="opt-mentions" checked> Insérer les mentions réglementaires sous les lignes concernées</label>
           <label><input type="checkbox" role="switch" id="opt-consignes" checked> Insérer les précautions de prise sous les lignes concernées</label>
           <label><input type="checkbox" role="switch" id="opt-exception" checked> Séparer les médicaments d'exception dans un second bloc</label>
-          <label><input type="checkbox" role="switch" id="opt-equivalent" checked> Dermocorticoïdes : autoriser un équivalent de même classe en cas d'indisponibilité</label>
+          <label><input type="checkbox" role="switch" id="opt-equivalent"> Dermocorticoïdes : autoriser un équivalent de même classe en cas d'indisponibilité</label>
+        </div>
+          </details>
         </div>
         <div class="reglage">
           <div class="titre-reglage">Durée de l'ordonnance</div>
@@ -533,7 +554,7 @@ function rendreBloc(liste, poids, options) {
     if (options.consignes) consignes.forEach((c) => sortie.push(PREFIXE_CONSIGNES + c));
     const suivante = groupes[i + 1];
     if (l.magistrale && !(suivante && suivante[0].magistrale)) sortie.push(MENTION_PMR);
-    if (options.equivalentDC !== false && estDermocorticoide(l) && !groupes.slice(i + 1).some((x) => estDermocorticoide(x[0]))) {
+    if (options.equivalentDC === true && estDermocorticoide(l) && !groupes.slice(i + 1).some((x) => estDermocorticoide(x[0]))) {
       sortie.push(mentionEquivalentDC(groupes));
     }
   });
@@ -1293,6 +1314,15 @@ function examensProposes(examens, idsMedicaments, idsExamens) {
   $("opt-mentions").addEventListener("change", rendreOrdonnance);
   $("opt-exception").addEventListener("change", rendreOrdonnance);
   $("opt-equivalent").addEventListener("change", rendreOrdonnance);
+  // Menu des réglages : fermé par un clic à l'extérieur ou la touche Échap ; résumé des écarts aux réglages par défaut.
+  const REGLAGES_DEFAUT = { "opt-mentions": true, "opt-consignes": true, "opt-exception": true, "opt-equivalent": false };
+  function majResumeReglages() {
+    const n = Object.entries(REGLAGES_DEFAUT).filter(([id, v]) => $(id).checked !== v).length;
+    $("resume-reglages").textContent = n ? "(" + n + " modifié" + (n > 1 ? "s" : "") + ")" : "";
+  }
+  for (const id of Object.keys(REGLAGES_DEFAUT)) $(id).addEventListener("change", majResumeReglages);
+  document.addEventListener("click", (e) => { if (!e.target.closest("#menu-reglages")) $("menu-reglages").open = false; });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("menu-reglages").open) { $("menu-reglages").open = false; $("menu-reglages").querySelector("summary").focus(); } });
   $("opt-consignes").addEventListener("change", rendreOrdonnance);
   $("effacer").addEventListener("click", () => {
     etat.selection.clear(); etat.pathologiesChoisies = []; etat.individuelles = []; etat.editions = {};

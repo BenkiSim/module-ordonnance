@@ -295,7 +295,7 @@ test("Préparations magistrales jamais regroupées", () => {
 
 // ---------- Équivalent de classe des dermocorticoïdes ----------
 test("Dermocorticoïdes : mention d'équivalent de classe sous le dernier, avec la classe de chacun", () => {
-  const r = M.construireOrdonnance([L("nerisone-corps"), L("locapred-corps"), L("mupirocine")], null);
+  const r = M.construireOrdonnance([L("nerisone-corps"), L("locapred-corps"), L("mupirocine")], null, { equivalentDC: true });
   const lignes = r.texte.split("\n");
   const i = lignes.findIndex((t) => /^En cas d'indisponibilité/.test(t));
   assert.ok(i > 0, "mention absente");
@@ -304,9 +304,10 @@ test("Dermocorticoïdes : mention d'équivalent de classe sous le dernier, avec 
   assert.match(lignes[i + 1], /^- Mupiderm/);
   assert.match(lignes[i], /même classe de puissance \(classe .+ pour Nérisone, classe .+ pour Locapred\) et de même forme galénique\.$/);
 });
-test("Dermocorticoïdes : mention désactivable, absente sans dermocorticoïde", () => {
+test("Dermocorticoïdes : mention absente par défaut, absente sans dermocorticoïde", () => {
+  assert.ok(!/indisponibilité/.test(M.construireOrdonnance([L("nerisone-corps")], null).texte));
   assert.ok(!/indisponibilité/.test(M.construireOrdonnance([L("nerisone-corps")], null, { equivalentDC: false }).texte));
-  assert.ok(!/indisponibilité/.test(M.construireOrdonnance([L("mupirocine")], null).texte));
+  assert.ok(!/indisponibilité/.test(M.construireOrdonnance([L("mupirocine")], null, { equivalentDC: true }).texte));
 });
 
 // ---------- Alertes ----------
