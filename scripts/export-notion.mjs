@@ -31,6 +31,7 @@ export const PROPRIETES = {
   statut: "Statut",
   aVerifier: "À vérifier",
   doseMgKg: "Dose mg/kg/jour",
+  doseMgM2: "Dose mg/m²/jour",
   prises: "Prises par jour",
   concentration: "Concentration mg/mL",
   dosageUnitaire: "Dosage unitaire mg",
@@ -161,7 +162,7 @@ export function controler(lignes) {
   const avert = [];
   for (const l of lignes) {
     const marqueurs = /\{(mL|mg|unités)\}/.test(l.ligne);
-    if (marqueurs && !(l.doseMgKg > 0 && l.prises > 0)) {
+    if (marqueurs && !((l.doseMgKg > 0 || l.doseMgM2 > 0) && l.prises > 0)) {
       avert.push(`${l.nom} : marqueurs de calcul sans dose ou nombre de prises`);
     }
     if (/\{mL\}/.test(l.ligne) && !(l.concentration > 0)) {
@@ -170,8 +171,11 @@ export function controler(lignes) {
     if (/\{unités\}/.test(l.ligne) && !(l.dosageUnitaire > 0)) {
       avert.push(`${l.nom} : marqueur {unités} sans dosage unitaire`);
     }
-    if (!marqueurs && l.doseMgKg > 0) {
+    if (!marqueurs && (l.doseMgKg > 0 || l.doseMgM2 > 0)) {
       avert.push(`${l.nom} : dose au poids renseignée mais aucun marqueur dans la ligne`);
+    }
+    if (l.doseMgKg > 0 && l.doseMgM2 > 0) {
+      avert.push(`${l.nom} : dose au poids et dose à la surface corporelle renseignées, seule la seconde est utilisée`);
     }
     if (!l.famille) avert.push(`${l.nom} : famille non renseignée`);
   }

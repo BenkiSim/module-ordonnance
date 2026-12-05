@@ -50,6 +50,7 @@
   .bandeau.erreur { background: var(--rouge-doux); color: var(--rouge); }
   .rangee { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
   label.champ { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; color: var(--texte-doux); }
+  .surface { font-size: .78rem; color: var(--texte-doux); min-height: 1em; }
   input[type="text"], input[type="number"], input[type="search"], select {
     font: inherit; padding: 9px 10px; border: 1px solid var(--bord); border-radius: var(--rayon); background: #fff; color: var(--texte);
     min-height: 42px;
@@ -192,6 +193,7 @@
         <div class="rangee">
           <label class="champ">Poids (kg)
             <input type="text" id="poids" inputmode="decimal" autocomplete="off" placeholder="ex. 12,5" style="width:120px">
+            <span class="surface" id="surface" aria-live="polite"></span>
           </label>
           <label class="champ">Tranche d'âge
             <select id="age">
@@ -355,14 +357,28 @@ function lirePoids(valeur) {
   return isNaN(n) ? NaN : n;
 }
 
+// Surface corporelle estimée à partir du seul poids, formule de Costeff (1966) :
+// SC (m²) = (4 x poids + 7) / (poids + 90). Valable chez l'enfant quand la taille n'est pas connue.
+function surfaceCorporelle(poids) {
+  if (!(poids >= POIDS_MIN && poids <= POIDS_MAX)) return null;
+  return (4 * poids + 7) / (poids + 90);
+}
+
+// La ligne est-elle dosée à la surface corporelle (Dose mg/m²/jour) plutôt qu'au poids ?
+function doseSurface(l) {
+  return l.doseMgM2 > 0;
+}
+
 // Calcul d'une dose par prise. Renvoie null si la ligne n'est pas calculée au poids.
+// Dose mg/m²/jour, si elle est remplie, prime sur Dose mg/kg/jour.
 function calculerDose(l, poids) {
   if (!aBesoinDuPoids(l)) return null;
   if (poids === null || poids === undefined) return { ok: false, erreur: "poids requis" };
   if (!(poids >= POIDS_MIN && poids <= POIDS_MAX)) return { ok: false, erreur: "poids hors bornes (0,5 à 150 kg)" };
-  if (!(l.doseMgKg > 0) || !(l.prises > 0)) return { ok: false, erreur: "paramètres de calcul incomplets dans la base" };
+  if (!(l.doseMgKg > 0 || doseSurface(l)) || !(l.prises > 0)) return { ok: false, erreur: "paramètres de calcul incomplets dans la base" };
 
-  const mgJour = poids * l.doseMgKg;
+  const sc = doseSurface(l) ? surfaceCorporelle(poids) : null;
+  const mgJour = sc !== null ? sc * l.doseMgM2 : poids * l.doseMgKg;
   const mgBrut = mgJour / l.prises;
   let mgCible = mgBrut;
   let plafonne = false;
@@ -383,7 +399,7 @@ function calculerDose(l, poids) {
   if (quantite <= 0) { quantite = pas; auMinimum = true; }
   const mgFinal = Number((quantite * par).toFixed(6));
   const ecart = mgCible > 0 ? Math.abs(mgFinal - mgCible) / mgCible : 0;
-  return { ok: true, mgJour, mgBrut, mgCible, plafonne, quantite, unite, pas, mgFinal, ecart, auMinimum };
+  return { ok: true, mgJour, mgBrut, mgCible, plafonne, quantite, unite, pas, mgFinal, ecart, auMinimum, sc };
 }
 
 const NOMS_UNITES = "comprimé|gélule|capsule|sachet|goutte|ampoule|seringue|cuillère|dose";
@@ -612,6 +628,7 @@ function construireOrdonnance(selection, poids, options) {
         continue;
       }
       details.push({ ligne: l, calcul: c });
+      if (c.sc) ajouter("info", `${l.nom} : dose calculée à la surface corporelle (${formatNombre(c.sc, 2)} m², estimée à partir du poids par la formule de Costeff). À recalculer avec la taille si l'enfant a une morphologie atypique.`);
       if (c.plafonne) ajouter("attention", `${l.nom} : dose plafonnée à la dose maximale (${formatMg(l.doseMax)} mg par jour).`);
       if (c.auMinimum) ajouter("attention", `${l.nom} : la dose calculée est inférieure au plus petit pas de mesure, valeur minimale retenue.`);
       if (c.ecart > SEUIL_ECART_FORT) ajouter("erreur", `${l.nom} : l'arrondi s'écarte de ${Math.round(c.ecart * 100)} % de la dose cible (${formatMg(c.mgCible)} mg). Forme ou dosage inadapté à ce poids.`);
@@ -737,7 +754,9 @@ function construireOrdonnance(selection, poids, options) {
 }
 
 function descriptionCalcul(l, c, poids) {
-  const base = `${formatNombre(poids, 1)} kg × ${formatNombre(l.doseMgKg, 3)} mg/kg ÷ ${formatNombre(l.prises, 0)} prise(s) = ${formatMg(c.mgBrut)} mg par prise`;
+  const base = c.sc
+    ? `${formatNombre(poids, 1)} kg, surface corporelle ${formatNombre(c.sc, 2)} m² (Costeff) × ${formatNombre(l.doseMgM2, 3)} mg/m² ÷ ${formatNombre(l.prises, 0)} prise(s) = ${formatMg(c.mgBrut)} mg par prise`
+    : `${formatNombre(poids, 1)} kg × ${formatNombre(l.doseMgKg, 3)} mg/kg ÷ ${formatNombre(l.prises, 0)} prise(s) = ${formatMg(c.mgBrut)} mg par prise`;
   const plafond = c.plafonne ? `, plafonné à ${formatMg(c.mgCible)} mg (dose max ${formatMg(l.doseMax)} mg/jour)` : "";
   let conversion;
   if (c.unite === "mL") conversion = `${formatMg(c.mgCible)} mg ÷ ${formatNombre(l.concentration, 3)} mg/mL, arrondi au pas de ${formatNombre(c.pas)} mL = ${formatNombre(c.quantite)} mL (${formatMg(c.mgFinal)} mg)`;
@@ -921,6 +940,12 @@ function examensProposes(examens, idsMedicaments, idsExamens) {
     return n;
   };
 
+  // Surface corporelle affichée sous le poids (Costeff), pour information et pour les doses en mg/m².
+  function afficherSurface() {
+    const sc = surfaceCorporelle(poidsCourant());
+    $("surface").textContent = sc ? `Surface corporelle : ${formatNombre(sc, 2)} m² (Costeff)` : "";
+  }
+
   function poidsCourant() {
     const p = lirePoids($("poids").value);
     return Number.isNaN(p) ? -1 : p;
@@ -955,7 +980,7 @@ function examensProposes(examens, idsMedicaments, idsExamens) {
       text: l.remboursement === "À vérifier" ? "Remboursement à vérifier" : l.remboursement }));
     for (const c of l.conditions || []) b.push(el("span", { class: "badge b-violet", text: c.replace(" d exception", " d'exception") }));
     if (l.magistrale) b.push(el("span", { class: "badge b-bleu", text: "PMR" }));
-    if (aBesoinDuPoids(l)) b.push(el("span", { class: "badge b-gris", text: "Calcul au poids" }));
+    if (aBesoinDuPoids(l)) b.push(el("span", { class: "badge b-gris", text: doseSurface(l) ? "Calcul en mg/m²" : "Calcul au poids" }));
     const liees = (l.liees || []).map((id) => etat.parId.get(id)).filter(Boolean);
     if (liees.length) b.push(el("span", { class: "badge long b-bleu", text: "Cochée avec : " + liees.map((x) => x.nom).join(" ; ") }));
     if (l.consignes) b.push(el("span", { class: "badge long b-gris", text: "Précautions : " + l.consignes }));
@@ -1321,6 +1346,7 @@ function examensProposes(examens, idsMedicaments, idsExamens) {
   document.addEventListener("click", (e) => { if (!e.target.closest(".recherche")) fermerSuggestions(); });
   $("bascule-affichage").addEventListener("click", () => { etat.compact = !etat.compact; rendreListes(); majBascule(); });
   $("poids").addEventListener("input", rendre);
+  $("poids").addEventListener("input", afficherSurface);
   $("age").addEventListener("change", rendre);
   $("opt-mentions").addEventListener("change", rendreOrdonnance);
   $("opt-exception").addEventListener("change", rendreOrdonnance);

@@ -15,7 +15,7 @@ assert.ok(debut > 0 && fin > debut, "Marqueurs LOGIQUE DEBUT / FIN introuvables 
 const code = html.slice(debut, fin);
 const ctx = {};
 vm.createContext(ctx);
-vm.runInContext(code + "\n;globalThis.__ = { cleProduit, construireExamens, examensProposes, fichesConseils, fusionnerEdition, formaterPreparation, texteDuree, dureeLigneJours, MENTION_PMR, calculerDose, genererTexteLigne, construireOrdonnance, comparerLignes, formatMg, lirePoids, descriptionCalcul, filtrerAge, ammDansContexte, TITRE_CONSEILS, MENTION_HORS_AMM, indexPathologies, rechercherPathologies, memeNom, indexLiees, PREFIXE_CONSIGNES };", ctx);
+vm.runInContext(code + "\n;globalThis.__ = { cleProduit, construireExamens, examensProposes, fichesConseils, fusionnerEdition, formaterPreparation, texteDuree, dureeLigneJours, MENTION_PMR, calculerDose, surfaceCorporelle, genererTexteLigne, construireOrdonnance, comparerLignes, formatMg, lirePoids, descriptionCalcul, filtrerAge, ammDansContexte, TITRE_CONSEILS, MENTION_HORS_AMM, indexPathologies, rechercherPathologies, memeNom, indexLiees, PREFIXE_CONSIGNES };", ctx);
 const M = ctx.__;
 
 const fixture = JSON.parse(await readFile(new URL("tests/fixture.json", racine), "utf8")).lignes;
@@ -32,6 +32,51 @@ function test(nom, fn) {
   try { fn(); } catch (e) { echecs.push(nom + "\n   " + e.message); }
 }
 const ligne = (id, poids) => M.genererTexteLigne(L(id), M.calculerDose(L(id), poids));
+
+// ---------- Calcul à la surface corporelle (mg/m²) ----------
+const mtx = { id: "mtx", nom: "Méthotrexate 2,5 mg (mg/m²)", famille: "6. Traitements systémiques", magistrale: false,
+  ligne: "Méthotrexate (méthotrexate) comprimé 2,5 mg : {unités} comprimés ({mg} mg) en une seule prise par semaine",
+  doseMgM2: 10, prises: 1, dosageUnitaire: 2.5, arrondi: 1, doseMax: 25, conditions: [] };
+test("Surface corporelle de Costeff : 10 kg = 0,47 m², 70 kg = 1,79 m²", () => {
+  assert.equal(Number(M.surfaceCorporelle(10).toFixed(2)), 0.47);
+  assert.equal(Number(M.surfaceCorporelle(70).toFixed(2)), 1.79);
+  assert.equal(M.surfaceCorporelle(0), null);
+  assert.equal(M.surfaceCorporelle(200), null);
+});
+test("Méthotrexate 10 mg/m² à 20 kg : 0,79 m², 7,9 mg, 3 comprimés (7,5 mg)", () => {
+  const c = M.calculerDose(mtx, 20);
+  assert.equal(Number(c.sc.toFixed(2)), 0.79);
+  assert.equal(c.quantite, 3);
+  assert.equal(M.genererTexteLigne(mtx, c), "Méthotrexate (méthotrexate) comprimé 2,5 mg : 3 comprimés (7,5 mg) en une seule prise par semaine");
+});
+test("Dose mg/m² plafonnée par Dose max", () => {
+  const c = M.calculerDose(Object.assign({}, mtx, { doseMgM2: 20 }), 70);
+  assert.ok(c.plafonne);
+  assert.equal(c.mgFinal, 25);
+});
+test("Dose mg/m² prioritaire sur Dose mg/kg/jour, description du calcul en m²", () => {
+  const l = Object.assign({}, mtx, { doseMgKg: 5 });
+  const c = M.calculerDose(l, 20);
+  assert.equal(c.quantite, 3);
+  assert.match(M.descriptionCalcul(l, c, 20), /surface corporelle 0,79 m² \(Costeff\) × 10 mg\/m²/);
+});
+test("Alerte d'information pour une dose à la surface corporelle", () => {
+  const r = M.construireOrdonnance([mtx], 20, {});
+  assert.ok(r.alertes.some((a) => a.niveau === "info" && /surface corporelle \(0,79 m²/.test(a.texte)));
+});
+test("Préparation magistrale au poids : dose en mg dans la composition", () => {
+  const pmr = { id: "pmr-acitretine", nom: "Acitrétine PMR", famille: "6. Traitements systémiques", magistrale: true,
+    ligne: "Préparation magistrale (acitrétine {mg} mg, excipient qsp 1 gélule) gélule : 1 gélule par jour au cours du repas",
+    doseMgKg: 1, prises: 1, arrondi: 1, doseMax: 35, conditions: [] };
+  const r = M.construireOrdonnance([pmr], 12, {});
+  assert.match(r.texte, /- Préparation magistrale \(gélule\) :\n  \* Acitrétine 12 mg\n  \* Excipient qsp 1 gélule\n  1 gélule par jour au cours du repas/);
+  assert.equal(M.construireOrdonnance([pmr], 50, {}).texte.includes("Acitrétine 35 mg"), true);
+});
+
+test("Export : une ligne dosée en mg/m² n'est pas signalée comme incomplète", () => {
+  const avert = controler([{ nom: "MTX", ligne: "MTX : {mg} mg", doseMgM2: 10, prises: 1, famille: "6. Traitements systémiques" }]);
+  assert.deepEqual(avert, []);
+});
 
 // ---------- Calcul au poids ----------
 test("Clamoxyl 12 kg : 300 mg par prise, 6 mL", () => {
@@ -468,6 +513,7 @@ const pageNotion = {
     "Famille": { type: "select", select: { name: "6. Traitements systémiques" } },
     "Préparation magistrale": { type: "checkbox", checkbox: false },
     "Dose mg/kg/jour": { type: "number", number: 10 },
+    "Dose mg/m²/jour": { type: "number", number: null },
     "Prises par jour": { type: "number", number: 2 },
     "Concentration mg/mL": { type: "number", number: 10 },
     "Conditions de prescription": { type: "multi_select", multi_select: [] },
@@ -481,6 +527,7 @@ test("Export : conversion d'une page Notion", () => {
   assert.equal(l.molecule, null);
   assert.deepEqual(l.pathologies, ["Gale"]);
   assert.equal(l.doseMgKg, 10);
+  assert.equal(l.doseMgM2, null);
   assert.equal(l.mention, null);
   assert.deepEqual(l.ages, []);
   assert.equal(l.magistrale, false);
