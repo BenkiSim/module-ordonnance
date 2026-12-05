@@ -65,6 +65,8 @@ Dans `index.html`, toute la logique métier (calculs, ordre, mentions, alertes) 
 - Médicaments d'exception : placés dans un second bloc à copier (formulaire spécifique), sauf si toute la sélection en relève.
 - Statut AMM, remboursement et conditions de prescription sont affichés en badges et en alertes, hors du texte copié. Le statut AMM affiché dépend de la pathologie dans laquelle la ligne est cochée.
 - Le texte de l'ordonnance est modifiable à la main avant la copie. Une modification est signalée (doses et mentions non contrôlées) et peut être annulée ("Rétablir le texte généré"). Un changement de sélection ensuite est reporté ligne à ligne (`fusionnerEdition`) : lignes ajoutées insérées à leur place, lignes retirées supprimées si elles n'ont pas été modifiées, lignes modifiées conservées.
+- Options de l'ordonnance (mentions, précautions, médicaments d'exception, équivalent de classe) : boutons à loquet (case à cocher stylée, `role="switch"`).
+- Mise en page : deux colonnes dès 760 px de large ; la colonne de l'ordonnance reste visible (position collante) et défile seule, sans avoir à descendre au bas de la liste. Plus étroit (colonnes empilées) : bouton flottant "Voir l'ordonnance (n)" tant que l'ordonnance n'est pas visible, et bouton "Retour aux traitements" en tête de l'ordonnance.
 - Affichage des lignes : compact par défaut (nom seul, détail dans une fenêtre au survol ou au focus), bouton pour revenir à l'affichage détaillé.
 
 ## Contraintes de publication

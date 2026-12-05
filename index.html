@@ -34,8 +34,16 @@
   h3 { font-size: .95rem; margin: 14px 0 6px; color: var(--texte-doux); text-transform: uppercase; letter-spacing: .03em; }
   .sous-titre { color: var(--texte-doux); font-size: .85rem; margin: 0 0 12px; }
   .grille { display: grid; grid-template-columns: 1fr; gap: 14px; }
-  @media (min-width: 900px) { .grille { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; }
-    .colonne-ordonnance { position: sticky; top: 8px; } }
+  @media (min-width: 760px) { .grille { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; }
+    .colonne-ordonnance { position: sticky; top: 8px; max-height: calc(100vh - 16px); overflow-y: auto; overscroll-behavior: contain; }
+    .aller-ordonnance, .retour-liste { display: none !important; } }
+  /* Écran étroit : bouton flottant vers l'ordonnance, et retour vers la liste */
+  .aller-ordonnance {
+    position: fixed; right: 12px; bottom: 12px; z-index: 30; min-height: 46px; padding: 10px 16px; border-radius: 999px;
+    border: 0; background: var(--accent); color: #fff; font: inherit; font-weight: 600; box-shadow: 0 6px 18px rgba(0,0,0,.2); cursor: pointer;
+  }
+  .aller-ordonnance[hidden] { display: none; }
+  .retour-liste { margin: 0 0 8px; }
   .panneau { border: 1px solid var(--bord); border-radius: var(--rayon); padding: 12px; background: var(--fond); }
   .bandeau { border-radius: var(--rayon); padding: 8px 12px; margin-bottom: 12px; font-size: .9rem; }
   .bandeau.attention { background: var(--orange-doux); color: var(--orange); }
@@ -95,9 +103,20 @@
   }
   .vide { color: var(--texte-doux); font-style: italic; }
   .synonymes { color: var(--texte-doux); font-size: .82rem; margin: 2px 0 6px; }
-  .options { display: flex; flex-direction: column; gap: 6px; margin: 6px 0 4px; font-size: .9rem; }
-  .options label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
-  .options input { width: 18px; height: 18px; }
+  .options { display: flex; flex-direction: column; gap: 2px; margin: 6px 0 4px; font-size: .9rem; }
+  .options label { display: flex; gap: 10px; align-items: center; cursor: pointer; min-height: 42px; }
+  /* Boutons à loquet (interrupteurs) */
+  .options input[type="checkbox"] {
+    appearance: none; -webkit-appearance: none; flex: none; position: relative; width: 42px; height: 24px; margin: 0;
+    border-radius: 999px; background: #c7cdd4; cursor: pointer; transition: background .15s;
+  }
+  .options input[type="checkbox"]::before {
+    content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%;
+    background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: transform .15s;
+  }
+  .options input[type="checkbox"]:checked { background: var(--accent); }
+  .options input[type="checkbox"]:checked::before { transform: translateX(18px); }
+  .options input[type="checkbox"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   ul.alertes { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-direction: column; gap: 6px; }
   ul.alertes li { padding: 7px 10px; border-radius: var(--rayon); font-size: .88rem; }
   li.a-erreur { background: var(--rouge-doux); color: var(--rouge); }
@@ -179,14 +198,15 @@
       </div>
     </section>
 
-    <section class="colonne-ordonnance">
+    <section class="colonne-ordonnance" id="colonne-ordonnance">
       <div class="panneau">
+        <button type="button" class="bouton retour-liste" id="retour-liste">Retour aux traitements</button>
         <h2>Ordonnance</h2>
         <div class="options">
-          <label><input type="checkbox" id="opt-mentions" checked> Insérer les mentions réglementaires sous les lignes concernées</label>
-          <label><input type="checkbox" id="opt-consignes" checked> Insérer les précautions de prise sous les lignes concernées</label>
-          <label><input type="checkbox" id="opt-exception" checked> Séparer les médicaments d'exception dans un second bloc</label>
-          <label><input type="checkbox" id="opt-equivalent" checked> Dermocorticoïdes : autoriser un équivalent de même classe en cas d'indisponibilité</label>
+          <label><input type="checkbox" role="switch" id="opt-mentions" checked> Insérer les mentions réglementaires sous les lignes concernées</label>
+          <label><input type="checkbox" role="switch" id="opt-consignes" checked> Insérer les précautions de prise sous les lignes concernées</label>
+          <label><input type="checkbox" role="switch" id="opt-exception" checked> Séparer les médicaments d'exception dans un second bloc</label>
+          <label><input type="checkbox" role="switch" id="opt-equivalent" checked> Dermocorticoïdes : autoriser un équivalent de même classe en cas d'indisponibilité</label>
         </div>
         <div class="reglage">
           <div class="titre-reglage">Durée de l'ordonnance</div>
@@ -221,6 +241,7 @@
     </section>
   </div>
 </main>
+<button type="button" class="aller-ordonnance" id="aller-ordonnance" hidden>Voir l'ordonnance</button>
 
 <script>
 // === LOGIQUE DEBUT ===
@@ -1182,6 +1203,7 @@ function examensProposes(examens, idsMedicaments, idsExamens) {
     const calculs = $("calculs");
     calculs.replaceChildren(...res.details.map((d) => el("li", { text: descriptionCalcul(d.ligne, d.calcul, poids) })));
     $("bloc-calculs").hidden = res.details.length === 0;
+    majBoutonOrdonnance();
   }
 
   function majBascule() {
@@ -1189,6 +1211,20 @@ function examensProposes(examens, idsMedicaments, idsExamens) {
     $("liste-pathologies").classList.toggle("compact", etat.compact);
     $("liste-individuelles").classList.toggle("compact", etat.compact);
   }
+
+  // Écran étroit (colonnes empilées) : bouton flottant vers l'ordonnance tant qu'elle n'est pas visible.
+  let ordonnanceVisible = false;
+  function majBoutonOrdonnance() {
+    const n = etat.selection.size + etat.examensChoisis.size;
+    $("aller-ordonnance").textContent = n ? "Voir l'ordonnance (" + n + ")" : "Voir l'ordonnance";
+    $("aller-ordonnance").hidden = ordonnanceVisible || n === 0;
+  }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((entrees) => { ordonnanceVisible = entrees[0].isIntersecting; majBoutonOrdonnance(); })
+      .observe($("colonne-ordonnance"));
+  }
+  $("aller-ordonnance").addEventListener("click", () => $("colonne-ordonnance").scrollIntoView({ behavior: "smooth", block: "start" }));
+  $("retour-liste").addEventListener("click", () => $("recherche").scrollIntoView({ behavior: "smooth", block: "center" }));
 
   function rendre() {
     majBascule();
