@@ -1,5 +1,5 @@
 {
-  "genere": "2026-12-06T13:07:36.762Z",
+  "genere": "2026-12-06T17:30:04.089Z",
   "source": "Notion, bases Médicaments, Pathologies, Packs, Examens et soins",
   "pathologies": [
     {
@@ -3726,7 +3726,7 @@
       "famille": "6. Traitements systémiques",
       "zone": null,
       "puissance": null,
-      "situation": "Traitement de base",
+      "situation": "Complication ou forme active",
       "magistrale": false,
       "ages": [
         "Enfant",
@@ -8897,7 +8897,7 @@
       "famille": "7. Traitements symptomatiques",
       "zone": null,
       "puissance": null,
-      "situation": "Traitement de base",
+      "situation": "Complication ou forme active",
       "magistrale": false,
       "ages": [
         "Nourrisson",
