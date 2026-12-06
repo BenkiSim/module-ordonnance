@@ -1,5 +1,5 @@
 {
-  "genere": "2026-12-05T16:42:22.786Z",
+  "genere": "2026-12-06T13:07:36.762Z",
   "source": "Notion, bases Médicaments, Pathologies, Packs, Examens et soins",
   "pathologies": [
     {
@@ -3441,6 +3441,280 @@
       "statut": "À valider",
       "aVerifier": "Source : fiche SFDP terbinafine 2021.",
       "ordre": 12
+    },
+    {
+      "id": "42e19207651b81b8855cc13503d89f63",
+      "nom": "Bilan avant acitrétine",
+      "type": "Biologie",
+      "ligne": "Prélèvement sanguin : ASAT, ALAT, cholestérol total, triglycérides ; bêta-hCG plasmatiques chez l'adolescente réglée",
+      "pathologies": [
+        "Ichtyose",
+        "Kératodermie palmoplantaire",
+        "Maladie de Darier",
+        "Psoriasis"
+      ],
+      "medicaments": [
+        "42d19207651b81f68a1ad6f8c05dd0c5",
+        "42d19207651b810ba2e5d185cfffd6ad",
+        "42d19207651b814a92e4e2f6c5a3f20e"
+      ],
+      "situation": "Avant traitement",
+      "statut": "À valider",
+      "aVerifier": "Créée le 6 décembre 2026 d'après la fiche SFDP acitrétine 2020.",
+      "ordre": 20
+    },
+    {
+      "id": "42e19207651b816c8bd6fbca3c89fb79",
+      "nom": "Suivi sous acitrétine",
+      "type": "Biologie",
+      "ligne": "Prélèvement sanguin : ASAT, ALAT, cholestérol total, triglycérides tous les 15 jours pendant 2 mois, puis tous les 2 mois ; bêta-hCG plasmatiques tous les 2 mois chez l'adolescente réglée",
+      "pathologies": [
+        "Ichtyose",
+        "Kératodermie palmoplantaire",
+        "Maladie de Darier",
+        "Psoriasis"
+      ],
+      "medicaments": [
+        "42d19207651b81f68a1ad6f8c05dd0c5",
+        "42d19207651b810ba2e5d185cfffd6ad",
+        "42d19207651b814a92e4e2f6c5a3f20e"
+      ],
+      "situation": "Suivi",
+      "statut": "À valider",
+      "aVerifier": "Créée le 6 décembre 2026 d'après la fiche SFDP acitrétine 2020. Suivi pouvant être allégé dans les ichtyoses génétiques. bêta-hCG à poursuivre au moins 2 mois (au mieux 2 ans) après l'arrêt selon la SFDP : durée après arrêt à confronter au RCP.",
+      "ordre": 21
+    },
+    {
+      "id": "42e19207651b81c78bc3f6c823a62615",
+      "nom": "Bilan avant méthotrexate",
+      "type": "Biologie",
+      "ligne": "Prélèvement sanguin : créatinine, NFS-plaquettes, ASAT, ALAT, sérologies des hépatites B et C",
+      "pathologies": [
+        "Dermatite atopique",
+        "Morphée",
+        "Pelade",
+        "Psoriasis"
+      ],
+      "medicaments": [
+        "42d19207651b81ebaa5ad31474f3b97e",
+        "42d19207651b810d9679eec5f9876a9a"
+      ],
+      "situation": "Avant traitement",
+      "statut": "À valider",
+      "aVerifier": "Créée le 6 décembre 2026 d'après la fiche SFDP méthotrexate 2020. Échographie abdominale, ECG et EFR seulement en cas de facteurs de risque.",
+      "ordre": 22
+    },
+    {
+      "id": "42e19207651b8124a1eaf5c025c488f8",
+      "nom": "Suivi sous méthotrexate",
+      "type": "Biologie",
+      "ligne": "Prélèvement sanguin 1 à 2 jours avant la prise hebdomadaire : créatinine, NFS-plaquettes, ASAT, ALAT, 1 mois après le début du traitement (ou après chaque augmentation de dose), puis tous les 3 à 4 mois",
+      "pathologies": [
+        "Dermatite atopique",
+        "Morphée",
+        "Pelade",
+        "Psoriasis"
+      ],
+      "medicaments": [
+        "42d19207651b81ebaa5ad31474f3b97e",
+        "42d19207651b810d9679eec5f9876a9a"
+      ],
+      "situation": "Suivi",
+      "statut": "À valider",
+      "aVerifier": "Créée le 6 décembre 2026 d'après la fiche SFDP méthotrexate 2020 (fréquence pouvant être plus faible que chez l'adulte).",
+      "ordre": 23
+    },
+    {
+      "id": "42e19207651b81a684bfce8bef18e644",
+      "nom": "Bilan avant dapsone",
+      "type": "Biologie",
+      "ligne": "Prélèvement sanguin : recherche d'un déficit en G6PD, NFS-plaquettes, réticulocytes, bilan hépatique, créatinine",
+      "pathologies": [
+        "Dermatite herpétiforme",
+        "Dermatose à IgA linéaire",
+        "Épidermolyse bulleuse acquise"
+      ],
+      "medicaments": [
+        "42d19207651b81819d9fec57c40168f1"
+      ],
+      "situation": "Avant traitement",
+      "statut": "À valider",
+      "aVerifier": "Créée le 6 décembre 2026 d'après la fiche SFDP dapsone 2017 (bilan hépatique et rénal sans détail des dosages).",
+      "ordre": 24
+    },
+    {
+      "id": "42e19207651b8139a24fdedf1950fee5",
+      "nom": "Suivi du premier mois sous dapsone",
+      "type": "Biologie",
+      "ligne": "Prélèvement sanguin toutes les semaines pendant le premier mois : NFS-plaquettes, réticulocytes, méthémoglobinémie ; bilan hépatique et créatinine à 1 mois",
+      "pathologies": [
+        "Dermatite herpétiforme",
+        "Dermatose à IgA linéaire",
+        "Épidermolyse bulleuse acquise"
+      ],
+      "medicaments": [
+        "42d19207651b81819d9fec57c40168f1"
+      ],
+      "situation": "Suivi",
+      "statut": "À valider",
+      "aVerifier": "Créée le 6 décembre 2026 d'après la fiche SFDP dapsone 2017.",
+      "ordre": 25
+    },
+    {
+      "id": "42e19207651b8103a349c2e0d866b251",
+      "nom": "Suivi prolongé sous dapsone",
+      "type": "Biologie",
+      "ligne": "Prélèvement sanguin : NFS-plaquettes et réticulocytes tous les mois pendant 5 mois, puis tous les 3 mois ; bilan hépatique et créatinine tous les 3 mois",
+      "pathologies": [
+        "Dermatite herpétiforme",
+        "Dermatose à IgA linéaire",
+        "Épidermolyse bulleuse acquise"
+      ],
+      "medicaments": [
+        "42d19207651b81819d9fec57c40168f1"
+      ],
+      "situation": "Suivi",
+      "statut": "À valider",
+      "aVerifier": "Créée le 6 décembre 2026 d'après la fiche SFDP dapsone 2017.",
+      "ordre": 26
+    },
+    {
+      "id": "42e19207651b813dbcc5c1b4da25c62a",
+      "nom": "Bilan avant hydroxychloroquine",
+      "type": "Biologie",
+      "ligne": "Prélèvement sanguin : NFS-plaquettes, bilan hépatique, urée, créatinine",
+      "pathologies": [
+        "Dermatomyosite",
+        "Lupus"
+      ],
+      "medicaments": [
+        "42d19207651b81929575e801407424a7"
+      ],
+      "situation": "Avant traitement",
+      "statut": "À valider",
+      "aVerifier": "Créée le 6 décembre 2026 d'après la fiche SFDP hydroxychloroquine 2019. Suivi biologique selon les facteurs de risque, non systématique.",
+      "ordre": 27
+    },
+    {
+      "id": "42e19207651b81d3be75d83965621d91",
+      "nom": "Examen ophtalmologique avant hydroxychloroquine",
+      "type": "Autre examen",
+      "ligne": "Consultation ophtalmologique avant le traitement ou dans les premières semaines : fond d'œil, champ visuel automatisé, examen à la lampe à fente et au moins un examen parmi ERG multifocal, clichés du fond d'œil en autofluorescence ou OCT-SD",
+      "pathologies": [
+        "Dermatomyosite",
+        "Lupus"
+      ],
+      "medicaments": [
+        "42d19207651b81929575e801407424a7"
+      ],
+      "situation": "Avant traitement",
+      "statut": "À valider",
+      "aVerifier": "Créée le 6 décembre 2026 d'après la fiche SFDP hydroxychloroquine 2019. Bilan à refaire après 5 ans d'exposition ou en cas d'anomalie.",
+      "ordre": 28
+    },
+    {
+      "id": "42e19207651b819da87aded8b8c77831",
+      "nom": "Bilan avant sélumétinib",
+      "type": "Biologie",
+      "ligne": "Prélèvement sanguin : bilan hépatique, créatinine, NFS-plaquettes, CPK, albuminémie",
+      "pathologies": [
+        "Neurofibromatose de type 1"
+      ],
+      "medicaments": [
+        "42d19207651b811da0c2c4fb26aa952e"
+      ],
+      "situation": "Avant traitement",
+      "statut": "À valider",
+      "aVerifier": "Créée le 6 décembre 2026 d'après la fiche SFDP sélumétinib 2024.",
+      "ordre": 29
+    },
+    {
+      "id": "42e19207651b81619eb4e882ddde7c6e",
+      "nom": "Suivi sous sélumétinib",
+      "type": "Biologie",
+      "ligne": "Prélèvement sanguin tous les mois pendant 3 mois, puis tous les 3 mois : bilan hépatique, créatinine, NFS-plaquettes, CPK, albuminémie",
+      "pathologies": [
+        "Neurofibromatose de type 1"
+      ],
+      "medicaments": [
+        "42d19207651b811da0c2c4fb26aa952e"
+      ],
+      "situation": "Suivi",
+      "statut": "À valider",
+      "aVerifier": "Créée le 6 décembre 2026 d'après la fiche SFDP sélumétinib 2024 : la fiche indique un bilan mensuel puis trimestriel sans en préciser le contenu ; contenu repris du bilan initial, à valider.",
+      "ordre": 30
+    },
+    {
+      "id": "42e19207651b81b69cc6db429ed3be5e",
+      "nom": "Examens ophtalmologique et cardiaque sous sélumétinib",
+      "type": "Autre examen",
+      "ligne": "Examen ophtalmologique, ECG avec mesure du QTc et échocardiographie avec mesure de la FEVG avant traitement ; examen ophtalmologique et FEVG tous les 3 mois",
+      "pathologies": [
+        "Neurofibromatose de type 1"
+      ],
+      "medicaments": [
+        "42d19207651b811da0c2c4fb26aa952e"
+      ],
+      "situation": "Suivi",
+      "statut": "À valider",
+      "aVerifier": "Créée le 6 décembre 2026 d'après la fiche SFDP sélumétinib 2024. ECG de suivi non précisé par la fiche.",
+      "ordre": 31
+    },
+    {
+      "id": "42e19207651b813f87a4ce8b9dbe5eb3",
+      "nom": "IRM des neurofibromes plexiformes sous sélumétinib",
+      "type": "Imagerie",
+      "ligne": "IRM des neurofibromes plexiformes (volumétrique si possible) tous les 3 à 6 mois",
+      "pathologies": [
+        "Neurofibromatose de type 1"
+      ],
+      "medicaments": [
+        "42d19207651b811da0c2c4fb26aa952e"
+      ],
+      "situation": "Suivi",
+      "statut": "À valider",
+      "aVerifier": "Créée le 6 décembre 2026 d'après la fiche SFDP sélumétinib 2024.",
+      "ordre": 32
+    },
+    {
+      "id": "42e19207651b8184b04cc0ba957d30f9",
+      "nom": "Bilan avant sirolimus",
+      "type": "Biologie",
+      "ligne": "Prélèvement sanguin à jeun : NFS-plaquettes, CRP, gamma-GT, ASAT, ALAT, phosphatases alcalines, créatinine, urée, cholestérol, triglycérides, glycémie, sérologies VIH, VHB et VHC, QuantiFERON ; bêta-hCG chez l'adolescente ; fibrinogène, D-dimères et facteur V si composante veineuse ou phénomène de Kasabach-Merritt",
+      "pathologies": [
+        "Hémangioendothéliome kaposiforme",
+        "Malformation artério-veineuse",
+        "Malformation lymphatique",
+        "Malformation veineuse"
+      ],
+      "medicaments": [
+        "42d19207651b81b4abced361e82ba25e",
+        "42d19207651b81108a09c96a5fd935fb"
+      ],
+      "situation": "Avant traitement",
+      "statut": "À valider",
+      "aVerifier": "Créée le 6 décembre 2026 d'après la fiche SFDP sirolimus 2024. Radiographie pulmonaire en cas de facteur de risque de tuberculose.",
+      "ordre": 33
+    },
+    {
+      "id": "42e19207651b814db09bc394a9552bec",
+      "nom": "Suivi sous sirolimus",
+      "type": "Biologie",
+      "ligne": "Prélèvement sanguin à jeun, avant la prise, à 1 mois puis tous les 3 mois : NFS-plaquettes, CRP, gamma-GT, ASAT, ALAT, phosphatases alcalines, créatinine, urée, cholestérol, triglycérides, glycémie, concentration résiduelle de sirolimus ; fibrinogène, D-dimères et facteur V si composante veineuse ou phénomène de Kasabach-Merritt ; bêta-hCG chez l'adolescente",
+      "pathologies": [
+        "Hémangioendothéliome kaposiforme",
+        "Malformation artério-veineuse",
+        "Malformation lymphatique",
+        "Malformation veineuse"
+      ],
+      "medicaments": [
+        "42d19207651b81b4abced361e82ba25e",
+        "42d19207651b81108a09c96a5fd935fb"
+      ],
+      "situation": "Suivi",
+      "statut": "À valider",
+      "aVerifier": "Créée le 6 décembre 2026 d'après la fiche SFDP sirolimus 2024. Cible initiale de la concentration résiduelle 3 à 15 ng/mL.",
+      "ordre": 34
     }
   ],
   "lignes": [
