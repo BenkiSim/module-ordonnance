@@ -68,6 +68,8 @@ jobs:
       # est publié sans les PDF et le module imprime les fiches directement.
       - name: Générer les fiches conseils en PDF
         continue-on-error: true
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
         run: |
           npm install --no-save --no-package-lock playwright@1.63.0
           npx playwright install --with-deps chromium
