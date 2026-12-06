@@ -64,6 +64,15 @@ jobs:
           cp index.html _site/
           cp -r data _site/
 
+      # Fiches conseils en PDF (une par pathologie avec "Conseils détaillés"). En cas d'échec, le site
+      # est publié sans les PDF et le module imprime les fiches directement.
+      - name: Générer les fiches conseils en PDF
+        continue-on-error: true
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+          node scripts/generer-fiches.mjs _site
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3

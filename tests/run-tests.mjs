@@ -5,7 +5,7 @@
 import { readFile } from "node:fs/promises";
 import vm from "node:vm";
 import assert from "node:assert/strict";
-import { convertirPack, convertirExamen, convertirPage, convertirPathologie, controler, texteMultiligne } from "../scripts/export-notion.mjs";
+import { convertirPack, convertirExamen, convertirPage, convertirPathologie, controler, texteMultiligne, bilansSansExamen } from "../scripts/export-notion.mjs";
 
 const racine = new URL("..", import.meta.url);
 const html = await readFile(new URL("index.html", racine), "utf8");
@@ -15,7 +15,7 @@ assert.ok(debut > 0 && fin > debut, "Marqueurs LOGIQUE DEBUT / FIN introuvables 
 const code = html.slice(debut, fin);
 const ctx = {};
 vm.createContext(ctx);
-vm.runInContext(code + "\n;globalThis.__ = { cleProduit, construireExamens, examensProposes, fichesConseils, fusionnerEdition, formaterPreparation, texteDuree, dureeLigneJours, MENTION_PMR, calculerDose, surfaceCorporelle, nombreInjections, comptePatchs, estPatchInjection, genererTexteLigne, construireOrdonnance, comparerLignes, formatMg, lirePoids, descriptionCalcul, filtrerAge, ammDansContexte, TITRE_CONSEILS, MENTION_HORS_AMM, indexPathologies, rechercherPathologies, memeNom, indexLiees, PREFIXE_CONSIGNES };", ctx);
+vm.runInContext(code + "\n;globalThis.__ = { cleProduit, construireExamens, examensProposes, alertesBilansProposes, fichesConseils, fichierFiche, htmlFiche, fusionnerEdition, formaterPreparation, texteDuree, dureeLigneJours, MENTION_PMR, calculerDose, surfaceCorporelle, nombreInjections, comptePatchs, estPatchInjection, genererTexteLigne, construireOrdonnance, comparerLignes, formatMg, lirePoids, descriptionCalcul, filtrerAge, ammDansContexte, TITRE_CONSEILS, MENTION_HORS_AMM, indexPathologies, rechercherPathologies, memeNom, indexLiees, PREFIXE_CONSIGNES };", ctx);
 const M = ctx.__;
 
 const fixture = JSON.parse(await readFile(new URL("tests/fixture.json", racine), "utf8")).lignes;
@@ -32,6 +32,33 @@ function test(nom, fn) {
   try { fn(); } catch (e) { echecs.push(nom + "\n   " + e.message); }
 }
 const ligne = (id, poids) => M.genererTexteLigne(L(id), M.calculerDose(L(id), poids));
+
+test("Bilans proposés : rappel tant que l'examen lié n'est pas ajouté", () => {
+  const ex = [{ id: "b1", nom: "Suivi sous méthotrexate", type: "Biologie", medicaments: ["m1"] },
+    { id: "s1", nom: "Injection par infirmier", type: "Soins infirmiers", medicaments: ["m1"] }];
+  const sel = [{ id: "m1", nom: "Méthotrexate" }];
+  const a = M.alertesBilansProposes(ex, sel, new Set());
+  assert.equal(a.length, 1);
+  assert.equal(a[0].niveau, "attention");
+  assert.ok(a[0].texte.includes("Suivi sous méthotrexate (Méthotrexate)"));
+  assert.equal(M.alertesBilansProposes(ex, sel, new Set(["b1"])).length, 0);
+  assert.equal(M.alertesBilansProposes(ex, [], new Set()).length, 0);
+});
+
+test("Export : ligne avec bilan sans fiche d'examen liée signalée", () => {
+  const lignes = [{ id: "a", nom: "A", bilan: "NFS" }, { id: "b", nom: "B", bilan: "NFS" }, { id: "c", nom: "C" }];
+  const examens = [{ type: "Biologie", medicaments: ["a"] }, { type: "Soins infirmiers", medicaments: ["b"] }];
+  assert.deepEqual(bilansSansExamen(lignes, examens), ["B"]);
+});
+
+test("Fiches PDF : nom de fichier et page échappée", () => {
+  assert.equal(M.fichierFiche("Dermite séborrhéique de l'enfant"), "dermite-seborrheique-de-l-enfant.pdf");
+  assert.equal(M.fichierFiche("Gale (scabiose)"), "gale-scabiose.pdf");
+  const h = M.htmlFiche({ nom: "Gale", consignes: ["Laver le linge à 60 °C", "<b>x</b>"] });
+  assert.ok(h.includes("<h1>Conseils : Gale</h1>"));
+  assert.ok(h.includes("<li>Laver le linge à 60 °C</li>"));
+  assert.ok(h.includes("&lt;b&gt;x&lt;/b&gt;"));
+});
 
 // ---------- Injections répétées et patchs anesthésiants ----------
 const inj = (o) => Object.assign({ id: "inj", nom: "Injectable", ligne: "Produit (molécule) stylo : 1 injection", molecule: "x",

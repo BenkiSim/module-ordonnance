@@ -18,6 +18,12 @@ const RACINE = fileURLToPath(new URL("..", import.meta.url));
 const SORTIE = RACINE + "data/medicaments.json";
 
 // Correspondance entre les propriétés Notion et les clés du JSON.
+// Lignes dont le bilan de surveillance n'est proposé par aucune fiche Examens et soins.
+export function bilansSansExamen(lignes, examens) {
+  const lies = new Set(examens.filter((e) => e.type !== "Soins infirmiers").flatMap((e) => e.medicaments || []));
+  return lignes.filter((l) => l.bilan && !lies.has(l.id)).map((l) => l.nom);
+}
+
 export const PROPRIETES = {
   nom: "Nom",
   ligne: "Ligne d'ordonnance",
@@ -299,6 +305,9 @@ async function principal() {
   }
   const packs = (await lireFacultatif(ID_PACKS, convertirPack, "packs")) ?? (ancien && ancien.packs) ?? [];
   const examens = (await lireFacultatif(ID_EXAMENS, convertirExamen, "examens et soins")) ?? (ancien && ancien.examens) ?? [];
+  for (const nom of bilansSansExamen(lignes, examens)) {
+    console.warn(`Avertissement : "${nom}" a un "Bilan et suivi" mais aucune fiche Examens et soins (hors soins infirmiers) liée.`);
+  }
   if (ancien && !ancien.echantillon && JSON.stringify(ancien.lignes) === JSON.stringify(lignes)
     && JSON.stringify(ancien.pathologies || []) === JSON.stringify(pathologies)
     && JSON.stringify(ancien.packs || []) === JSON.stringify(packs)

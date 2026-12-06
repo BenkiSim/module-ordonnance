@@ -171,6 +171,11 @@
     border: 1px solid var(--bord); border-radius: var(--rayon); background: #fff; color: var(--texte);
   }
   .choix button:hover { background: var(--fond-doux); }
+  .choix a.lien-fiche {
+    display: inline-flex; align-items: center; font-size: .9rem; min-height: 42px; padding: 6px 12px; box-sizing: border-box;
+    border: 1px solid var(--bord); border-radius: var(--rayon); background: #fff; color: var(--accent); text-decoration: none;
+  }
+  .choix a.lien-fiche:hover { background: var(--fond-doux); }
   .choix button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
   .ligne-tubes { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 6px 0; border-top: 1px solid var(--bord); }
   .ligne-tubes:first-of-type { border-top: 0; }
@@ -907,6 +912,24 @@ function fichesConseils(pathologiesChoisies, index) {
   return fiches;
 }
 
+// Fiches conseils : nom de fichier PDF (publié dans fiches/ par scripts/generer-fiches.mjs) et page à imprimer.
+function fichierFiche(nom) {
+  return cleNom(nom).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + ".pdf";
+}
+
+function echapperHtml(t) {
+  return String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+}
+
+function htmlFiche(fiche) {
+  return "<!doctype html><html lang=\"fr\"><head><meta charset=\"utf-8\"><title>Conseils : " + echapperHtml(fiche.nom) + "</title><style>"
+    + "@page{size:A4;margin:18mm}body{font:13pt/1.5 Arial,sans-serif;margin:0;color:#000}"
+    + "h1{font-size:17pt;margin:0 0 12pt}li{margin:0 0 7pt}</style></head><body>"
+    + "<h1>Conseils : " + echapperHtml(fiche.nom) + "</h1><ul>"
+    + fiche.consignes.map((c) => "<li>" + echapperHtml(c) + "</li>").join("")
+    + "</ul></body></html>";
+}
+
 // Report d'un changement de sélection dans un texte modifié à la main (comparaison ligne à ligne).
 // Les lignes retirées du texte généré sont retirées du texte modifié si elles y figurent encore
 // telles quelles ; les lignes ajoutées sont insérées après la ligne qui les précède dans le texte
@@ -963,6 +986,17 @@ function construireExamens(examens) {
 function examensProposes(examens, idsMedicaments, idsExamens) {
   return examens.filter((e) => !idsExamens.has(e.id) && (e.medicaments || []).some((id) => idsMedicaments.has(id)));
 }
+
+// Bilans de surveillance liés aux médicaments cochés et non ajoutés : rappel systématique.
+function alertesBilansProposes(examens, selection, idsExamens) {
+  const parId = new Map(selection.map((l) => [l.id, l]));
+  return examensProposes(examens, new Set(parId.keys()), idsExamens)
+    .filter((e) => e.type !== "Soins infirmiers")
+    .map((e) => {
+      const noms = [...new Set((e.medicaments || []).filter((id) => parId.has(id)).map((id) => parId.get(id).nom))];
+      return { niveau: "attention", texte: `Surveillance proposée non ajoutée : ${e.nom} (${noms.join(", ")}). Bouton « + ${e.nom} » sous l'ordonnance.` };
+    });
+}
 // === LOGIQUE FIN ===
 
 // ---------- Interface ----------
@@ -983,6 +1017,7 @@ function examensProposes(examens, idsMedicaments, idsExamens) {
     packs: [],
     examens: [],
     examensChoisis: new Set(),
+    fichesPdf: new Set(),
     duree: null, // durée globale en mois (null : non précisée)
     tubes: {}, // id de dermocorticoïde -> nombre de tubes (ou flacons, boîtes)
   };
@@ -1225,15 +1260,8 @@ function examensProposes(examens, idsMedicaments, idsExamens) {
     document.body.append(cadre);
     const doc = cadre.contentDocument;
     doc.open();
-    doc.write("<!doctype html><html lang=\"fr\"><head><meta charset=\"utf-8\"><title></title><style>"
-      + "body{font:13pt/1.5 Arial,sans-serif;margin:18mm;color:#000}h1{font-size:17pt;margin:0 0 12pt}"
-      + "li{margin:0 0 7pt}</style></head><body></body></html>");
+    doc.write(htmlFiche(fiche));
     doc.close();
-    doc.title = "Conseils : " + fiche.nom;
-    const h1 = doc.createElement("h1"); h1.textContent = "Conseils : " + fiche.nom;
-    const ul = doc.createElement("ul");
-    for (const c of fiche.consignes) { const li = doc.createElement("li"); li.textContent = c; ul.append(li); }
-    doc.body.append(h1, ul);
     cadre.contentWindow.focus();
     cadre.contentWindow.print();
     setTimeout(() => cadre.remove(), 60000);
@@ -1322,9 +1350,11 @@ function examensProposes(examens, idsMedicaments, idsExamens) {
     $("liste-examens-proposes").replaceChildren(...boutons);
     const fiches = fichesConseils(etat.pathologiesChoisies, etat.pathologies);
     $("fiches").hidden = fiches.length === 0;
-    $("liste-fiches").replaceChildren(...fiches.map((f) =>
-      el("button", { type: "button", text: "Imprimer : " + f.nom, onclick: () => imprimerFiche(f) })));
+    $("liste-fiches").replaceChildren(...fiches.map((f) => etat.fichesPdf.has(fichierFiche(f.nom))
+      ? el("a", { class: "lien-fiche", href: "fiches/" + fichierFiche(f.nom), target: "_blank", rel: "noopener", text: "Fiche PDF : " + f.nom })
+      : el("button", { type: "button", text: "Imprimer : " + f.nom, onclick: () => imprimerFiche(f) })));
     const alertes = $("alertes");
+    res.alertes.push(...alertesBilansProposes(etat.examens, selection, etat.examensChoisis));
     alertes.replaceChildren(...res.alertes.map((a) => el("li", { class: "a-" + a.niveau, text: a.texte })));
     const calculs = $("calculs");
     calculs.replaceChildren(...res.details.map((d) => el("li", { text: descriptionCalcul(d.ligne, d.calcul, poids) })));
@@ -1450,6 +1480,12 @@ function examensProposes(examens, idsMedicaments, idsExamens) {
   });
 
   function bandeau(niveau, texte) { $("bandeaux").append(el("div", { class: "bandeau " + niveau, text: texte })); }
+
+  // Fiches PDF publiées avec le site (absentes en local) : sinon impression directe depuis le module.
+  fetch("fiches/index.json", { cache: "no-cache" })
+    .then((r) => (r.ok ? r.json() : []))
+    .then((liste) => { etat.fichesPdf = new Set(Array.isArray(liste) ? liste : []); if (etat.lignes.length) rendre(); })
+    .catch(() => {});
 
   fetch("data/medicaments.json", { cache: "no-cache" })
     .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
