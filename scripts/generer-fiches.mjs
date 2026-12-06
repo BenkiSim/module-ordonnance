@@ -101,7 +101,7 @@ async function synchroniserNotion() {
     if (existante && actuelle === empreinte) continue;
     const idFichier = await deposerPdf(join(sortie, f.fichier), f.fichier);
     const proprietes = {
-      Fiche: { title: [{ text: { content: "Conseils : " + f.nom } }] },
+      Fiche: { title: [{ text: { content: "Fiche patient : " + f.nom } }] },
       Pathologie: { relation: [{ id: f.id }] },
       PDF: { files: [{ type: "file_upload", file_upload: { id: idFichier }, name: f.fichier }] },
       "Lien publié": { url: URL_SITE + "fiches/" + f.fichier },
