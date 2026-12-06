@@ -243,7 +243,7 @@
           <p class="discret" style="margin:4px 0 0">12 mois au plus. Le pharmacien délivre par périodes d'un mois au plus (3 mois pour les conditionnements trimestriels). Les durées écrites dans les lignes s'appliquent en priorité.</p>
         </div>
         <div class="reglage" id="reglage-tubes" hidden>
-          <div class="titre-reglage">Dermocorticoïdes : nombre de tubes par mois et nombre de mois</div>
+          <div class="titre-reglage">Dermocorticoïdes : quantité par mois</div>
           <div id="choix-tubes"></div>
         </div>
         <p class="discret" style="margin:8px 0 0">Le texte de l'ordonnance peut être modifié directement avant la copie.</p>
@@ -304,7 +304,6 @@ const PREFIXE_CONSIGNES = "Précautions : ";
 // conditionnements trimestriels).
 const DUREES_ORDONNANCE = [1, 3, 6, 12];
 const NOMBRES_CONDITIONNEMENTS = [1, 2, 3, 4, 5];
-const MOIS_DERMOCORTICOIDES = [1, 2, 3, 6, 12];
 const FAMILLE_DERMOCORTICOIDES = 1;
 
 function normaliser(s) {
@@ -497,10 +496,9 @@ function texteConditionnements(l, n, mois) {
   return nb(n) + " par mois pendant " + mois + " mois, soit " + nb(n * mois);
 }
 
-// Nombre de mois retenu pour un dermocorticoïde : choix propre au produit, sinon durée de l'ordonnance.
+// Nombre de mois retenu pour un dermocorticoïde : durée de l'ordonnance.
 function moisDermocorticoide(l, options) {
-  const propre = options.moisDC && options.moisDC[cleProduit(l)];
-  return propre > 0 ? propre : options.duree > 0 ? options.duree : null;
+  return options.duree > 0 ? options.duree : null;
 }
 
 // Injections répétées et patchs anesthésiants (Emlapatch). Une ligne injectable au long cours porte
@@ -793,9 +791,7 @@ function construireOrdonnance(selection, poids, options) {
   const produitsDC = options.tubes ? regrouperProduits(medicaments).map((g) => g[0])
     .filter((l) => estDermocorticoide(l) && options.tubes[cleProduit(l)] > 0) : [];
   const sansMois = produitsDC.filter((l) => !moisDermocorticoide(l, options));
-  if (sansMois.length) ajouter("info", `Nombre de mois non précisé pour : ${listeNoms(sansMois)} (quantité écrite par mois).`);
-  const tropLongs = options.duree > 0 ? produitsDC.filter((l) => moisDermocorticoide(l, options) > options.duree) : [];
-  if (tropLongs.length) ajouter("attention", `Durée du dermocorticoïde supérieure à la durée de l'ordonnance (${texteDuree(options.duree)}) : ${listeNoms(tropLongs)}.`);
+  if (sansMois.length) ajouter("info", `Durée de l'ordonnance non choisie : quantité écrite par mois sans total pour ${listeNoms(sansMois)}.`);
 
   // Bilan avant traitement et conditions de remboursement : regroupés quand le texte est identique.
   const grouper = (cle) => {
@@ -1046,7 +1042,6 @@ function alertesBilansProposes(examens, selection, idsExamens) {
     fichesPdf: new Set(),
     duree: null, // durée globale en mois (null : non précisée)
     tubes: {}, // produit dermocorticoïde (cleProduit) -> nombre de tubes (ou flacons, boîtes) par mois
-    moisDC: {}, // produit dermocorticoïde -> nombre de mois (vide : durée de l'ordonnance)
   };
 
   const $ = (id) => document.getElementById(id);
@@ -1324,7 +1319,6 @@ function alertesBilansProposes(examens, selection, idsExamens) {
     const produits = regrouperProduits(selection.filter(estDermocorticoide).sort(comparerLignes));
     const cles = new Set(produits.map((g) => cleProduit(g[0])));
     for (const k of Object.keys(etat.tubes)) if (!cles.has(k)) delete etat.tubes[k];
-    for (const k of Object.keys(etat.moisDC)) if (!cles.has(k)) delete etat.moisDC[k];
     $("reglage-tubes").hidden = produits.length === 0;
     $("choix-tubes").replaceChildren(...produits.map((g) => {
       const l = g[0];
@@ -1332,13 +1326,10 @@ function alertesBilansProposes(examens, selection, idsExamens) {
       const u = uniteConditionnement(l);
       const nom = g.length > 1 ? (l.ligne || "").split(" : ")[0] : l.nom;
       return el("div", { class: "ligne-tubes" }, [
-        el("span", { class: "nom-tubes", text: nom }),
-        groupeChoix([[null, "?"]].concat(NOMBRES_CONDITIONNEMENTS.map((n) => [n, n + " " + (n >= 2 ? u.p : u.s) + "/mois"])),
+        el("span", { class: "nom-tubes", text: nom + " (" + u.p + " par mois)" }),
+        groupeChoix([[null, "?"]].concat(NOMBRES_CONDITIONNEMENTS.map((n) => [n, String(n)])),
           etat.tubes[k] || null, (v) => { if (v) etat.tubes[k] = v; else delete etat.tubes[k]; rendreOrdonnance(); },
           "Nombre de " + u.p + " par mois pour " + nom),
-        groupeChoix([[null, etat.duree ? "Durée de l'ordonnance" : "Mois ?"]].concat(MOIS_DERMOCORTICOIDES.map((m) => [m, m + " mois"])),
-          etat.moisDC[k] || null, (v) => { if (v) etat.moisDC[k] = v; else delete etat.moisDC[k]; rendreOrdonnance(); },
-          "Nombre de mois pour " + nom),
       ]);
     }));
   }
@@ -1357,7 +1348,6 @@ function alertesBilansProposes(examens, selection, idsExamens) {
       nomsParId: etat.nomsParId,
       duree: etat.duree,
       tubes: etat.tubes,
-      moisDC: etat.moisDC,
     });
     const sortie = $("sortie");
     if (!res.texteException) delete etat.editions.exception;
@@ -1495,7 +1485,7 @@ function alertesBilansProposes(examens, selection, idsExamens) {
   $("opt-consignes").addEventListener("change", rendreOrdonnance);
   $("effacer").addEventListener("click", () => {
     etat.selection.clear(); etat.pathologiesChoisies = []; etat.individuelles = []; etat.editions = {};
-    etat.duree = null; etat.tubes = {}; etat.moisDC = {}; etat.examensChoisis.clear();
+    etat.duree = null; etat.tubes = {}; etat.examensChoisis.clear();
     rendre();
   });
 

@@ -374,17 +374,15 @@ test("Nombre de tubes : ignoré hors dermocorticoïdes, signalé si absent", () 
   assert.ok(!/tube/.test(r.texte));
   assert.ok(r.alertes.some((a) => /Nombre de tubes par mois non précisé : Locapred/.test(a.texte)));
 });
-test("Dermocorticoïdes : tubes par mois et nombre de mois", () => {
+test("Dermocorticoïdes : tubes par mois sur la durée de l'ordonnance", () => {
   const k = M.cleProduit(L("nerisone-corps"));
   const fin = (o) => M.construireOrdonnance([L("nerisone-corps")], null, Object.assign({ equivalentDC: false }, o)).texte.split("\n")[0];
-  assert.match(fin({ tubes: { [k]: 2 }, moisDC: { [k]: 3 } }), /\(2 tubes par mois pendant 3 mois, soit 6 tubes\)$/);
-  assert.match(fin({ tubes: { [k]: 1 }, moisDC: { [k]: 1 } }), /\(1 tube pour 1 mois\)$/);
+  assert.match(fin({ tubes: { [k]: 2 }, duree: 3 }), /\(2 tubes par mois pendant 3 mois, soit 6 tubes\)$/);
+  assert.match(fin({ tubes: { [k]: 1 }, duree: 1 }), /\(1 tube pour 1 mois\)$/);
   assert.match(fin({ tubes: { [k]: 1 }, duree: 6 }), /\(1 tube par mois pendant 6 mois, soit 6 tubes\)$/);
-  assert.match(fin({ tubes: { [k]: 2 }, moisDC: { [k]: 2 }, duree: 6 }), /\(2 tubes par mois pendant 2 mois, soit 4 tubes\)$/);
+  assert.match(fin({ tubes: { [k]: 2 } }), /\(2 tubes par mois\)$/);
   const sansMois = M.construireOrdonnance([L("nerisone-corps")], null, { tubes: { [k]: 2 } });
-  assert.ok(sansMois.alertes.some((a) => a.niveau === "info" && /Nombre de mois non précisé/.test(a.texte)));
-  const trop = M.construireOrdonnance([L("nerisone-corps")], null, { tubes: { [k]: 2 }, moisDC: { [k]: 6 }, duree: 3 });
-  assert.ok(trop.alertes.some((a) => a.niveau === "attention" && /Durée du dermocorticoïde supérieure/.test(a.texte)));
+  assert.ok(sansMois.alertes.some((a) => a.niveau === "info" && /Durée de l'ordonnance non choisie/.test(a.texte)));
 });
 
 // ---------- Examens et soins ----------
