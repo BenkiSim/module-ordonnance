@@ -1,5 +1,5 @@
 {
-  "genere": "2026-12-07T11:31:49.149Z",
+  "genere": "2026-12-07T14:34:49.218Z",
   "source": "Notion, bases Médicaments, Pathologies, Packs, Examens et soins",
   "pathologies": [
     {
@@ -3129,27 +3129,6 @@
   ],
   "examens": [
     {
-      "id": "42d19207651b816ab6f2eca106512ded",
-      "nom": "Bilan avant anti-JAK",
-      "type": "Biologie",
-      "ligne": "Prélèvement sanguin : NFS-plaquettes, ASAT, ALAT, TP, créatinine, bilan lipidique (cholestérol total, HDL, LDL, triglycérides), électrophorèse des protéines sériques, CPK, sérologies VHB (Ag HBs, Ac anti-HBs, Ac anti-HBc), VHC, VIH et VZV, test QuantiFERON-TB (indication remboursée : avant initiation d'un traitement anti-JAK)",
-      "pathologies": [
-        "Dermatite atopique"
-      ],
-      "medicaments": [
-        "42d19207651b818691cac4e97bf53cd7",
-        "42319207651b81efb01edbdb79bdc233",
-        "42d19207651b81dfb289dead9020dcdb",
-        "42319207651b819a9a6afe9c5d491d29",
-        "42319207651b811e8229c6d15e383a6f",
-        "42d19207651b81608b6fc345dca6cb97"
-      ],
-      "situation": "Avant traitement",
-      "statut": "À valider",
-      "aVerifier": "Source : fiches SFDP baricitinib 2026 et upadacitinib 2024 (NFS plq, ASAT, ALAT, TP, créatinine, sérologies hépatite B, hépatite C, VIH, bilan lipidique, EPPS, sérologie VZV, QuantiFERON, CPK). Détail des marqueurs de l'hépatite B ajouté par Claude, à valider. Appliqué par extension à l'abrocitinib (non couvert par les fiches SFDP). Radiographie de thorax : ligne d'imagerie séparée.",
-      "ordre": 1
-    },
-    {
       "id": "42f19207651b81389c85eb8131cbf2ca",
       "nom": "Hémogramme avant anti-JAK ou anti-TNF",
       "type": "Biologie",
@@ -3174,7 +3153,8 @@
       "situation": "Avant traitement",
       "statut": "À valider",
       "aVerifier": "Bilan commun anti-JAK et anti-TNF (7 décembre 2026) d'après la fiche SFDP baricitinib ; pas de fiche SFDP de bilan pour les anti-TNF.",
-      "ordre": 1
+      "ordre": 1,
+      "groupe": "Bilan avant anti-JAK ou anti-TNF"
     },
     {
       "id": "42f19207651b815c8767e392872c19bd",
@@ -3201,7 +3181,8 @@
       "situation": "Avant traitement",
       "statut": "À valider",
       "aVerifier": "Bilan commun anti-JAK et anti-TNF (7 décembre 2026) d'après la fiche SFDP baricitinib ; pas de fiche SFDP de bilan pour les anti-TNF.",
-      "ordre": 1.1
+      "ordre": 1.1,
+      "groupe": "Bilan avant anti-JAK ou anti-TNF"
     },
     {
       "id": "42f19207651b81699002f33e37c03b23",
@@ -3228,7 +3209,8 @@
       "situation": "Avant traitement",
       "statut": "À valider",
       "aVerifier": "Bilan commun anti-JAK et anti-TNF (7 décembre 2026) d'après la fiche SFDP baricitinib ; dépistage de l'hépatite B exigé par le RCP des anti-TNF.",
-      "ordre": 1.2
+      "ordre": 1.2,
+      "groupe": "Bilan avant anti-JAK ou anti-TNF"
     },
     {
       "id": "42f19207651b81759c38d6a278e7648a",
@@ -3255,7 +3237,32 @@
       "situation": "Avant traitement",
       "statut": "À valider",
       "aVerifier": "Bilan commun anti-JAK et anti-TNF (7 décembre 2026). Dépistage de la tuberculose exigé par le RCP ; acte NABM 4103 remboursé avant anti-TNF (L04AB) ou anti-JAK (L04AF).",
-      "ordre": 1.3
+      "ordre": 1.3,
+      "groupe": "Bilan avant anti-JAK ou anti-TNF"
+    },
+    {
+      "id": "42d19207651b816ab6f2eca106512ded",
+      "nom": "Bilan spécifique avant anti-JAK",
+      "type": "Biologie",
+      "ligne": "Prélèvement sanguin : TP, bilan lipidique (cholestérol total, HDL, LDL, triglycérides), électrophorèse des protéines sériques, CPK",
+      "pathologies": [
+        "Dermatite atopique",
+        "Pelade"
+      ],
+      "medicaments": [
+        "42d19207651b818691cac4e97bf53cd7",
+        "42319207651b81efb01edbdb79bdc233",
+        "42d19207651b81dfb289dead9020dcdb",
+        "42319207651b819a9a6afe9c5d491d29",
+        "42319207651b811e8229c6d15e383a6f",
+        "42d19207651b81608b6fc345dca6cb97",
+        "42319207651b8106b181e303993b43cb"
+      ],
+      "situation": "Avant traitement",
+      "statut": "À valider",
+      "aVerifier": "Partie propre aux anti-JAK (fiche SFDP baricitinib), non liée aux anti-TNF. Ritlécitinib (Litfulo) ajouté le 7 décembre 2026 : bilan à confirmer avec son RCP.",
+      "ordre": 1.4,
+      "groupe": "Bilan avant anti-JAK ou anti-TNF"
     },
     {
       "id": "42d19207651b81d0a728c2398bd2a0b5",
@@ -3263,7 +3270,8 @@
       "type": "Biologie",
       "ligne": "Prélèvement sanguin à 1 mois de traitement : NFS-plaquettes, créatinine, ASAT, ALAT",
       "pathologies": [
-        "Dermatite atopique"
+        "Dermatite atopique",
+        "Pelade"
       ],
       "medicaments": [
         "42d19207651b818691cac4e97bf53cd7",
@@ -3271,12 +3279,14 @@
         "42d19207651b81dfb289dead9020dcdb",
         "42319207651b819a9a6afe9c5d491d29",
         "42319207651b811e8229c6d15e383a6f",
-        "42d19207651b81608b6fc345dca6cb97"
+        "42d19207651b81608b6fc345dca6cb97",
+        "42319207651b8106b181e303993b43cb"
       ],
       "situation": "Suivi",
       "statut": "À valider",
-      "aVerifier": "Source : fiches SFDP baricitinib 2026 et upadacitinib 2024. Suite : ligne « Suivi à 3 mois puis tous les 6 mois sous anti-JAK ».",
-      "ordre": 2
+      "aVerifier": "Ritlécitinib (Litfulo) ajouté le 7 décembre 2026 : suivi à confirmer avec son RCP.",
+      "ordre": 2,
+      "groupe": null
     },
     {
       "id": "42d19207651b8179abb9fd70599d2a63",
@@ -3284,7 +3294,8 @@
       "type": "Biologie",
       "ligne": "Prélèvement sanguin à 3 mois de traitement puis tous les 6 mois : bilan lipidique (cholestérol total, HDL, LDL, triglycérides), ASAT, ALAT, NFS-plaquettes, CPK",
       "pathologies": [
-        "Dermatite atopique"
+        "Dermatite atopique",
+        "Pelade"
       ],
       "medicaments": [
         "42d19207651b818691cac4e97bf53cd7",
@@ -3292,12 +3303,14 @@
         "42d19207651b81dfb289dead9020dcdb",
         "42319207651b819a9a6afe9c5d491d29",
         "42319207651b811e8229c6d15e383a6f",
-        "42d19207651b81608b6fc345dca6cb97"
+        "42d19207651b81608b6fc345dca6cb97",
+        "42319207651b8106b181e303993b43cb"
       ],
       "situation": "Suivi",
       "statut": "À valider",
-      "aVerifier": "Source : fiches SFDP baricitinib 2026 (tous les 6 à 12 mois) et upadacitinib 2024 (tous les 6 mois).",
-      "ordre": 2.5
+      "aVerifier": "Ritlécitinib (Litfulo) ajouté le 7 décembre 2026 : suivi à confirmer avec son RCP. Fréquence à aligner avec le Bilan et suivi d'Olumiant (tous les 6 à 12 mois).",
+      "ordre": 2.5,
+      "groupe": null
     },
     {
       "id": "42d19207651b81d797b1e8cc88e25802",
@@ -3319,7 +3332,8 @@
       "situation": "Suivi",
       "statut": "À valider",
       "aVerifier": "Facultatif : aucune surveillance biologique obligatoire, contrôle recommandé par certains experts (fiches SFDP dupilumab et tralokinumab 2024).",
-      "ordre": 2.8
+      "ordre": 2.8,
+      "groupe": null
     },
     {
       "id": "42d19207651b819b8289f372a1494489",
@@ -3337,7 +3351,8 @@
       "situation": "Avant traitement",
       "statut": "À valider",
       "aVerifier": "Contrôle habituel avant traitement, après 1 mois puis tous les 3 mois : à confirmer dans le RCP.",
-      "ordre": 3
+      "ordre": 3,
+      "groupe": null
     },
     {
       "id": "42d19207651b81098b96f3b65a8d5576",
@@ -3355,7 +3370,8 @@
       "situation": "Avant traitement",
       "statut": "À valider",
       "aVerifier": "Fille pubère ou en âge de procréer : test mensuel, puis 1 mois après l'arrêt (programme de prévention de la grossesse). Délai de 3 jours à confirmer dans le RCP.",
-      "ordre": 4
+      "ordre": 4,
+      "groupe": null
     },
     {
       "id": "42d19207651b8186862ad3e3bade0ea7",
@@ -3370,15 +3386,18 @@
       "situation": "Diagnostic",
       "statut": "À valider",
       "aVerifier": null,
-      "ordre": 5
+      "ordre": 5,
+      "groupe": null
     },
     {
       "id": "42d19207651b81cba667f670c9d37c00",
-      "nom": "Radiographie de thorax avant anti-JAK",
+      "nom": "Radiographie de thorax avant anti-JAK ou anti-TNF",
       "type": "Imagerie",
-      "ligne": "Radiographie de thorax de face, avant traitement par inhibiteur de JAK",
+      "ligne": "Radiographie de thorax de face, avant traitement par inhibiteur de JAK ou anti-TNF",
       "pathologies": [
-        "Dermatite atopique"
+        "Dermatite atopique",
+        "Psoriasis",
+        "Pelade"
       ],
       "medicaments": [
         "42d19207651b818691cac4e97bf53cd7",
@@ -3386,12 +3405,17 @@
         "42d19207651b81dfb289dead9020dcdb",
         "42319207651b819a9a6afe9c5d491d29",
         "42319207651b811e8229c6d15e383a6f",
-        "42d19207651b81608b6fc345dca6cb97"
+        "42d19207651b81608b6fc345dca6cb97",
+        "42319207651b8106b181e303993b43cb",
+        "42319207651b814a9a81e765a3ba48f2",
+        "42319207651b8190896ce1c7caba6055",
+        "42319207651b8131b36bd2b91b16ec14"
       ],
       "situation": "Avant traitement",
       "statut": "À valider",
       "aVerifier": "Source : fiche SFDP baricitinib 2026 (radiographie de thorax), upadacitinib 2024 (imagerie thoracique).",
-      "ordre": 5.5
+      "ordre": 5.5,
+      "groupe": "Bilan avant anti-JAK ou anti-TNF"
     },
     {
       "id": "42d19207651b81c5aa4de7eae49645dc",
@@ -3405,7 +3429,8 @@
       "situation": "Diagnostic",
       "statut": "À valider",
       "aVerifier": null,
-      "ordre": 6
+      "ordre": 6,
+      "groupe": null
     },
     {
       "id": "42d19207651b815da03dce4db30aa8f6",
@@ -3432,7 +3457,8 @@
       "situation": "Soins",
       "statut": "À valider",
       "aVerifier": "Durée de 3 mois par défaut, à adapter. Formulation à valider.",
-      "ordre": 7
+      "ordre": 7,
+      "groupe": null
     },
     {
       "id": "42d19207651b81a48a1bdc8007e57d3c",
@@ -3451,7 +3477,8 @@
       "situation": "Soins",
       "statut": "À valider",
       "aVerifier": "Créée le 5 décembre 2026. Durée de 3 mois par défaut, à adapter. Gestion des déchets cytotoxiques (collecteur DASRI) à préciser si besoin. Formulation à valider.",
-      "ordre": 8
+      "ordre": 8,
+      "groupe": null
     },
     {
       "id": "42d19207651b8135a545da8893abcb0e",
@@ -3466,7 +3493,8 @@
       "situation": "Soins",
       "statut": "À valider",
       "aVerifier": "Modèle générique : fréquence, durée et type de pansement à adapter.",
-      "ordre": 8
+      "ordre": 8,
+      "groupe": null
     },
     {
       "id": "42d19207651b8154bd86f74c06d6c9fe",
@@ -3484,7 +3512,8 @@
       "situation": "Avant traitement",
       "statut": "À valider",
       "aVerifier": "Source : fiche SFDP ciclosporine 2017. Mesure de la tension artérielle avant traitement. Sérologies VHB, VHC, VIH selon le contexte clinique (non incluses dans la ligne).",
-      "ordre": 9
+      "ordre": 9,
+      "groupe": null
     },
     {
       "id": "42d19207651b8154b0fde38f0f6b7772",
@@ -3502,7 +3531,8 @@
       "situation": "Suivi",
       "statut": "À valider",
       "aVerifier": "Source : fiche SFDP ciclosporine 2017 (avec mesure mensuelle de la tension artérielle). Réduire la dose de 25 à 50 % si le DFG baisse de plus de 25 % à plus d'une reprise.",
-      "ordre": 10
+      "ordre": 10,
+      "groupe": null
     },
     {
       "id": "42d19207651b813b92d5c3aec6effc10",
@@ -3525,7 +3555,8 @@
       "situation": "Avant traitement",
       "statut": "À valider",
       "aVerifier": "Source : fiche SFDP terbinafine 2021 (bilan hépatique et NFS). Détail du bilan hépatique ajouté par Claude, à valider.",
-      "ordre": 11
+      "ordre": 11,
+      "groupe": null
     },
     {
       "id": "42d19207651b811aae9fd8fc5c954e78",
@@ -3548,7 +3579,8 @@
       "situation": "Suivi",
       "statut": "À valider",
       "aVerifier": "Source : fiche SFDP terbinafine 2021.",
-      "ordre": 12
+      "ordre": 12,
+      "groupe": null
     },
     {
       "id": "42e19207651b81b8855cc13503d89f63",
@@ -3569,7 +3601,8 @@
       "situation": "Avant traitement",
       "statut": "À valider",
       "aVerifier": "Créée le 6 décembre 2026 d'après la fiche SFDP acitrétine 2020.",
-      "ordre": 20
+      "ordre": 20,
+      "groupe": null
     },
     {
       "id": "42e19207651b816c8bd6fbca3c89fb79",
@@ -3590,7 +3623,8 @@
       "situation": "Suivi",
       "statut": "À valider",
       "aVerifier": "Créée le 6 décembre 2026 d'après la fiche SFDP acitrétine 2020. Suivi pouvant être allégé dans les ichtyoses génétiques. bêta-hCG à poursuivre au moins 2 mois (au mieux 2 ans) après l'arrêt selon la SFDP : durée après arrêt à confronter au RCP.",
-      "ordre": 21
+      "ordre": 21,
+      "groupe": null
     },
     {
       "id": "42e19207651b81c78bc3f6c823a62615",
@@ -3610,7 +3644,8 @@
       "situation": "Avant traitement",
       "statut": "À valider",
       "aVerifier": "Créée le 6 décembre 2026 d'après la fiche SFDP méthotrexate 2020. Échographie abdominale, ECG et EFR seulement en cas de facteurs de risque.",
-      "ordre": 22
+      "ordre": 22,
+      "groupe": null
     },
     {
       "id": "42e19207651b8124a1eaf5c025c488f8",
@@ -3630,7 +3665,8 @@
       "situation": "Suivi",
       "statut": "À valider",
       "aVerifier": "Créée le 6 décembre 2026 d'après la fiche SFDP méthotrexate 2020 (fréquence pouvant être plus faible que chez l'adulte).",
-      "ordre": 23
+      "ordre": 23,
+      "groupe": null
     },
     {
       "id": "42e19207651b81a684bfce8bef18e644",
@@ -3648,7 +3684,8 @@
       "situation": "Avant traitement",
       "statut": "À valider",
       "aVerifier": "Créée le 6 décembre 2026 d'après la fiche SFDP dapsone 2017 (bilan hépatique et rénal sans détail des dosages).",
-      "ordre": 24
+      "ordre": 24,
+      "groupe": null
     },
     {
       "id": "42e19207651b8139a24fdedf1950fee5",
@@ -3666,7 +3703,8 @@
       "situation": "Suivi",
       "statut": "À valider",
       "aVerifier": "Créée le 6 décembre 2026 d'après la fiche SFDP dapsone 2017.",
-      "ordre": 25
+      "ordre": 25,
+      "groupe": null
     },
     {
       "id": "42e19207651b8103a349c2e0d866b251",
@@ -3684,7 +3722,8 @@
       "situation": "Suivi",
       "statut": "À valider",
       "aVerifier": "Créée le 6 décembre 2026 d'après la fiche SFDP dapsone 2017.",
-      "ordre": 26
+      "ordre": 26,
+      "groupe": null
     },
     {
       "id": "42e19207651b813dbcc5c1b4da25c62a",
@@ -3701,7 +3740,8 @@
       "situation": "Avant traitement",
       "statut": "À valider",
       "aVerifier": "Créée le 6 décembre 2026 d'après la fiche SFDP hydroxychloroquine 2019. Suivi biologique selon les facteurs de risque, non systématique.",
-      "ordre": 27
+      "ordre": 27,
+      "groupe": null
     },
     {
       "id": "42e19207651b81d3be75d83965621d91",
@@ -3718,7 +3758,8 @@
       "situation": "Avant traitement",
       "statut": "À valider",
       "aVerifier": "Créée le 6 décembre 2026 d'après la fiche SFDP hydroxychloroquine 2019. Bilan à refaire après 5 ans d'exposition ou en cas d'anomalie.",
-      "ordre": 28
+      "ordre": 28,
+      "groupe": null
     },
     {
       "id": "42e19207651b819da87aded8b8c77831",
@@ -3734,7 +3775,8 @@
       "situation": "Avant traitement",
       "statut": "À valider",
       "aVerifier": "Créée le 6 décembre 2026 d'après la fiche SFDP sélumétinib 2024.",
-      "ordre": 29
+      "ordre": 29,
+      "groupe": null
     },
     {
       "id": "42e19207651b81619eb4e882ddde7c6e",
@@ -3750,7 +3792,8 @@
       "situation": "Suivi",
       "statut": "À valider",
       "aVerifier": "Créée le 6 décembre 2026 d'après la fiche SFDP sélumétinib 2024 : la fiche indique un bilan mensuel puis trimestriel sans en préciser le contenu ; contenu repris du bilan initial, à valider.",
-      "ordre": 30
+      "ordre": 30,
+      "groupe": null
     },
     {
       "id": "42f19207651b81908dadf60c18afd023",
@@ -3766,7 +3809,8 @@
       "situation": "Avant traitement",
       "statut": "À valider",
       "aVerifier": "Séparée le 7 décembre 2026 de la fiche de suivi, d'après la fiche SFDP sélumétinib 2024.",
-      "ordre": 30.5
+      "ordre": 30.5,
+      "groupe": null
     },
     {
       "id": "42e19207651b81b69cc6db429ed3be5e",
@@ -3782,7 +3826,8 @@
       "situation": "Suivi",
       "statut": "À valider",
       "aVerifier": "Créée le 6 décembre 2026 d'après la fiche SFDP sélumétinib 2024. ECG de suivi non précisé par la fiche.",
-      "ordre": 31
+      "ordre": 31,
+      "groupe": null
     },
     {
       "id": "42e19207651b813f87a4ce8b9dbe5eb3",
@@ -3798,7 +3843,8 @@
       "situation": "Suivi",
       "statut": "À valider",
       "aVerifier": "Créée le 6 décembre 2026 d'après la fiche SFDP sélumétinib 2024.",
-      "ordre": 32
+      "ordre": 32,
+      "groupe": null
     },
     {
       "id": "42e19207651b8184b04cc0ba957d30f9",
@@ -3818,7 +3864,8 @@
       "situation": "Avant traitement",
       "statut": "À valider",
       "aVerifier": "Créée le 6 décembre 2026 d'après la fiche SFDP sirolimus 2024. Radiographie pulmonaire en cas de facteur de risque de tuberculose.",
-      "ordre": 33
+      "ordre": 33,
+      "groupe": null
     },
     {
       "id": "42e19207651b814db09bc394a9552bec",
@@ -3838,7 +3885,8 @@
       "situation": "Suivi",
       "statut": "À valider",
       "aVerifier": "Créée le 6 décembre 2026 d'après la fiche SFDP sirolimus 2024. Cible initiale de la concentration résiduelle 3 à 15 ng/mL.",
-      "ordre": 34
+      "ordre": 34,
+      "groupe": null
     }
   ],
   "lignes": [
