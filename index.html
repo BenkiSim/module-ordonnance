@@ -1092,6 +1092,24 @@ function alertesBilansProposes(examens, selection, idsExamens) {
       return { niveau: "attention", texte: `Surveillance proposée non ajoutée : ${e.nom} (${noms.join(", ")}). Bouton « + ${e.nom} » sous l'ordonnance.` };
     });
 }
+// Test IGRA (QuantiFERON) : conditions de prise en charge de l'acte NABM 4103 (fiche Ameli, date d'effet
+// 21/08/2025). Information dès qu'un examen choisi en contient un ; attention si les médicaments cochés liés
+// à cet examen ne sont ni des anti-TNF (ATC L04AB) ni des anti-JAK (ATC L04AF).
+const CONDITIONS_IGRA = "Test IGRA (QuantiFERON) remboursé (acte NABM 4103) uniquement : enfant migrant de moins de 15 ans venant d'une zone de forte endémie tuberculeuse ; infection par le VIH ; avant un traitement anti-TNF (ATC L04AB) ou anti-JAK (ATC L04AF) ; aide au diagnostic de tuberculose paucibacillaire de l'enfant ou extrapulmonaire, en prise en charge pluridisciplinaire (discussion clinicobiologique indispensable avant 5 ans) ; enquête autour d'un cas index chez l'adulte de plus de 15 ans. Hors de ces situations, l'examen n'est pas remboursé : préciser l'indication sur l'ordonnance.";
+const MOLECULES_IGRA_REMBOURSE = ["adalimumab", "etanercept", "infliximab", "certolizumab", "golimumab",
+  "baricitinib", "upadacitinib", "abrocitinib", "ritlecitinib", "tofacitinib", "filgotinib"];
+function alertesIGRA(examensChoisis, selection) {
+  const igra = examensChoisis.filter((e) => /quantiferon|\bigra\b/i.test(e.ligne || ""));
+  if (!igra.length) return [];
+  const alertes = [{ niveau: "info", texte: CONDITIONS_IGRA }];
+  const parId = new Map(selection.map((l) => [l.id, l]));
+  const lies = [...new Set(igra.flatMap((e) => e.medicaments || []))].filter((id) => parId.has(id)).map((id) => parId.get(id));
+  const horsIndication = lies.filter((l) => !composants(l.molecule).some((m) => MOLECULES_IGRA_REMBOURSE.includes(m)));
+  if (horsIndication.length && horsIndication.length === lies.length) {
+    alertes.push({ niveau: "attention", texte: `QuantiFERON hors des indications remboursées pour ${listeNoms(horsIndication)} : non remboursé, sauf autre indication de la liste (VIH, enfant migrant...).` });
+  }
+  return alertes;
+}
 // === LOGIQUE FIN ===
 
 // ---------- Interface ----------
@@ -1450,6 +1468,7 @@ function alertesBilansProposes(examens, selection, idsExamens) {
       : el("button", { type: "button", text: "Imprimer : " + f.nom, onclick: () => imprimerFiche(f) })));
     const alertes = $("alertes");
     res.alertes.push(...alertesBilansProposes(etat.examens, selection, etat.examensChoisis));
+    res.alertes.push(...alertesIGRA(etat.examens.filter((e) => etat.examensChoisis.has(e.id)), selection));
     alertes.replaceChildren(...res.alertes.map((a) => el("li", { class: "a-" + a.niveau, text: a.texte })));
     const calculs = $("calculs");
     calculs.replaceChildren(...res.details.map((d) => el("li", { text: descriptionCalcul(d.ligne, d.calcul, poids) })));

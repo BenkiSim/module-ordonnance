@@ -15,7 +15,7 @@ assert.ok(debut > 0 && fin > debut, "Marqueurs LOGIQUE DEBUT / FIN introuvables 
 const code = html.slice(debut, fin);
 const ctx = {};
 vm.createContext(ctx);
-vm.runInContext(code + "\n;globalThis.__ = { cleProduit, construireExamens, formaterBilan, examensProposes, alertesBilansProposes, fichesConseils, fichierFiche, htmlFiche, empreinteFiche, fusionnerEdition, formaterPreparation, texteDuree, dureeLigneJours, MENTION_PMR, calculerDose, surfaceCorporelle, nombreInjections, comptePatchs, estPatchInjection, genererTexteLigne, construireOrdonnance, comparerLignes, formatMg, lirePoids, descriptionCalcul, filtrerAge, ammDansContexte, TITRE_CONSEILS, MENTION_HORS_AMM, indexPathologies, rechercherPathologies, memeNom, indexLiees, PREFIXE_CONSIGNES };", ctx);
+vm.runInContext(code + "\n;globalThis.__ = { cleProduit, construireExamens, formaterBilan, alertesIGRA, examensProposes, alertesBilansProposes, fichesConseils, fichierFiche, htmlFiche, empreinteFiche, fusionnerEdition, formaterPreparation, texteDuree, dureeLigneJours, MENTION_PMR, calculerDose, surfaceCorporelle, nombreInjections, comptePatchs, estPatchInjection, genererTexteLigne, construireOrdonnance, comparerLignes, formatMg, lirePoids, descriptionCalcul, filtrerAge, ammDansContexte, TITRE_CONSEILS, MENTION_HORS_AMM, indexPathologies, rechercherPathologies, memeNom, indexLiees, PREFIXE_CONSIGNES };", ctx);
 const M = ctx.__;
 
 const fixture = JSON.parse(await readFile(new URL("tests/fixture.json", racine), "utf8")).lignes;
@@ -418,6 +418,17 @@ test("Bilans : section avant le traitement, puis surveillance", () => {
     { id: "a", nom: "Avant", type: "Biologie", situation: "Avant traitement", ligne: "Prélèvement sanguin : ASAT, NFS", ordre: 2 },
   ]);
   assert.equal(b[0].texte, "Bilan avant le traitement :\nPrélèvement sanguin :\n- Hématologie : NFS\n- Bilan hépatique : ASAT\n\nSurveillance pendant le traitement :\nPrélèvement sanguin à 1 mois :\n- Hématologie : NFS");
+});
+test("QuantiFERON : conditions de remboursement, alerte hors anti-TNF et anti-JAK", () => {
+  const ex = (meds) => [{ id: "q", type: "Biologie", ligne: "Prélèvement sanguin : NFS, QuantiFERON", medicaments: meds }];
+  const jak = { id: "j", nom: "Olumiant", molecule: "baricitinib" };
+  const siro = { id: "s", nom: "Rapamune", molecule: "sirolimus" };
+  assert.equal(M.alertesIGRA([{ id: "n", ligne: "NFS" }], [jak]).length, 0);
+  const a = M.alertesIGRA(ex(["j"]), [jak]);
+  assert.deepEqual([...a.map((x) => x.niveau)], ["info"]);
+  assert.match(a[0].texte, /NABM 4103/);
+  const b = M.alertesIGRA(ex(["s"]), [siro]);
+  assert.ok(b.some((x) => x.niveau === "attention" && /Rapamune/.test(x.texte)));
 });
 test("Examens proposés : liés aux médicaments cochés, pas déjà choisis", () => {
   const r = M.examensProposes(EX, new Set(["m1"]), new Set(["x3"]));
