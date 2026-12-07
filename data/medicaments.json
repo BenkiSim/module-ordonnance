@@ -1,5 +1,5 @@
 {
-  "genere": "2026-12-06T17:30:04.089Z",
+  "genere": "2026-12-07T09:52:09.841Z",
   "source": "Notion, bases Médicaments, Pathologies, Packs, Examens et soins",
   "pathologies": [
     {
@@ -3195,7 +3195,7 @@
       "id": "42d19207651b81d797b1e8cc88e25802",
       "nom": "NFS à 3-4 mois sous dupilumab ou tralokinumab",
       "type": "Biologie",
-      "ligne": "NFS-plaquettes à 3 à 4 mois de traitement (recherche d'une hyperéosinophilie)",
+      "ligne": "Prélèvement sanguin à 3 à 4 mois de traitement : NFS-plaquettes (recherche d'une hyperéosinophilie)",
       "pathologies": [
         "Dermatite atopique"
       ],
@@ -3235,7 +3235,7 @@
       "id": "42d19207651b81098b96f3b65a8d5576",
       "nom": "Test de grossesse avant isotrétinoïne",
       "type": "Biologie",
-      "ligne": "Dosage plasmatique des bêta-hCG, à réaliser dans les 3 jours précédant la prescription",
+      "ligne": "Prélèvement sanguin dans les 3 jours précédant la prescription : bêta-hCG plasmatiques",
       "pathologies": [
         "Acné"
       ],
@@ -3423,7 +3423,7 @@
       "id": "42d19207651b811aae9fd8fc5c954e78",
       "nom": "Suivi hépatique sous terbinafine orale",
       "type": "Biologie",
-      "ligne": "Bilan hépatique (ASAT, ALAT, gamma-GT, phosphatases alcalines, bilirubine) tous les mois pendant le traitement, ou en cas de troubles digestifs",
+      "ligne": "Prélèvement sanguin tous les mois pendant le traitement, ou en cas de troubles digestifs : ASAT, ALAT, gamma-GT, phosphatases alcalines, bilirubine",
       "pathologies": [
         "Teigne",
         "Dermatophytose",
@@ -3467,7 +3467,7 @@
       "id": "42e19207651b816c8bd6fbca3c89fb79",
       "nom": "Suivi sous acitrétine",
       "type": "Biologie",
-      "ligne": "Prélèvement sanguin : ASAT, ALAT, cholestérol total, triglycérides tous les 15 jours pendant 2 mois, puis tous les 2 mois ; bêta-hCG plasmatiques tous les 2 mois chez l'adolescente réglée",
+      "ligne": "Prélèvement sanguin tous les 15 jours pendant 2 mois, puis tous les 2 mois : ASAT, ALAT, cholestérol total, triglycérides, bêta-hCG plasmatiques (tous les 2 mois, chez l'adolescente réglée)",
       "pathologies": [
         "Ichtyose",
         "Kératodermie palmoplantaire",
@@ -3508,7 +3508,7 @@
       "id": "42e19207651b8124a1eaf5c025c488f8",
       "nom": "Suivi sous méthotrexate",
       "type": "Biologie",
-      "ligne": "Prélèvement sanguin 1 à 2 jours avant la prise hebdomadaire : créatinine, NFS-plaquettes, ASAT, ALAT, 1 mois après le début du traitement (ou après chaque augmentation de dose), puis tous les 3 à 4 mois",
+      "ligne": "Prélèvement sanguin 1 mois après le début du traitement (ou après chaque augmentation de dose), puis tous les 3 à 4 mois, 1 à 2 jours avant la prise hebdomadaire : créatinine, NFS-plaquettes, ASAT, ALAT",
       "pathologies": [
         "Dermatite atopique",
         "Morphée",
@@ -3546,7 +3546,7 @@
       "id": "42e19207651b8139a24fdedf1950fee5",
       "nom": "Suivi du premier mois sous dapsone",
       "type": "Biologie",
-      "ligne": "Prélèvement sanguin toutes les semaines pendant le premier mois : NFS-plaquettes, réticulocytes, méthémoglobinémie ; bilan hépatique et créatinine à 1 mois",
+      "ligne": "Prélèvement sanguin toutes les semaines pendant le premier mois : NFS-plaquettes, réticulocytes, méthémoglobinémie, bilan hépatique (à 1 mois), créatinine (à 1 mois)",
       "pathologies": [
         "Dermatite herpétiforme",
         "Dermatose à IgA linéaire",
@@ -3564,7 +3564,7 @@
       "id": "42e19207651b8103a349c2e0d866b251",
       "nom": "Suivi prolongé sous dapsone",
       "type": "Biologie",
-      "ligne": "Prélèvement sanguin : NFS-plaquettes et réticulocytes tous les mois pendant 5 mois, puis tous les 3 mois ; bilan hépatique et créatinine tous les 3 mois",
+      "ligne": "Prélèvement sanguin tous les mois pendant 5 mois, puis tous les 3 mois : NFS-plaquettes, réticulocytes, bilan hépatique (tous les 3 mois), créatinine (tous les 3 mois)",
       "pathologies": [
         "Dermatite herpétiforme",
         "Dermatose à IgA linéaire",
@@ -3645,10 +3645,26 @@
       "ordre": 30
     },
     {
-      "id": "42e19207651b81b69cc6db429ed3be5e",
-      "nom": "Examens ophtalmologique et cardiaque sous sélumétinib",
+      "id": "42f19207651b81908dadf60c18afd023",
+      "nom": "Examens ophtalmologique et cardiaque avant sélumétinib",
       "type": "Autre examen",
-      "ligne": "Examen ophtalmologique, ECG avec mesure du QTc et échocardiographie avec mesure de la FEVG avant traitement ; examen ophtalmologique et FEVG tous les 3 mois",
+      "ligne": "Examen ophtalmologique, ECG avec mesure du QTc et échocardiographie avec mesure de la FEVG avant le traitement",
+      "pathologies": [
+        "Neurofibromatose de type 1"
+      ],
+      "medicaments": [
+        "42d19207651b811da0c2c4fb26aa952e"
+      ],
+      "situation": "Avant traitement",
+      "statut": "À valider",
+      "aVerifier": "Séparée le 7 décembre 2026 de la fiche de suivi, d'après la fiche SFDP sélumétinib 2024.",
+      "ordre": 30.5
+    },
+    {
+      "id": "42e19207651b81b69cc6db429ed3be5e",
+      "nom": "Suivi ophtalmologique et cardiaque sous sélumétinib",
+      "type": "Autre examen",
+      "ligne": "Examen ophtalmologique et mesure de la FEVG (échocardiographie) tous les 3 mois",
       "pathologies": [
         "Neurofibromatose de type 1"
       ],
