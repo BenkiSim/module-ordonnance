@@ -64,6 +64,15 @@ jobs:
           cp index.html _site/
           cp -r data _site/
 
+      # Fiches PDF déposées dans la base Notion "Fiches conseils (PDF)" et reliées à une pathologie :
+      # recopiées dans fiches/notion/ (les liens Notion vers les fichiers expirent). En cas d'échec,
+      # le site est publié sans ces liens.
+      - name: Publier les fiches PDF déposées dans Notion
+        continue-on-error: true
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+        run: node scripts/publier-fiches-notion.mjs _site
+
       # Fiches conseils en PDF (une par pathologie avec "Conseils détaillés"). En cas d'échec, le site
       # est publié sans les PDF et le module imprime les fiches directement.
       - name: Générer les fiches conseils en PDF

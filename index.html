@@ -966,6 +966,20 @@ function fichierFiche(nom) {
   return cleNom(nom).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + ".pdf";
 }
 
+// Fiches PDF déposées dans la base Notion "Fiches conseils (PDF)" (GEMUB, aphtes...), recopiées à la publication
+// dans fiches/notion/ par scripts/publier-fiches-notion.mjs (liste : fiches/notion.json).
+// Titre affiché : sans le préfixe "Fiche patient :", tirets bas remplacés par des espaces.
+function titreFicheNotion(titre) {
+  return String(titre || "").replace(/_/g, " ").replace(/^\s*fiche patient\s*:\s*/i, "").replace(/\s+/g, " ").trim();
+}
+
+// Fiches Notion reliées à au moins une des pathologies choisies, chacune une seule fois, par titre.
+function fichesNotionChoisies(pathologiesChoisies, liste) {
+  return (Array.isArray(liste) ? liste : [])
+    .filter((f) => f && f.fichier && f.titre && (f.pathologies || []).some((p) => pathologiesChoisies.some((c) => memeNom(c, p))))
+    .sort((x, y) => x.titre.localeCompare(y.titre, "fr"));
+}
+
 // Empreinte du contenu d'une fiche (FNV-1a 32 bits) : une fiche modifiée repasse en relecture dans Notion.
 function empreinteFiche(fiche) {
   const texte = JSON.stringify([fiche.nom, fiche.consignes]);
@@ -1369,6 +1383,7 @@ function voiesCiblees(lignes) {
     examens: [],
     examensChoisis: new Set(),
     fichesPdf: new Set(),
+    fichesNotion: [],
     duree: null, // durée globale en mois (null : non précisée)
     tubes: {}, // produit dermocorticoïde (cleProduit) -> nombre de tubes (ou flacons, boîtes) par mois
   };
@@ -1731,10 +1746,12 @@ function voiesCiblees(lignes) {
     $("examens-proposes").hidden = boutons.length === 0;
     $("liste-examens-proposes").replaceChildren(...boutons);
     const fiches = fichesConseils(etat.pathologiesChoisies, etat.pathologies);
-    $("fiches").hidden = fiches.length === 0;
+    const fichesNotion = fichesNotionChoisies(etat.pathologiesChoisies, etat.fichesNotion);
+    $("fiches").hidden = fiches.length + fichesNotion.length === 0;
     $("liste-fiches").replaceChildren(...fiches.map((f) => etat.fichesPdf.has(fichierFiche(f.nom))
       ? el("a", { class: "lien-fiche", href: "fiches/" + fichierFiche(f.nom), target: "_blank", rel: "noopener", text: "Fiche PDF : " + f.nom })
-      : el("button", { type: "button", text: "Imprimer : " + f.nom, onclick: () => imprimerFiche(f) })));
+      : el("button", { type: "button", text: "Imprimer : " + f.nom, onclick: () => imprimerFiche(f) })),
+      ...fichesNotion.map((f) => el("a", { class: "lien-fiche", href: "fiches/notion/" + f.fichier, target: "_blank", rel: "noopener", text: "Fiche PDF : " + f.titre })));
     const alertes = $("alertes");
     res.alertes.push(...alertesBilansProposes(etat.examens, selection, etat.examensChoisis));
     res.alertes.push(...alertesIGRA(etat.examens.filter((e) => etat.examensChoisis.has(e.id)), selection));
@@ -1899,6 +1916,11 @@ function voiesCiblees(lignes) {
   fetch("fiches/index.json", { cache: "no-cache" })
     .then((r) => (r.ok ? r.json() : []))
     .then((liste) => { etat.fichesPdf = new Set(Array.isArray(liste) ? liste : []); if (etat.lignes.length) rendre(); })
+    .catch(() => {});
+  // Fiches PDF déposées dans Notion, recopiées à la publication (absentes en local).
+  fetch("fiches/notion.json", { cache: "no-cache" })
+    .then((r) => (r.ok ? r.json() : []))
+    .then((liste) => { etat.fichesNotion = Array.isArray(liste) ? liste : []; if (etat.lignes.length) rendre(); })
     .catch(() => {});
 
   fetch("data/medicaments.json", { cache: "no-cache" })

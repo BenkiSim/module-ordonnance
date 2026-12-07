@@ -15,7 +15,7 @@ assert.ok(debut > 0 && fin > debut, "Marqueurs LOGIQUE DEBUT / FIN introuvables 
 const code = html.slice(debut, fin);
 const ctx = {};
 vm.createContext(ctx);
-vm.runInContext(code + "\n;globalThis.__ = { texteCertificat, htmlCertificat, formatDateFr, nomAffiche, cibleTherapeutique, voiesCiblees, estTherapieInnovante, cleProduit, construireExamens, formaterBilan, alertesIGRA, groupesExamens, examensProposes, alertesBilansProposes, fichesConseils, fichierFiche, htmlFiche, empreinteFiche, fusionnerEdition, formaterPreparation, texteDuree, dureeLigneJours, MENTION_PMR, calculerDose, surfaceCorporelle, nombreInjections, comptePatchs, estPatchInjection, genererTexteLigne, construireOrdonnance, comparerLignes, formatMg, lirePoids, descriptionCalcul, filtrerAge, ammDansContexte, TITRE_CONSEILS, MENTION_HORS_AMM, indexPathologies, rechercherPathologies, memeNom, indexLiees, PREFIXE_CONSIGNES };", ctx);
+vm.runInContext(code + "\n;globalThis.__ = { texteCertificat, htmlCertificat, formatDateFr, nomAffiche, cibleTherapeutique, voiesCiblees, estTherapieInnovante, cleProduit, construireExamens, formaterBilan, alertesIGRA, groupesExamens, examensProposes, alertesBilansProposes, fichesConseils, fichierFiche, titreFicheNotion, fichesNotionChoisies, htmlFiche, empreinteFiche, fusionnerEdition, formaterPreparation, texteDuree, dureeLigneJours, MENTION_PMR, calculerDose, surfaceCorporelle, nombreInjections, comptePatchs, estPatchInjection, genererTexteLigne, construireOrdonnance, comparerLignes, formatMg, lirePoids, descriptionCalcul, filtrerAge, ammDansContexte, TITRE_CONSEILS, MENTION_HORS_AMM, indexPathologies, rechercherPathologies, memeNom, indexLiees, PREFIXE_CONSIGNES };", ctx);
 const M = ctx.__;
 const { nomAffiche, cibleTherapeutique, voiesCiblees, estTherapieInnovante } = M;
 
@@ -119,6 +119,21 @@ test("Export : ligne avec bilan sans fiche d'examen liée signalée", () => {
   const lignes = [{ id: "a", nom: "A", bilan: "NFS" }, { id: "b", nom: "B", bilan: "NFS" }, { id: "c", nom: "C" }];
   const examens = [{ type: "Biologie", medicaments: ["a"] }, { type: "Soins infirmiers", medicaments: ["b"] }];
   assert.deepEqual(bilansSansExamen(lignes, examens), ["B"]);
+});
+
+test("Fiches PDF déposées dans Notion : titre et choix par pathologie", () => {
+  assert.equal(M.titreFicheNotion("Fiche patient : Aphtes (GEMUB)"), "Aphtes (GEMUB)");
+  assert.equal(M.titreFicheNotion("Langue_géographique_GEMUB"), "Langue géographique GEMUB");
+  const liste = [
+    { titre: "Perlèche", fichier: "perleche.pdf", pathologies: ["Perlèche"] },
+    { titre: "Aphtes", fichier: "aphtes.pdf", pathologies: ["Aphtose buccale", "Stomatite"] },
+    { titre: "Sans fichier", pathologies: ["Stomatite"] },
+    { titre: "Hygiène", fichier: "hygiene.pdf", pathologies: ["Dermatite atopique de l'enfant"] },
+  ];
+  assert.deepEqual(M.fichesNotionChoisies(["Stomatite", "Aphtose buccale"], liste).map((f) => f.fichier), ["aphtes.pdf"]);
+  assert.deepEqual(M.fichesNotionChoisies(["Dermatite atopique de l enfant", "Perlèche"], liste).map((f) => f.titre), ["Hygiène", "Perlèche"]);
+  assert.equal(M.fichesNotionChoisies(["Gale"], liste).length, 0);
+  assert.equal(M.fichesNotionChoisies(["Gale"], null).length, 0);
 });
 
 test("Fiches PDF : nom de fichier et page échappée", () => {
