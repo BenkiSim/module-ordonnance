@@ -1,5 +1,5 @@
 {
-  "genere": "2026-12-07T09:52:09.841Z",
+  "genere": "2026-12-07T09:57:09.927Z",
   "source": "Notion, bases Médicaments, Pathologies, Packs, Examens et soins",
   "pathologies": [
     {
@@ -3132,7 +3132,7 @@
       "id": "42d19207651b816ab6f2eca106512ded",
       "nom": "Bilan avant anti-JAK",
       "type": "Biologie",
-      "ligne": "Prélèvement sanguin : NFS-plaquettes, ASAT, ALAT, TP, créatinine, bilan lipidique (cholestérol total, HDL, LDL, triglycérides), électrophorèse des protéines sériques, CPK, sérologies VHB (Ag HBs, Ac anti-HBs, Ac anti-HBc), VHC, VIH et VZV, test QuantiFERON-TB",
+      "ligne": "Prélèvement sanguin : NFS-plaquettes, ASAT, ALAT, TP, créatinine, bilan lipidique (cholestérol total, HDL, LDL, triglycérides), électrophorèse des protéines sériques, CPK, sérologies VHB (Ag HBs, Ac anti-HBs, Ac anti-HBc), VHC, VIH et VZV, test QuantiFERON-TB (indication remboursée : avant initiation d'un traitement anti-JAK)",
       "pathologies": [
         "Dermatite atopique"
       ],
