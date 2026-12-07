@@ -118,7 +118,7 @@ async function synchroniserNotion() {
 
 if (jeton) {
   try { await synchroniserNotion(); } catch (e) {
-    console.warn("::warning::Fiches non déposées dans Notion (intégration à connecter à la base Fiches conseils (PDF) ?) : " + e.message);
+    console.warn("::warning::Fiches non déposées dans Notion (erreur 403 : intégration non connectée à la base Fiches conseils (PDF), ou capacités \"Insérer du contenu\" et \"Modifier le contenu\" non cochées dans les réglages de l'intégration) : " + e.message);
   }
 } else {
   console.log("NOTION_TOKEN absent : fiches non déposées dans Notion.");
