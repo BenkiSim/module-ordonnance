@@ -1,5 +1,5 @@
 {
-  "genere": "2026-12-07T14:34:49.218Z",
+  "genere": "2026-12-07T17:29:56.515Z",
   "source": "Notion, bases Médicaments, Pathologies, Packs, Examens et soins",
   "pathologies": [
     {
@@ -297,6 +297,22 @@
         "Néphrologie et urologie"
       ],
       "sousCategorie": "Muqueuses et organes génitaux",
+      "conseilsDetailles": null
+    },
+    {
+      "id": "42f19207651b816eb935e9c2937bca6b",
+      "nom": "Biopsie buccale",
+      "synonymes": [
+        "biopsie endobuccale",
+        "biopsie des glandes salivaires accessoires",
+        "BGSA",
+        "biopsie de la muqueuse buccale"
+      ],
+      "categories": [
+        "Dermatologie",
+        "ORL"
+      ],
+      "sousCategorie": "Situations particulières",
       "conseilsDetailles": null
     },
     {
@@ -1413,6 +1429,21 @@
         "Dermatologie"
       ],
       "sousCategorie": "Tumeurs et naevus",
+      "conseilsDetailles": null
+    },
+    {
+      "id": "42f19207651b814b819bf3cf385d24c2",
+      "nom": "Langue géographique",
+      "synonymes": [
+        "glossite exfoliatrice marginée",
+        "glossite migratrice bénigne",
+        "langue en carte"
+      ],
+      "categories": [
+        "Dermatologie",
+        "ORL"
+      ],
+      "sousCategorie": "Muqueuses et organes génitaux",
       "conseilsDetailles": null
     },
     {
@@ -2614,6 +2645,22 @@
         "Neurologie"
       ],
       "sousCategorie": "Génodermatoses",
+      "conseilsDetailles": null
+    },
+    {
+      "id": "42f19207651b81f18d46f68bacb5bd0c",
+      "nom": "Soins du nourrisson",
+      "synonymes": [
+        "hygiène de la peau du nourrisson",
+        "soins de peau du nouveau-né",
+        "toilette du nourrisson",
+        "bain du nourrisson"
+      ],
+      "categories": [
+        "Dermatologie",
+        "Néonatologie"
+      ],
+      "sousCategorie": "Situations particulières",
       "conseilsDetailles": null
     },
     {
