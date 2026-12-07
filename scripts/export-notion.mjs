@@ -146,6 +146,7 @@ export function convertirExamen(page, nomsParId) {
     id: sansTirets(page.id), nom, type: valeur(p["Type"]) || "Autre examen", ligne,
     pathologies: nomsPathologies(p["Pathologies"], nomsParId), medicaments: valeur(p["Médicaments liés"]) || [],
     situation: valeur(p["Situation"]), statut: valeur(p["Statut"]), aVerifier: valeur(p["À vérifier"]), ordre: valeur(p["Ordre"]),
+    groupe: valeur(p["Groupe"]) || null,
   };
 }
 

@@ -15,7 +15,7 @@ assert.ok(debut > 0 && fin > debut, "Marqueurs LOGIQUE DEBUT / FIN introuvables 
 const code = html.slice(debut, fin);
 const ctx = {};
 vm.createContext(ctx);
-vm.runInContext(code + "\n;globalThis.__ = { cleProduit, construireExamens, formaterBilan, alertesIGRA, examensProposes, alertesBilansProposes, fichesConseils, fichierFiche, htmlFiche, empreinteFiche, fusionnerEdition, formaterPreparation, texteDuree, dureeLigneJours, MENTION_PMR, calculerDose, surfaceCorporelle, nombreInjections, comptePatchs, estPatchInjection, genererTexteLigne, construireOrdonnance, comparerLignes, formatMg, lirePoids, descriptionCalcul, filtrerAge, ammDansContexte, TITRE_CONSEILS, MENTION_HORS_AMM, indexPathologies, rechercherPathologies, memeNom, indexLiees, PREFIXE_CONSIGNES };", ctx);
+vm.runInContext(code + "\n;globalThis.__ = { cleProduit, construireExamens, formaterBilan, alertesIGRA, groupesExamens, examensProposes, alertesBilansProposes, fichesConseils, fichierFiche, htmlFiche, empreinteFiche, fusionnerEdition, formaterPreparation, texteDuree, dureeLigneJours, MENTION_PMR, calculerDose, surfaceCorporelle, nombreInjections, comptePatchs, estPatchInjection, genererTexteLigne, construireOrdonnance, comparerLignes, formatMg, lirePoids, descriptionCalcul, filtrerAge, ammDansContexte, TITRE_CONSEILS, MENTION_HORS_AMM, indexPathologies, rechercherPathologies, memeNom, indexLiees, PREFIXE_CONSIGNES };", ctx);
 const M = ctx.__;
 
 const fixture = JSON.parse(await readFile(new URL("tests/fixture.json", racine), "utf8")).lignes;
@@ -429,6 +429,24 @@ test("QuantiFERON : conditions de remboursement, alerte hors anti-TNF et anti-JA
   assert.match(a[0].texte, /NABM 4103/);
   const b = M.alertesIGRA(ex(["s"]), [siro]);
   assert.ok(b.some((x) => x.niveau === "attention" && /Rapamune/.test(x.texte)));
+});
+test("Groupe de bilan : bouton complet, éléments seuls, un seul prélèvement, une seule alerte", () => {
+  const G = "Bilan avant anti-JAK ou anti-TNF";
+  const ex = [
+    { id: "g1", nom: "NFS", type: "Biologie", situation: "Avant traitement", groupe: G, ligne: "Prélèvement sanguin : NFS-plaquettes", ordre: 1, medicaments: ["m"] },
+    { id: "g2", nom: "Sérologies", type: "Biologie", situation: "Avant traitement", groupe: G, ligne: "Prélèvement sanguin : sérologies VHB, VHC", ordre: 2, medicaments: ["m"] },
+    { id: "g3", nom: "Radio", type: "Imagerie", situation: "Avant traitement", groupe: G, ligne: "Radiographie de thorax", ordre: 3, medicaments: ["m"] },
+    { id: "z", nom: "Seul", type: "Biologie", situation: "Suivi", ligne: "Prélèvement sanguin à 1 mois : NFS", ordre: 4, medicaments: ["m"] },
+  ];
+  const g = M.groupesExamens(ex);
+  assert.equal(g.length, 1);
+  assert.equal(g[0].nom, G);
+  assert.equal(g[0].examens.length, 3);
+  const bio = M.construireExamens(ex)[0].texte;
+  assert.equal(bio, "Bilan avant le traitement :\nPrélèvement sanguin :\n- Hématologie : NFS-plaquettes\n- Sérologies : sérologies VHB, VHC\n\nSurveillance pendant le traitement :\nPrélèvement sanguin à 1 mois :\n- Hématologie : NFS");
+  const a = M.alertesBilansProposes(ex, [{ id: "m", nom: "Olumiant" }], new Set());
+  assert.equal(a.filter((x) => x.texte.includes(G)).length, 1);
+  assert.equal(M.construireExamens([ex[1]])[0].texte, "Bilan avant le traitement :\nPrélèvement sanguin :\n- Sérologies : sérologies VHB, VHC");
 });
 test("Examens proposés : liés aux médicaments cochés, pas déjà choisis", () => {
   const r = M.examensProposes(EX, new Set(["m1"]), new Set(["x3"]));

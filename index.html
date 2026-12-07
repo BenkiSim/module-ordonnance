@@ -184,6 +184,7 @@
   .packs .bouton.pack { min-height: 42px; background: var(--accent-doux); border-color: var(--accent-doux); color: var(--accent); }
   .packs .bouton.pack:hover { border-color: var(--accent); }
   .note-modif { font-size: .85rem; color: var(--orange); margin: 0 0 6px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .bouton-groupe { font-weight: 600; }
 </style>
 </head>
 <body>
@@ -1062,15 +1063,28 @@ function construireExamens(examens) {
       .sort((a, b) => (a.ordre ?? 999) - (b.ordre ?? 999) || String(a.nom).localeCompare(String(b.nom), "fr"));
     if (!liste.length) continue;
     const lignesExamen = (e) => (type === "Biologie" ? formaterBilan(e.ligne) : [PUCE + e.ligne]);
+    // Biologie : examens d'une même section au même en-tête ("Prélèvement sanguin") fusionnés en un seul prélèvement.
+    const fusionner = (l) => {
+      if (type !== "Biologie") return l;
+      const res = [];
+      for (const e of l) {
+        const i = String(e.ligne || "").indexOf(" : ");
+        const entete = i < 0 ? null : e.ligne.slice(0, i).trim();
+        const meme = entete && res.find((x) => x.entete && x.entete.toLowerCase() === entete.toLowerCase());
+        if (meme) meme.ligne += " ; " + e.ligne.slice(i + 3);
+        else res.push({ entete, ligne: e.ligne });
+      }
+      return res;
+    };
     const enSections = liste.some((e) => e.situation === "Avant traitement" || e.situation === "Suivi");
     let texte;
-    if (!enSections) texte = liste.flatMap(lignesExamen).join("\n");
+    if (!enSections) texte = fusionner(liste).flatMap(lignesExamen).join("\n");
     else {
       const sections = SECTIONS_EXAMENS.map(([sit, t]) => [t, liste.filter((e) => e.situation === sit)]);
       const autres = liste.filter((e) => !SECTIONS_EXAMENS.some(([sit]) => sit === e.situation));
       if (autres.length) sections.push(["Autres examens :", autres]);
       texte = sections.filter(([, l]) => l.length)
-        .map(([t, l]) => [t, ...l.flatMap(lignesExamen)].join("\n")).join("\n\n");
+        .map(([t, l]) => [t, ...fusionner(l).flatMap(lignesExamen)].join("\n")).join("\n\n");
     }
     blocs.push({ type, titre, texte });
   }
@@ -1087,10 +1101,26 @@ function alertesBilansProposes(examens, selection, idsExamens) {
   const parId = new Map(selection.map((l) => [l.id, l]));
   return examensProposes(examens, new Set(parId.keys()), idsExamens)
     .filter((e) => e.type !== "Soins infirmiers")
-    .map((e) => {
-      const noms = [...new Set((e.medicaments || []).filter((id) => parId.has(id)).map((id) => parId.get(id).nom))];
-      return { niveau: "attention", texte: `Surveillance proposée non ajoutée : ${e.nom} (${noms.join(", ")}). Bouton « + ${e.nom} » sous l'ordonnance.` };
-    });
+    .reduce((acc, e) => {
+      // Éléments d'un même groupe de bilan : une seule alerte.
+      const cle = e.groupe || e.nom;
+      let a = acc.find((x) => x.cle === cle);
+      if (!a) acc.push(a = { cle, noms: new Set() });
+      for (const id of e.medicaments || []) if (parId.has(id)) a.noms.add(parId.get(id).nom);
+      return acc;
+    }, [])
+    .map((a) => ({ niveau: "attention", texte: `Surveillance proposée non ajoutée : ${a.cle} (${[...a.noms].join(", ")}). Bouton « + ${a.cle} » sous l'ordonnance.` }));
+}
+
+// Groupes de bilan ("Groupe" dans Notion) : examens proposés regroupés, pour un bouton qui ajoute
+// tout le bilan ; chaque élément reste prescriptible seul.
+function groupesExamens(proposes) {
+  const groupes = new Map();
+  for (const e of proposes) if (e.groupe) {
+    if (!groupes.has(e.groupe)) groupes.set(e.groupe, []);
+    groupes.get(e.groupe).push(e);
+  }
+  return [...groupes].filter(([, l]) => l.length > 1).map(([nom, examens]) => ({ nom, examens }));
 }
 // Test IGRA (QuantiFERON) : conditions de prise en charge de l'acte NABM 4103 (fiche Ameli, date d'effet
 // 21/08/2025). Information dès qu'un examen choisi en contient un ; attention si les médicaments cochés liés
@@ -1449,8 +1479,11 @@ function alertesIGRA(examensChoisis, selection) {
     for (const [type] of TYPES_EXAMENS) if (!blocsExamens.some((b) => b.type === type)) delete etat.editions["examens-" + type];
     for (const b of blocsExamens) sortie.append(blocTexte("examens-" + b.type, b.titre, b.texte));
     const proposes = examensProposes(etat.examens, new Set(selection.map((l) => l.id)), etat.examensChoisis);
-    const boutons = proposes.map((e) => el("button", { type: "button",
-      title: e.ligne, text: "+ " + e.nom, onclick: () => { etat.examensChoisis.add(e.id); rendre(); } }));
+    const boutons = groupesExamens(proposes).map((g) => el("button", { type: "button", class: "bouton-groupe",
+      title: "Ajoute : " + g.examens.map((e) => e.nom).join(", "), text: "+ " + g.nom + " (complet)",
+      onclick: () => { for (const e of g.examens) etat.examensChoisis.add(e.id); rendre(); } }))
+      .concat(proposes.map((e) => el("button", { type: "button",
+        title: e.ligne, text: "+ " + e.nom, onclick: () => { etat.examensChoisis.add(e.id); rendre(); } })));
     const patch = res.propositionPatch ? etat.lignes.find(estPatchInjection) : null;
     if (patch) {
       const contexte = etat.selection.get(res.propositionPatch.injectables[0].id) || null;
