@@ -15,8 +15,9 @@ assert.ok(debut > 0 && fin > debut, "Marqueurs LOGIQUE DEBUT / FIN introuvables 
 const code = html.slice(debut, fin);
 const ctx = {};
 vm.createContext(ctx);
-vm.runInContext(code + "\n;globalThis.__ = { cleProduit, construireExamens, formaterBilan, alertesIGRA, groupesExamens, examensProposes, alertesBilansProposes, fichesConseils, fichierFiche, htmlFiche, empreinteFiche, fusionnerEdition, formaterPreparation, texteDuree, dureeLigneJours, MENTION_PMR, calculerDose, surfaceCorporelle, nombreInjections, comptePatchs, estPatchInjection, genererTexteLigne, construireOrdonnance, comparerLignes, formatMg, lirePoids, descriptionCalcul, filtrerAge, ammDansContexte, TITRE_CONSEILS, MENTION_HORS_AMM, indexPathologies, rechercherPathologies, memeNom, indexLiees, PREFIXE_CONSIGNES };", ctx);
+vm.runInContext(code + "\n;globalThis.__ = { nomAffiche, cibleTherapeutique, voiesCiblees, cleProduit, construireExamens, formaterBilan, alertesIGRA, groupesExamens, examensProposes, alertesBilansProposes, fichesConseils, fichierFiche, htmlFiche, empreinteFiche, fusionnerEdition, formaterPreparation, texteDuree, dureeLigneJours, MENTION_PMR, calculerDose, surfaceCorporelle, nombreInjections, comptePatchs, estPatchInjection, genererTexteLigne, construireOrdonnance, comparerLignes, formatMg, lirePoids, descriptionCalcul, filtrerAge, ammDansContexte, TITRE_CONSEILS, MENTION_HORS_AMM, indexPathologies, rechercherPathologies, memeNom, indexLiees, PREFIXE_CONSIGNES };", ctx);
 const M = ctx.__;
+const { nomAffiche, cibleTherapeutique, voiesCiblees } = M;
 
 const fixture = JSON.parse(await readFile(new URL("tests/fixture.json", racine), "utf8")).lignes;
 const L = (id) => {
@@ -33,6 +34,26 @@ function test(nom, fn) {
 }
 const ligne = (id, poids) => M.genererTexteLigne(L(id), M.calculerDose(L(id), poids));
 
+test("Nom affiché : DCI puis nom commercial entre parenthèses", () => {
+  const l = (nom, ligne, autres) => Object.assign({ nom, ligne, famille: "6. Traitements systémiques", molecule: "" }, autres || {});
+  assert.equal(nomAffiche(l("Dupixent, 60 kg et plus", "Dupixent (dupilumab) 300 mg solution injectable : 1 injection")), "Dupilumab (Dupixent), 60 kg et plus");
+  assert.equal(nomAffiche(l("Doxycycline 100 mg, acné", "Doxy (doxycycline) comprimé 100 mg : 1 comprimé")), "Doxycycline (Doxy) 100 mg, acné");
+  assert.equal(nomAffiche(l("Colchicine 1 mg par jour", "Colchicine Opocalcium (colchicine) comprimé 1 mg : 1 comprimé")), "Colchicine 1 mg par jour");
+  assert.equal(nomAffiche(l("Acitrétine PM", "Préparation magistrale (acitrétine 5 mg, excipient qsp 1 gélule) gélule : 1 gélule", { magistrale: true })), "Acitrétine PM");
+  assert.equal(nomAffiche(l("Éviter le soleil", "Éviter le soleil", { famille: "8. Conseils" })), "Éviter le soleil");
+});
+test("Thérapies ciblées : cible et voie par DCI, résumé par voie", () => {
+  const dup = { nom: "Dupixent", ligne: "Dupixent (dupilumab) 300 mg : 1 injection", molecule: "dupilumab", famille: "6. Traitements systémiques" };
+  const sec = { nom: "Cosentyx", ligne: "Cosentyx (sécukinumab) 150 mg : 1 injection", molecule: "sécukinumab", famille: "6. Traitements systémiques" };
+  const amox = { nom: "Clamoxyl", ligne: "Clamoxyl (amoxicilline) : 1 dose", molecule: "amoxicilline", famille: "6. Traitements systémiques" };
+  assert.equal(cibleTherapeutique(dup).cible, "Anti-IL-4Rα");
+  assert.equal(cibleTherapeutique(sec).voie, "Th17 (IL-23/IL-17)");
+  assert.equal(cibleTherapeutique(amox), null);
+  const v = voiesCiblees([sec, dup, amox, dup]);
+  assert.equal(v.map((x) => x.voie).join(" ; "), "Th2 ; Th17 (IL-23/IL-17)");
+  assert.equal(v[0].produits.length, 1);
+  assert.equal(v[0].produits[0].nom, "Dupilumab (Dupixent)");
+});
 test("Bilans proposés : rappel tant que l'examen lié n'est pas ajouté", () => {
   const ex = [{ id: "b1", nom: "Suivi sous méthotrexate", type: "Biologie", medicaments: ["m1"] },
     { id: "s1", nom: "Injection par infirmier", type: "Soins infirmiers", medicaments: ["m1"] }];

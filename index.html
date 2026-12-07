@@ -90,6 +90,12 @@
   .b-bleu { background: var(--bleu-doux); color: var(--bleu); }
   .b-violet { background: var(--violet-doux); color: var(--violet); }
   .b-gris { background: var(--gris-doux); color: var(--gris); }
+  .b-cible { background: #e3f4f1; color: #0f6b5c; border: 1px solid #b8e2da; }
+  .voies { margin: 4px 0 8px; font-size: .85rem; }
+  .voies summary { cursor: pointer; color: var(--texte-doux); min-height: 34px; display: flex; align-items: center; }
+  .voies ul { margin: 4px 0 0; padding-left: 18px; }
+  .voies li { margin: 2px 0; }
+  .voies .voie { font-weight: 600; color: #0f6b5c; }
   button.bouton {
     font: inherit; border: 1px solid var(--bord); background: #fff; color: var(--texte); border-radius: var(--rayon);
     padding: 9px 14px; min-height: 42px; cursor: pointer;
@@ -1140,6 +1146,82 @@ function alertesIGRA(examensChoisis, selection) {
   }
   return alertes;
 }
+// Nom affiché dans la liste : DCI d'abord, nom commercial entre parenthèses ("Dupilumab (Dupixent), 60 kg et plus"),
+// lus dans le texte avant " : " de la ligne ("Dupixent (dupilumab) ..."). Le texte copié n'est pas modifié.
+// Nom laissé tel quel : conseils, préparations magistrales, ou nom commercial qui contient déjà la DCI.
+function produitLigne(l) {
+  const m = String((l && l.ligne) || "").split(" : ")[0].match(/^(.+?) \(([^()]+)\)/);
+  return m ? { commercial: m[1].trim(), molecule: m[2].trim() } : null;
+}
+function nomAffiche(l) {
+  const nom = (l && l.nom) || "";
+  if (!l || estConseil(l) || l.magistrale) return nom;
+  const p = produitLigne(l);
+  if (!p) return nom;
+  const nc = normaliser(p.commercial), nm = normaliser(p.molecule), nn = normaliser(nom);
+  if (/^preparation magistrale/.test(nc) || nc.includes(nm) || /\d/.test(p.molecule)) return nom;
+  const tete = p.molecule.charAt(0).toUpperCase() + p.molecule.slice(1) + " (" + p.commercial + ")";
+  const commencePar = (s) => nn.startsWith(s) && (nn.length === s.length || /[\s,(]/.test(nn.charAt(s.length)));
+  if (commencePar(nc)) return tete + nom.slice(p.commercial.length);
+  if (commencePar(nm)) return tete + nom.slice(p.molecule.length);
+  const premiere = composants(p.molecule)[0] || "";
+  if (premiere && commencePar(premiere)) return tete + nom.slice(premiere.length);
+  return tete + ", " + nom;
+}
+
+// Thérapies ciblées : cible, mécanisme et voie bloquée, par DCI (sans accents). Affichées au prescripteur,
+// jamais dans le texte copié.
+const CIBLES_MOLECULES = {
+  dupilumab: { classe: "Anticorps monoclonal", cible: "Anti-IL-4Rα", mecanisme: "bloque la chaîne α du récepteur de l'IL-4, commune à l'IL-4 et à l'IL-13", voie: "Th2" },
+  lebrikizumab: { classe: "Anticorps monoclonal", cible: "Anti-IL-13", mecanisme: "neutralise l'IL-13", voie: "Th2" },
+  tralokinumab: { classe: "Anticorps monoclonal", cible: "Anti-IL-13", mecanisme: "neutralise l'IL-13", voie: "Th2" },
+  nemolizumab: { classe: "Anticorps monoclonal", cible: "Anti-IL-31RA", mecanisme: "bloque le récepteur de l'IL-31, cytokine du prurit", voie: "Th2 (prurit, IL-31)" },
+  omalizumab: { classe: "Anticorps monoclonal", cible: "Anti-IgE", mecanisme: "fixe les IgE libres et empêche leur liaison aux mastocytes et aux basophiles", voie: "IgE (mastocytes)" },
+  secukinumab: { classe: "Anticorps monoclonal", cible: "Anti-IL-17A", mecanisme: "neutralise l'IL-17A", voie: "Th17 (IL-23/IL-17)" },
+  ixekizumab: { classe: "Anticorps monoclonal", cible: "Anti-IL-17A", mecanisme: "neutralise l'IL-17A", voie: "Th17 (IL-23/IL-17)" },
+  guselkumab: { classe: "Anticorps monoclonal", cible: "Anti-IL-23 (p19)", mecanisme: "bloque la sous-unité p19 de l'IL-23, qui entretient les lymphocytes Th17", voie: "Th17 (IL-23/IL-17)" },
+  ustekinumab: { classe: "Anticorps monoclonal", cible: "Anti-IL-12/IL-23 (p40)", mecanisme: "bloque la sous-unité p40 commune à l'IL-12 et à l'IL-23", voie: "Th1 et Th17 (IL-12/IL-23)" },
+  adalimumab: { classe: "Anticorps monoclonal", cible: "Anti-TNF-α", mecanisme: "neutralise le TNF-α", voie: "TNF" },
+  etanercept: { classe: "Protéine de fusion (récepteur soluble)", cible: "Anti-TNF", mecanisme: "récepteur soluble qui capte le TNF-α et la lymphotoxine α", voie: "TNF" },
+  anakinra: { classe: "Antagoniste du récepteur (protéine recombinante)", cible: "Anti-IL-1R", mecanisme: "bloque le récepteur de l'IL-1 (IL-1α et IL-1β)", voie: "IL-1 (inflammasome)" },
+  canakinumab: { classe: "Anticorps monoclonal", cible: "Anti-IL-1β", mecanisme: "neutralise l'IL-1β", voie: "IL-1 (inflammasome)" },
+  abrocitinib: { classe: "Inhibiteur de JAK (petite molécule)", cible: "Anti-JAK1", mecanisme: "inhibe JAK1, qui transmet le signal de nombreuses cytokines (IL-4, IL-13, IL-31, interférons)", voie: "JAK-STAT" },
+  upadacitinib: { classe: "Inhibiteur de JAK (petite molécule)", cible: "Anti-JAK1", mecanisme: "inhibe JAK1, qui transmet le signal de nombreuses cytokines (IL-4, IL-13, IL-31, interférons)", voie: "JAK-STAT" },
+  baricitinib: { classe: "Inhibiteur de JAK (petite molécule)", cible: "Anti-JAK1/JAK2", mecanisme: "inhibe JAK1 et JAK2", voie: "JAK-STAT" },
+  ritlecitinib: { classe: "Inhibiteur de JAK (petite molécule)", cible: "Anti-JAK3/TEC", mecanisme: "inhibe JAK3 et les kinases de la famille TEC", voie: "JAK-STAT" },
+  ruxolitinib: { classe: "Inhibiteur de JAK (topique)", cible: "Anti-JAK1/JAK2", mecanisme: "inhibe JAK1 et JAK2 dans la peau", voie: "JAK-STAT" },
+  apremilast: { classe: "Petite molécule", cible: "Anti-PDE4", mecanisme: "inhibe la phosphodiestérase 4 : l'AMPc augmente et la production de cytokines pro-inflammatoires baisse", voie: "PDE4 (AMPc)" },
+  tacrolimus: { classe: "Inhibiteur de la calcineurine", cible: "Anti-calcineurine", mecanisme: "inhibe la calcineurine, donc l'activation des lymphocytes T et la production d'IL-2", voie: "Calcineurine (lymphocytes T)" },
+  ciclosporine: { classe: "Inhibiteur de la calcineurine", cible: "Anti-calcineurine", mecanisme: "inhibe la calcineurine, donc l'activation des lymphocytes T et la production d'IL-2", voie: "Calcineurine (lymphocytes T)" },
+  methotrexate: { classe: "Antimétabolite", cible: "Antifolique", mecanisme: "inhibe la dihydrofolate réductase", voie: "Folates" },
+  sirolimus: { classe: "Inhibiteur de mTOR", cible: "Anti-mTOR", mecanisme: "inhibe mTOR (prolifération cellulaire et vasculaire)", voie: "PI3K-AKT-mTOR" },
+  selumetinib: { classe: "Inhibiteur de MEK", cible: "Anti-MEK1/MEK2", mecanisme: "inhibe MEK1 et MEK2", voie: "RAS-MAPK" },
+  icatibant: { classe: "Antagoniste peptidique", cible: "Anti-récepteur B2", mecanisme: "bloque le récepteur B2 de la bradykinine", voie: "Bradykinine" },
+  imiquimod: { classe: "Immunomodulateur", cible: "Agoniste TLR7", mecanisme: "active le récepteur TLR7, ce qui induit interférons et cytokines", voie: "Immunité innée (TLR7)" },
+};
+const VOIES_BIOTHERAPIES = ["Th2", "Th2 (prurit, IL-31)", "IgE (mastocytes)", "Th17 (IL-23/IL-17)", "Th1 et Th17 (IL-12/IL-23)", "TNF", "IL-1 (inflammasome)", "JAK-STAT", "PDE4 (AMPc)", "Calcineurine (lymphocytes T)", "Folates", "PI3K-AKT-mTOR", "RAS-MAPK", "Bradykinine", "Immunité innée (TLR7)"];
+function minusculeInitiale(s) {
+  return String(s || "").charAt(0).toLowerCase() + String(s || "").slice(1);
+}
+function cibleTherapeutique(l) {
+  if (!l || estConseil(l)) return null;
+  for (const m of composants(l.molecule)) if (CIBLES_MOLECULES[m]) return Object.assign({ molecule: m }, CIBLES_MOLECULES[m]);
+  return null;
+}
+// Résumé par voie pour un bloc de pathologie : [{ voie, produits: [{ nom, cible }] }], une entrée par DCI.
+function voiesCiblees(lignes) {
+  const parVoie = new Map();
+  for (const l of lignes) {
+    const c = cibleTherapeutique(l);
+    if (!c) continue;
+    const p = produitLigne(l);
+    const nom = (p ? p.molecule.charAt(0).toUpperCase() + p.molecule.slice(1) + (normaliser(p.commercial).includes(normaliser(p.molecule)) ? "" : " (" + p.commercial + ")") : l.nom);
+    if (!parVoie.has(c.voie)) parVoie.set(c.voie, new Map());
+    parVoie.get(c.voie).set(c.molecule, { nom, cible: c.cible });
+  }
+  const rang = (v) => { const i = VOIES_BIOTHERAPIES.indexOf(v); return i < 0 ? 99 : i; };
+  return [...parVoie].sort((a, b) => rang(a[0]) - rang(b[0])).map(([voie, m]) => ({ voie, produits: [...m.values()] }));
+}
 // === LOGIQUE FIN ===
 
 // ---------- Interface ----------
@@ -1206,6 +1288,12 @@ function alertesIGRA(examensChoisis, selection) {
     return b;
   }
 
+  // Vignette courte de la cible (liste compacte), détail au survol.
+  function badgeCible(l) {
+    const c = cibleTherapeutique(l);
+    return c ? el("span", { class: "badge b-cible", title: `${c.classe} : ${c.mecanisme} (voie ${c.voie})`, text: `${c.cible}, voie ${c.voie}` }) : null;
+  }
+
   function badgesLigne(l) {
     if (estConseil(l)) {
       return el("div", { class: "badges" }, [el("span", { class: "badge b-gris", text: "Conseil" }),
@@ -1213,6 +1301,8 @@ function alertesIGRA(examensChoisis, selection) {
         l.aVerifier ? el("span", { class: "badge long b-orange", text: "À vérifier : " + l.aVerifier }) : null]);
     }
     const b = badgesAMM(l);
+    const cible = cibleTherapeutique(l);
+    if (cible) b.unshift(el("span", { class: "badge long b-cible", text: `${cible.classe} ${minusculeInitiale(cible.cible)} : ${cible.mecanisme} (voie ${cible.voie})` }));
     const couleurRemb = { "Remboursé": "b-vert", "Remboursement sous conditions": "b-orange", "Non remboursé": "b-rouge", "À vérifier": "b-gris" };
     if (l.remboursement) b.push(el("span", { class: "badge " + (couleurRemb[l.remboursement] || "b-gris"),
       text: l.remboursement === "À vérifier" ? "Remboursement à vérifier" : l.remboursement }));
@@ -1268,14 +1358,16 @@ function alertesIGRA(examensChoisis, selection) {
     if (etat.compact) {
       // Nom seul, avec les vignettes AMM utiles ; le détail apparaît au survol ou au focus.
       const alerteAMM = badgesAMM(l).filter((b) => !b.classList.contains("b-vert"));
+      const cible = badgeCible(l);
+      if (cible) alerteAMM.unshift(cible);
       contenu = el("div", null, [
-        el("div", { class: "ligne-nom" }, [el("span", { class: "nom", text: l.nom }),
+        el("div", { class: "ligne-nom" }, [el("span", { class: "nom", text: nomAffiche(l) }),
           alerteAMM.length ? el("span", { class: "badges" }, alerteAMM) : null]),
         el("div", { class: "bulle", role: "tooltip" }, [el("div", { class: "texte", text: texte }), badgesLigne(l)]),
       ]);
     } else {
       contenu = el("div", null, [
-        el("div", { class: "nom", text: l.nom }),
+        el("div", { class: "nom", text: nomAffiche(l) }),
         el("div", { class: "texte", text: texte }),
         badgesLigne(l),
       ]);
@@ -1312,6 +1404,15 @@ function alertesIGRA(examensChoisis, selection) {
       if (!toutes.length) bloc.append(el("p", { class: "vide", text: "Aucune ligne de traitement pour cette pathologie pour l'instant (à compléter dans la base Médicaments)." }));
       else if (!lignes.length) bloc.append(el("p", { class: "vide", text: "Aucune ligne pour cette tranche d'âge." }));
       const medicaments = lignes.filter((l) => !estConseil(l));
+      const voies = voiesCiblees(medicaments);
+      if (voies.length) {
+        const n = voies.reduce((s, v) => s + v.produits.length, 0);
+        bloc.append(el("details", { class: "voies" }, [
+          el("summary", { text: `Thérapies ciblées : voies bloquées (${n} molécule${n > 1 ? "s" : ""})` }),
+          el("ul", null, voies.map((v) => el("li", null, [el("span", { class: "voie", text: v.voie + " : " }),
+            v.produits.map((p) => `${p.nom}, ${minusculeInitiale(p.cible)}`).join(" ; ")]))),
+        ]));
+      }
       const situations = ORDRE_SITUATION.concat([null]);
       for (const s of situations) {
         const groupe = medicaments.filter((l) => s === null ? !ORDRE_SITUATION.includes(l.situation) : l.situation === s).sort(comparerLignes);
@@ -1445,7 +1546,7 @@ function alertesIGRA(examensChoisis, selection) {
       const l = g[0];
       const k = cleProduit(l);
       const u = uniteConditionnement(l);
-      const nom = g.length > 1 ? (l.ligne || "").split(" : ")[0] : l.nom;
+      const nom = g.length > 1 ? (l.ligne || "").split(" : ")[0] : nomAffiche(l);
       return el("div", { class: "ligne-tubes" }, [
         el("span", { class: "nom-tubes", text: nom + " (" + u.p + " par mois)" }),
         groupeChoix([[null, "?"]].concat(NOMBRES_CONDITIONNEMENTS.map((n) => [n, String(n)])),
@@ -1558,7 +1659,7 @@ function alertesIGRA(examensChoisis, selection) {
     }
     if (lignes.length) {
       boite.append(el("div", { class: "groupe", text: "Médicaments" }));
-      for (const l of lignes) boite.append(el("button", { type: "button", onclick: () => choisirLigne(l) }, [l.nom]));
+      for (const l of lignes) boite.append(el("button", { type: "button", onclick: () => choisirLigne(l) }, [nomAffiche(l)]));
     }
     if (!paths.length && !lignes.length) boite.append(el("div", { class: "groupe", text: "Aucun résultat" }));
     boite.classList.add("ouvert");
