@@ -1,5 +1,5 @@
 {
-  "genere": "2026-12-07T17:44:06.740Z",
+  "genere": "2026-12-07T17:46:22.875Z",
   "source": "Notion, bases Médicaments, Pathologies, Packs, Examens et soins",
   "pathologies": [
     {
@@ -5404,7 +5404,7 @@
     },
     {
       "id": "42f19207651b810dbd72c00c21778d5d",
-      "nom": "Biopsie : pansement 48 heures sans mouiller",
+      "nom": "Biopsie 1 : pansement 48 heures sans mouiller",
       "ligne": "Garder le pansement posé en consultation 48 heures sans y toucher et sans le mouiller (pas de bain ni de baignade)",
       "molecule": null,
       "famille": "8. Conseils",
@@ -5443,9 +5443,9 @@
       ]
     },
     {
-      "id": "42f19207651b816ea963e4a4ff0bed87",
-      "nom": "Biopsie : protection solaire de la cicatrice",
-      "ligne": "Après cicatrisation, protéger la cicatrice du soleil pendant 6 à 12 mois (écran solaire SPF 50 ou plus, ou vêtement couvrant)",
+      "id": "42f19207651b81b198c9dc214c12a1ba",
+      "nom": "Biopsie 2 : soins de la suture à partir du 2e jour",
+      "ligne": "À partir du 2e jour : laver la plaie à l'eau et au savon doux par tamponnement, sans antiseptique, appliquer de la vaseline sur la suture et couvrir d'un pansement, à renouveler tous les 2 à 3 jours jusqu'à l'ablation des fils",
       "molecule": null,
       "famille": "8. Conseils",
       "zone": "Sans objet",
@@ -5456,47 +5456,7 @@
         "Tous âges"
       ],
       "statut": "À valider",
-      "aVerifier": "D'après les fiches d'accompagnement Drive.",
-      "doseMgKg": null,
-      "doseMgM2": null,
-      "injIntervalle": null,
-      "injParAdministration": null,
-      "injAttaque": null,
-      "injDebutRegulier": null,
-      "prises": null,
-      "concentration": null,
-      "dosageUnitaire": null,
-      "doseMax": null,
-      "arrondi": null,
-      "statutAMM": null,
-      "remboursement": null,
-      "conditions": [],
-      "mention": null,
-      "consignes": null,
-      "liees": [],
-      "bilan": null,
-      "conditionsRemboursement": null,
-      "ageAMM": null,
-      "indicationsAMM": [],
-      "pathologies": [
-        "Biopsie cutanée"
-      ]
-    },
-    {
-      "id": "42f19207651b8196933ee7ec6d496110",
-      "nom": "Biopsie : signes d'alerte",
-      "ligne": "Consulter sans délai en cas de fièvre, de douleur croissante, de rougeur extensive, d'écoulement purulent ou de saignement persistant après 10 minutes de compression",
-      "molecule": null,
-      "famille": "8. Conseils",
-      "zone": "Sans objet",
-      "puissance": null,
-      "situation": "Traitement de base",
-      "magistrale": false,
-      "ages": [
-        "Tous âges"
-      ],
-      "statut": "À valider",
-      "aVerifier": "D'après l'ordonnance et les fiches d'accompagnement Drive.",
+      "aVerifier": "Fiche sutures : pansement tous les 2 à 3 jours ; ordonnance IDE : tous les 2 jours. Rythme à harmoniser.",
       "doseMgKg": null,
       "doseMgM2": null,
       "injIntervalle": null,
@@ -5524,7 +5484,7 @@
     },
     {
       "id": "42f19207651b81538d1bcb096634d8d1",
-      "nom": "Biopsie avec Steri-Strips : soins à partir du 2e jour",
+      "nom": "Biopsie 2 : soins des Steri-Strips à partir du 2e jour",
       "ligne": "Bandelettes adhésives : ne pas les décoller, nettoyer autour à l'eau et au savon doux sans frotter, sécher par tamponnement et couvrir d'un pansement, à renouveler tous les 2 à 3 jours ; elles tombent seules entre J7 et J14",
       "molecule": null,
       "famille": "8. Conseils",
@@ -5563,9 +5523,9 @@
       ]
     },
     {
-      "id": "42f19207651b81b198c9dc214c12a1ba",
-      "nom": "Biopsie suturée : soins à partir du 2e jour",
-      "ligne": "À partir du 2e jour : laver la plaie à l'eau et au savon doux par tamponnement, sans antiseptique, appliquer de la vaseline sur la suture et couvrir d'un pansement, à renouveler tous les 2 à 3 jours jusqu'à l'ablation des fils",
+      "id": "42f19207651b8196933ee7ec6d496110",
+      "nom": "Biopsie 3 : signes d'alerte",
+      "ligne": "Consulter sans délai en cas de fièvre, de douleur croissante, de rougeur extensive, d'écoulement purulent ou de saignement persistant après 10 minutes de compression",
       "molecule": null,
       "famille": "8. Conseils",
       "zone": "Sans objet",
@@ -5576,7 +5536,47 @@
         "Tous âges"
       ],
       "statut": "À valider",
-      "aVerifier": "Fiche sutures : pansement tous les 2 à 3 jours ; ordonnance IDE : tous les 2 jours. Rythme à harmoniser.",
+      "aVerifier": "D'après l'ordonnance et les fiches d'accompagnement Drive.",
+      "doseMgKg": null,
+      "doseMgM2": null,
+      "injIntervalle": null,
+      "injParAdministration": null,
+      "injAttaque": null,
+      "injDebutRegulier": null,
+      "prises": null,
+      "concentration": null,
+      "dosageUnitaire": null,
+      "doseMax": null,
+      "arrondi": null,
+      "statutAMM": null,
+      "remboursement": null,
+      "conditions": [],
+      "mention": null,
+      "consignes": null,
+      "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
+      "ageAMM": null,
+      "indicationsAMM": [],
+      "pathologies": [
+        "Biopsie cutanée"
+      ]
+    },
+    {
+      "id": "42f19207651b816ea963e4a4ff0bed87",
+      "nom": "Biopsie 4 : protection solaire de la cicatrice",
+      "ligne": "Après cicatrisation, protéger la cicatrice du soleil pendant 6 à 12 mois (écran solaire SPF 50 ou plus, ou vêtement couvrant)",
+      "molecule": null,
+      "famille": "8. Conseils",
+      "zone": "Sans objet",
+      "puissance": null,
+      "situation": "Traitement de base",
+      "magistrale": false,
+      "ages": [
+        "Tous âges"
+      ],
+      "statut": "À valider",
+      "aVerifier": "D'après les fiches d'accompagnement Drive.",
       "doseMgKg": null,
       "doseMgM2": null,
       "injIntervalle": null,
