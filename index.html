@@ -91,11 +91,13 @@
   .b-violet { background: var(--violet-doux); color: var(--violet); }
   .b-gris { background: var(--gris-doux); color: var(--gris); }
   .b-cible { background: #e3f4f1; color: #0f6b5c; border: 1px solid #b8e2da; }
-  .voies { margin: 4px 0 8px; font-size: .85rem; }
-  .voies summary { cursor: pointer; color: var(--texte-doux); min-height: 34px; display: flex; align-items: center; }
-  .voies ul { margin: 4px 0 0; padding-left: 18px; }
-  .voies li { margin: 2px 0; }
-  .voies .voie { font-weight: 600; color: #0f6b5c; }
+  .bloc-innovants { border: 1px solid #b8e2da; background: #f4fbf9; border-radius: var(--rayon); padding: 8px 10px 10px; margin: 12px 0 6px; }
+  .bloc-innovants h3 { margin-top: 4px; color: #0f6b5c; }
+  .aide-innovants { margin: 0 0 4px; font-size: .82rem; color: var(--texte-doux); }
+  .voie-entete { margin: 10px 0 2px; padding-top: 6px; border-top: 1px dashed #b8e2da; font-size: .85rem; }
+  .voie-entete:first-of-type { border-top: none; }
+  .voie-entete .voie { font-weight: 700; color: #0f6b5c; margin-right: 6px; }
+  .voie-entete .inactivee { color: var(--texte-doux); }
   button.bouton {
     font: inherit; border: 1px solid var(--bord); background: #fff; color: var(--texte); border-radius: var(--rayon);
     padding: 9px 14px; min-height: 42px; cursor: pointer;
@@ -1290,16 +1292,46 @@ const CIBLES_MOLECULES = {
   icatibant: { classe: "Antagoniste peptidique", cible: "Anti-récepteur B2", mecanisme: "bloque le récepteur B2 de la bradykinine", voie: "Bradykinine" },
   imiquimod: { classe: "Immunomodulateur", cible: "Agoniste TLR7", mecanisme: "active le récepteur TLR7, ce qui induit interférons et cytokines", voie: "Immunité innée (TLR7)" },
 };
-const VOIES_BIOTHERAPIES = ["Th2", "Th2 (prurit, IL-31)", "IgE (mastocytes)", "Th17 (IL-23/IL-17)", "Th1 et Th17 (IL-12/IL-23)", "TNF", "IL-1 (inflammasome)", "JAK-STAT", "PDE4 (AMPc)", "Calcineurine (lymphocytes T)", "Folates", "PI3K-AKT-mTOR", "RAS-MAPK", "Bradykinine", "Immunité innée (TLR7)"];
+// Voies dans l'ordre d'affichage, avec ce que leur blocage inactive.
+const VOIES_BIOTHERAPIES = [
+  ["Th2", "inflammation de type 2 : IL-4 et IL-13 (production d'IgE, éosinophiles, altération de la barrière cutanée, prurit)"],
+  ["Th2 (prurit, IL-31)", "prurit lié à l'IL-31, cytokine qui active les fibres nerveuses sensitives de la peau"],
+  ["IgE (mastocytes)", "activation des mastocytes et des basophiles par les IgE (libération d'histamine)"],
+  ["Th17 (IL-23/IL-17)", "axe IL-23/IL-17 : lymphocytes Th17, prolifération des kératinocytes, recrutement des neutrophiles"],
+  ["Th1 et Th17 (IL-12/IL-23)", "différenciation des lymphocytes Th1 (IL-12) et entretien des Th17 (IL-23)"],
+  ["TNF", "TNF-α, cytokine pro-inflammatoire centrale (activation endothéliale, recrutement des cellules inflammatoires, maintien des granulomes)"],
+  ["IL-1 (inflammasome)", "IL-1 produite par l'inflammasome : fièvre et inflammation des maladies auto-inflammatoires"],
+  ["JAK-STAT", "signal intracellulaire de nombreuses cytokines (type 2, interférons, IL-6, chaîne γ commune), selon les JAK inhibées"],
+  ["PDE4 (AMPc)", "dégradation de l'AMPc dans les cellules immunitaires : moins de TNF-α, d'IL-23 et d'IL-17"],
+  ["Calcineurine (lymphocytes T)", "activation des lymphocytes T (IL-2)"],
+  ["Folates", "synthèse des bases puriques et pyrimidiques, prolifération des lymphocytes"],
+  ["PI3K-AKT-mTOR", "voie PI3K-AKT-mTOR : prolifération cellulaire et angiogenèse"],
+  ["RAS-MAPK", "voie RAS-MAPK, suractivée en l'absence de neurofibromine (NF1)"],
+  ["Bradykinine", "action de la bradykinine sur la perméabilité vasculaire (angioœdème)"],
+  ["Immunité innée (TLR7)", "aucune voie bloquée : stimulation de l'immunité innée"],
+];
+// Biothérapies et thérapies innovantes : rangées à part dans chaque pathologie. Les immunosuppresseurs classiques
+// (méthotrexate, ciclosporine, tacrolimus) et l'imiquimod gardent leur vignette mais restent dans leur situation.
+const THERAPIES_INNOVANTES = ["dupilumab", "lebrikizumab", "tralokinumab", "nemolizumab", "omalizumab", "secukinumab",
+  "ixekizumab", "guselkumab", "ustekinumab", "adalimumab", "etanercept", "anakinra", "canakinumab", "abrocitinib",
+  "upadacitinib", "baricitinib", "ritlecitinib", "ruxolitinib", "apremilast", "sirolimus", "selumetinib", "icatibant"];
 function minusculeInitiale(s) {
   return String(s || "").charAt(0).toLowerCase() + String(s || "").slice(1);
 }
 function cibleTherapeutique(l) {
   if (!l || estConseil(l)) return null;
-  for (const m of composants(l.molecule)) if (CIBLES_MOLECULES[m]) return Object.assign({ molecule: m }, CIBLES_MOLECULES[m]);
+  for (const m of composants(l.molecule)) if (CIBLES_MOLECULES[m]) {
+    const c = CIBLES_MOLECULES[m];
+    const v = VOIES_BIOTHERAPIES.find((x) => x[0] === c.voie);
+    return Object.assign({ molecule: m, inactivee: v ? v[1] : null, innovant: THERAPIES_INNOVANTES.includes(m) }, c);
+  }
   return null;
 }
-// Résumé par voie pour un bloc de pathologie : [{ voie, produits: [{ nom, cible }] }], une entrée par DCI.
+function estTherapieInnovante(l) {
+  const c = cibleTherapeutique(l);
+  return !!(c && c.innovant);
+}
+// Regroupement par voie : [{ voie, inactivee, produits: [{ nom, cible }], lignes }], une entrée de produits par DCI.
 function voiesCiblees(lignes) {
   const parVoie = new Map();
   for (const l of lignes) {
@@ -1307,11 +1339,14 @@ function voiesCiblees(lignes) {
     if (!c) continue;
     const p = produitLigne(l);
     const nom = (p ? p.molecule.charAt(0).toUpperCase() + p.molecule.slice(1) + (normaliser(p.commercial).includes(normaliser(p.molecule)) ? "" : " (" + p.commercial + ")") : l.nom);
-    if (!parVoie.has(c.voie)) parVoie.set(c.voie, new Map());
-    parVoie.get(c.voie).set(c.molecule, { nom, cible: c.cible });
+    if (!parVoie.has(c.voie)) parVoie.set(c.voie, { voie: c.voie, inactivee: c.inactivee, produits: new Map(), lignes: [] });
+    const g = parVoie.get(c.voie);
+    g.produits.set(c.molecule, { nom, cible: c.cible });
+    g.lignes.push(l);
   }
-  const rang = (v) => { const i = VOIES_BIOTHERAPIES.indexOf(v); return i < 0 ? 99 : i; };
-  return [...parVoie].sort((a, b) => rang(a[0]) - rang(b[0])).map(([voie, m]) => ({ voie, produits: [...m.values()] }));
+  const rang = (v) => { const i = VOIES_BIOTHERAPIES.findIndex((x) => x[0] === v); return i < 0 ? 99 : i; };
+  return [...parVoie.values()].sort((a, b) => rang(a.voie) - rang(b.voie))
+    .map((g) => ({ voie: g.voie, inactivee: g.inactivee, produits: [...g.produits.values()], lignes: g.lignes }));
 }
 // === LOGIQUE FIN ===
 
@@ -1382,7 +1417,7 @@ function voiesCiblees(lignes) {
   // Vignette courte de la cible (liste compacte), détail au survol.
   function badgeCible(l) {
     const c = cibleTherapeutique(l);
-    return c ? el("span", { class: "badge b-cible", title: `${c.classe} : ${c.mecanisme} (voie ${c.voie})`, text: `${c.cible}, voie ${c.voie}` }) : null;
+    return c ? el("span", { class: "badge b-cible", title: `${c.classe} : ${c.mecanisme} (voie ${c.voie}${c.inactivee ? ", inactive : " + c.inactivee : ""})`, text: c.innovant ? c.cible : `${c.cible}, voie ${c.voie}` }) : null;
   }
 
   function badgesLigne(l) {
@@ -1393,7 +1428,8 @@ function voiesCiblees(lignes) {
     }
     const b = badgesAMM(l);
     const cible = cibleTherapeutique(l);
-    if (cible) b.unshift(el("span", { class: "badge long b-cible", text: `${cible.classe} ${minusculeInitiale(cible.cible)} : ${cible.mecanisme} (voie ${cible.voie})` }));
+    if (cible && cible.innovant && l.situation) b.unshift(el("span", { class: "badge b-gris", text: l.situation }));
+    if (cible) b.unshift(el("span", { class: "badge long b-cible", text: `${cible.classe} ${minusculeInitiale(cible.cible)} : ${cible.mecanisme}. Voie ${cible.voie}${cible.inactivee ? ", inactive : " + cible.inactivee : ""}.` }));
     const couleurRemb = { "Remboursé": "b-vert", "Remboursement sous conditions": "b-orange", "Non remboursé": "b-rouge", "À vérifier": "b-gris" };
     if (l.remboursement) b.push(el("span", { class: "badge " + (couleurRemb[l.remboursement] || "b-gris"),
       text: l.remboursement === "À vérifier" ? "Remboursement à vérifier" : l.remboursement }));
@@ -1450,6 +1486,7 @@ function voiesCiblees(lignes) {
       // Nom seul, avec les vignettes AMM utiles ; le détail apparaît au survol ou au focus.
       const alerteAMM = badgesAMM(l).filter((b) => !b.classList.contains("b-vert"));
       const cible = badgeCible(l);
+      if (estTherapieInnovante(l) && l.situation) alerteAMM.unshift(el("span", { class: "badge b-gris", text: l.situation }));
       if (cible) alerteAMM.unshift(cible);
       contenu = el("div", null, [
         el("div", { class: "ligne-nom" }, [el("span", { class: "nom", text: nomAffiche(l) }),
@@ -1494,22 +1531,25 @@ function voiesCiblees(lignes) {
       }
       if (!toutes.length) bloc.append(el("p", { class: "vide", text: "Aucune ligne de traitement pour cette pathologie pour l'instant (à compléter dans la base Médicaments)." }));
       else if (!lignes.length) bloc.append(el("p", { class: "vide", text: "Aucune ligne pour cette tranche d'âge." }));
-      const medicaments = lignes.filter((l) => !estConseil(l));
-      const voies = voiesCiblees(medicaments);
-      if (voies.length) {
-        const n = voies.reduce((s, v) => s + v.produits.length, 0);
-        bloc.append(el("details", { class: "voies" }, [
-          el("summary", { text: `Thérapies ciblées : voies bloquées (${n} molécule${n > 1 ? "s" : ""})` }),
-          el("ul", null, voies.map((v) => el("li", null, [el("span", { class: "voie", text: v.voie + " : " }),
-            v.produits.map((p) => `${p.nom}, ${minusculeInitiale(p.cible)}`).join(" ; ")]))),
-        ]));
-      }
+      const innovants = lignes.filter(estTherapieInnovante);
+      const medicaments = lignes.filter((l) => !estConseil(l) && !estTherapieInnovante(l));
       const situations = ORDRE_SITUATION.concat([null]);
       for (const s of situations) {
         const groupe = medicaments.filter((l) => s === null ? !ORDRE_SITUATION.includes(l.situation) : l.situation === s).sort(comparerLignes);
         if (!groupe.length) continue;
         bloc.append(el("h3", { text: s || "Autres" }));
         groupe.forEach((l) => bloc.append(ligneChoix(l, p)));
+      }
+      if (innovants.length) {
+        const cadre = el("div", { class: "bloc-innovants" }, [
+          el("h3", { text: "Biothérapies et thérapies ciblées" }),
+          el("p", { class: "aide-innovants", text: "Rangées par voie : cible de chaque molécule et voie inactivée." })]);
+        for (const g of voiesCiblees(innovants)) {
+          cadre.append(el("div", { class: "voie-entete" }, [el("span", { class: "voie", text: "Voie " + g.voie }),
+            g.inactivee ? el("span", { class: "inactivee", text: "Inactive : " + g.inactivee }) : null]));
+          g.lignes.slice().sort((a, b) => normaliser(nomAffiche(a)).localeCompare(normaliser(nomAffiche(b)), "fr", { numeric: true })).forEach((l) => cadre.append(ligneChoix(l, p)));
+        }
+        bloc.append(cadre);
       }
       const conseils = lignes.filter(estConseil).sort(comparerLignes);
       if (conseils.length) {

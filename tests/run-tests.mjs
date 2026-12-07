@@ -15,9 +15,9 @@ assert.ok(debut > 0 && fin > debut, "Marqueurs LOGIQUE DEBUT / FIN introuvables 
 const code = html.slice(debut, fin);
 const ctx = {};
 vm.createContext(ctx);
-vm.runInContext(code + "\n;globalThis.__ = { texteCertificat, htmlCertificat, formatDateFr, nomAffiche, cibleTherapeutique, voiesCiblees, cleProduit, construireExamens, formaterBilan, alertesIGRA, groupesExamens, examensProposes, alertesBilansProposes, fichesConseils, fichierFiche, htmlFiche, empreinteFiche, fusionnerEdition, formaterPreparation, texteDuree, dureeLigneJours, MENTION_PMR, calculerDose, surfaceCorporelle, nombreInjections, comptePatchs, estPatchInjection, genererTexteLigne, construireOrdonnance, comparerLignes, formatMg, lirePoids, descriptionCalcul, filtrerAge, ammDansContexte, TITRE_CONSEILS, MENTION_HORS_AMM, indexPathologies, rechercherPathologies, memeNom, indexLiees, PREFIXE_CONSIGNES };", ctx);
+vm.runInContext(code + "\n;globalThis.__ = { texteCertificat, htmlCertificat, formatDateFr, nomAffiche, cibleTherapeutique, voiesCiblees, estTherapieInnovante, cleProduit, construireExamens, formaterBilan, alertesIGRA, groupesExamens, examensProposes, alertesBilansProposes, fichesConseils, fichierFiche, htmlFiche, empreinteFiche, fusionnerEdition, formaterPreparation, texteDuree, dureeLigneJours, MENTION_PMR, calculerDose, surfaceCorporelle, nombreInjections, comptePatchs, estPatchInjection, genererTexteLigne, construireOrdonnance, comparerLignes, formatMg, lirePoids, descriptionCalcul, filtrerAge, ammDansContexte, TITRE_CONSEILS, MENTION_HORS_AMM, indexPathologies, rechercherPathologies, memeNom, indexLiees, PREFIXE_CONSIGNES };", ctx);
 const M = ctx.__;
-const { nomAffiche, cibleTherapeutique, voiesCiblees } = M;
+const { nomAffiche, cibleTherapeutique, voiesCiblees, estTherapieInnovante } = M;
 
 const fixture = JSON.parse(await readFile(new URL("tests/fixture.json", racine), "utf8")).lignes;
 const L = (id) => {
@@ -96,6 +96,12 @@ test("Thérapies ciblées : cible et voie par DCI, résumé par voie", () => {
   assert.equal(v.map((x) => x.voie).join(" ; "), "Th2 ; Th17 (IL-23/IL-17)");
   assert.equal(v[0].produits.length, 1);
   assert.equal(v[0].produits[0].nom, "Dupilumab (Dupixent)");
+  assert.equal(v[0].lignes.length, 2);
+  assert.ok(/inflammation de type 2/.test(v[0].inactivee));
+  assert.ok(/IL-23\/IL-17/.test(cibleTherapeutique(sec).inactivee));
+  assert.equal(estTherapieInnovante(dup), true);
+  assert.equal(estTherapieInnovante({ nom: "MTX", ligne: "Metoject (méthotrexate) : 1", molecule: "méthotrexate", famille: "6. Traitements systémiques" }), false);
+  assert.equal(estTherapieInnovante(amox), false);
 });
 test("Bilans proposés : rappel tant que l'examen lié n'est pas ajouté", () => {
   const ex = [{ id: "b1", nom: "Suivi sous méthotrexate", type: "Biologie", medicaments: ["m1"] },
