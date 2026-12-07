@@ -1,5 +1,5 @@
 {
-  "genere": "2026-12-07T17:29:56.515Z",
+  "genere": "2026-12-07T17:44:06.740Z",
   "source": "Notion, bases Médicaments, Pathologies, Packs, Examens et soins",
   "pathologies": [
     {
@@ -314,6 +314,24 @@
       ],
       "sousCategorie": "Situations particulières",
       "conseilsDetailles": null
+    },
+    {
+      "id": "42f19207651b81a5a749c2f488fc6971",
+      "nom": "Biopsie cutanée",
+      "synonymes": [
+        "biopsie au punch",
+        "punch biopsie",
+        "biopsie de peau",
+        "soins après biopsie",
+        "ablation des fils",
+        "points de suture",
+        "Steri-Strip"
+      ],
+      "categories": [
+        "Dermatologie"
+      ],
+      "sousCategorie": "Situations particulières",
+      "conseilsDetailles": "- Pendant 48 heures : garder le pansement posé en consultation sans y toucher et ne pas mouiller la zone (pas de bain, pas de baignade).\n- À partir du 2e jour : se laver les mains avant chaque soin.\n- Nettoyer doucement la plaie à l'eau et au savon doux, par tamponnement, sans frotter.\n- Pas d'antiseptique (Bétadine, Dakin...) sur une plaie suturée propre.\n- Points de suture : appliquer de la vaseline sur la suture, puis couvrir d'un pansement, à renouveler tous les 2 à 3 jours.\n- Bandelettes adhésives (Steri-Strips) : ne pas les décoller, les tirer ni les couper ; nettoyer autour sans frotter dessus. Elles se décollent seules entre J7 et J14. Si une bandelette se décolle avant J7, retirer le reste délicatement et en reposer une nouvelle.\n- Ablation des fils par un infirmier ou au cabinet médical, selon la cicatrisation : entre J5 et J7 au visage et au cou, entre J10 et J14 sur le tronc et les membres.\n- Douleur : paracétamol à la dose adaptée au poids de l'enfant si besoin.\n- Consulter rapidement en cas de rougeur ou de chaleur croissante autour de la plaie, de fièvre au-delà de 38,5 °C, d'écoulement purulent (jaune-vert), de gonflement important ou de douleur qui augmente après le 2e jour, de saignement qui ne s'arrête pas après 10 minutes de compression, ou de réouverture de la plaie.\n- Après cicatrisation : protéger la cicatrice du soleil pendant 6 à 12 mois (écran solaire SPF 50 ou plus, ou vêtement couvrant)."
     },
     {
       "id": "42419207651b81e08e3fe6cd97ed1595",
@@ -3088,6 +3106,28 @@
       "notes": "Adapalène le soir et peroxyde de benzoyle le matin (lignes liées), photoprotection."
     },
     {
+      "id": "42f19207651b815c9ab7ed90d970f1b2",
+      "nom": "Biopsie au punch, fermeture par points",
+      "stade": "Fermeture par points de suture",
+      "pathologies": [
+        "Biopsie cutanée"
+      ],
+      "lignes": [
+        "42f19207651b810d9b36e8383d6350b8",
+        "42f19207651b81bab5d0fb55b3fb23d1",
+        "42f19207651b81529dc7e0911f1bb365",
+        "42f19207651b8199ac3be6b0d8a786ad",
+        "42319207651b818b810ee29911f6979e",
+        "42f19207651b810dbd72c00c21778d5d",
+        "42f19207651b81b198c9dc214c12a1ba",
+        "42f19207651b8196933ee7ec6d496110",
+        "42f19207651b816ea963e4a4ff0bed87"
+      ],
+      "ordre": 1,
+      "statut": "À valider",
+      "notes": "Matériel, paracétamol et consignes. Les soins infirmiers (durée, ablation des fils) se cochent à part dans Examens et soins."
+    },
+    {
       "id": "42d19207651b81d3bd1ce25632c78633",
       "nom": "Poussée légère à modérée",
       "stade": "Poussée légère à modérée",
@@ -3122,6 +3162,28 @@
       "ordre": 2,
       "statut": "À valider",
       "notes": "Doxycycline 3 mois associée au traitement local, jamais seule ; photoprotection (photosensibilisation)."
+    },
+    {
+      "id": "42f19207651b811581d0cf33f038b055",
+      "nom": "Biopsie au punch, fermeture par Steri-Strips",
+      "stade": "Fermeture par bandelettes adhésives",
+      "pathologies": [
+        "Biopsie cutanée"
+      ],
+      "lignes": [
+        "42f19207651b81edb1eddaae14d67622",
+        "42f19207651b81bab5d0fb55b3fb23d1",
+        "42f19207651b81529dc7e0911f1bb365",
+        "42f19207651b8199ac3be6b0d8a786ad",
+        "42319207651b818b810ee29911f6979e",
+        "42f19207651b810dbd72c00c21778d5d",
+        "42f19207651b81538d1bcb096634d8d1",
+        "42f19207651b8196933ee7ec6d496110",
+        "42f19207651b816ea963e4a4ff0bed87"
+      ],
+      "ordre": 2,
+      "statut": "À valider",
+      "notes": "Pas d'infirmier ni d'ablation de fils."
     },
     {
       "id": "42d19207651b81beac4bce57dabfa064",
@@ -3202,6 +3264,21 @@
       "aVerifier": "Bilan commun anti-JAK et anti-TNF (7 décembre 2026) d'après la fiche SFDP baricitinib ; pas de fiche SFDP de bilan pour les anti-TNF.",
       "ordre": 1,
       "groupe": "Bilan avant anti-JAK ou anti-TNF"
+    },
+    {
+      "id": "42f19207651b81009e97ef3709beac79",
+      "nom": "Pansements après biopsie cutanée par infirmier, 7 jours",
+      "type": "Soins infirmiers",
+      "ligne": "Soins infirmiers à domicile, dimanches et jours fériés compris : réfection du pansement après biopsie cutanée (nettoyage doux à l'eau et au savon doux, vaseline stérile sur la suture, pansement sec), tous les 2 jours pendant 7 jours",
+      "pathologies": [
+        "Biopsie cutanée"
+      ],
+      "medicaments": [],
+      "situation": "Soins",
+      "statut": "À valider",
+      "aVerifier": "Durée courte pour une ablation des fils à J5-J7 (visage, cou). Ordonnance Drive : pansement sec, fiche sutures : pansement gras ou vaseline ; formulation à valider.",
+      "ordre": 1,
+      "groupe": null
     },
     {
       "id": "42f19207651b815c8767e392872c19bd",
@@ -3312,6 +3389,21 @@
       "groupe": "Bilan avant anti-JAK ou anti-TNF"
     },
     {
+      "id": "42f19207651b81d2baedd680d956229c",
+      "nom": "Pansements après biopsie cutanée par infirmier, 10 jours",
+      "type": "Soins infirmiers",
+      "ligne": "Soins infirmiers à domicile, dimanches et jours fériés compris : réfection du pansement après biopsie cutanée (nettoyage doux à l'eau et au savon doux, vaseline stérile sur la suture, pansement sec), tous les 2 jours pendant 10 jours",
+      "pathologies": [
+        "Biopsie cutanée"
+      ],
+      "medicaments": [],
+      "situation": "Soins",
+      "statut": "À valider",
+      "aVerifier": "D'après l'ordonnance Drive (\"tous les 2 jours, pendant 10-15 jours\").",
+      "ordre": 2,
+      "groupe": null
+    },
+    {
       "id": "42d19207651b81d0a728c2398bd2a0b5",
       "nom": "Suivi à 1 mois sous anti-JAK",
       "type": "Biologie",
@@ -3402,6 +3494,36 @@
       "groupe": null
     },
     {
+      "id": "42f19207651b819fa4c3e210412dd11f",
+      "nom": "Pansements après biopsie cutanée par infirmier, 15 jours",
+      "type": "Soins infirmiers",
+      "ligne": "Soins infirmiers à domicile, dimanches et jours fériés compris : réfection du pansement après biopsie cutanée (nettoyage doux à l'eau et au savon doux, vaseline stérile sur la suture, pansement sec), tous les 2 jours pendant 15 jours",
+      "pathologies": [
+        "Biopsie cutanée"
+      ],
+      "medicaments": [],
+      "situation": "Soins",
+      "statut": "À valider",
+      "aVerifier": "D'après l'ordonnance Drive (\"tous les 2 jours, pendant 10-15 jours\").",
+      "ordre": 3,
+      "groupe": null
+    },
+    {
+      "id": "42f19207651b8113be7fe1f490f79426",
+      "nom": "Ablation des fils entre J5 et J7 (visage, cou)",
+      "type": "Soins infirmiers",
+      "ligne": "Soins infirmiers à domicile : ablation du ou des points de suture entre J5 et J7 après la biopsie (visage, cou), selon la cicatrisation",
+      "pathologies": [
+        "Biopsie cutanée"
+      ],
+      "medicaments": [],
+      "situation": "Soins",
+      "statut": "À valider",
+      "aVerifier": "D'après l'ordonnance et la fiche sutures Drive.",
+      "ordre": 4,
+      "groupe": null
+    },
+    {
       "id": "42d19207651b81098b96f3b65a8d5576",
       "nom": "Test de grossesse avant isotrétinoïne",
       "type": "Biologie",
@@ -3418,6 +3540,21 @@
       "statut": "À valider",
       "aVerifier": "Fille pubère ou en âge de procréer : test mensuel, puis 1 mois après l'arrêt (programme de prévention de la grossesse). Délai de 3 jours à confirmer dans le RCP.",
       "ordre": 4,
+      "groupe": null
+    },
+    {
+      "id": "42f19207651b81449b58fa820f077da4",
+      "nom": "Ablation des fils entre J10 et J14 (tronc, membres)",
+      "type": "Soins infirmiers",
+      "ligne": "Soins infirmiers à domicile : ablation du ou des points de suture entre J10 et J14 après la biopsie (tronc, membres), selon la cicatrisation",
+      "pathologies": [
+        "Biopsie cutanée"
+      ],
+      "medicaments": [],
+      "situation": "Soins",
+      "statut": "À valider",
+      "aVerifier": "D'après l'ordonnance et la fiche sutures Drive. Le modèle de compte rendu indique J10-J15.",
+      "ordre": 5,
       "groupe": null
     },
     {
@@ -5266,6 +5403,206 @@
       ]
     },
     {
+      "id": "42f19207651b810dbd72c00c21778d5d",
+      "nom": "Biopsie : pansement 48 heures sans mouiller",
+      "ligne": "Garder le pansement posé en consultation 48 heures sans y toucher et sans le mouiller (pas de bain ni de baignade)",
+      "molecule": null,
+      "famille": "8. Conseils",
+      "zone": "Sans objet",
+      "puissance": null,
+      "situation": "Traitement de base",
+      "magistrale": false,
+      "ages": [
+        "Tous âges"
+      ],
+      "statut": "À valider",
+      "aVerifier": "D'après les fiches d'accompagnement Drive.",
+      "doseMgKg": null,
+      "doseMgM2": null,
+      "injIntervalle": null,
+      "injParAdministration": null,
+      "injAttaque": null,
+      "injDebutRegulier": null,
+      "prises": null,
+      "concentration": null,
+      "dosageUnitaire": null,
+      "doseMax": null,
+      "arrondi": null,
+      "statutAMM": null,
+      "remboursement": null,
+      "conditions": [],
+      "mention": null,
+      "consignes": null,
+      "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
+      "ageAMM": null,
+      "indicationsAMM": [],
+      "pathologies": [
+        "Biopsie cutanée"
+      ]
+    },
+    {
+      "id": "42f19207651b816ea963e4a4ff0bed87",
+      "nom": "Biopsie : protection solaire de la cicatrice",
+      "ligne": "Après cicatrisation, protéger la cicatrice du soleil pendant 6 à 12 mois (écran solaire SPF 50 ou plus, ou vêtement couvrant)",
+      "molecule": null,
+      "famille": "8. Conseils",
+      "zone": "Sans objet",
+      "puissance": null,
+      "situation": "Traitement de base",
+      "magistrale": false,
+      "ages": [
+        "Tous âges"
+      ],
+      "statut": "À valider",
+      "aVerifier": "D'après les fiches d'accompagnement Drive.",
+      "doseMgKg": null,
+      "doseMgM2": null,
+      "injIntervalle": null,
+      "injParAdministration": null,
+      "injAttaque": null,
+      "injDebutRegulier": null,
+      "prises": null,
+      "concentration": null,
+      "dosageUnitaire": null,
+      "doseMax": null,
+      "arrondi": null,
+      "statutAMM": null,
+      "remboursement": null,
+      "conditions": [],
+      "mention": null,
+      "consignes": null,
+      "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
+      "ageAMM": null,
+      "indicationsAMM": [],
+      "pathologies": [
+        "Biopsie cutanée"
+      ]
+    },
+    {
+      "id": "42f19207651b8196933ee7ec6d496110",
+      "nom": "Biopsie : signes d'alerte",
+      "ligne": "Consulter sans délai en cas de fièvre, de douleur croissante, de rougeur extensive, d'écoulement purulent ou de saignement persistant après 10 minutes de compression",
+      "molecule": null,
+      "famille": "8. Conseils",
+      "zone": "Sans objet",
+      "puissance": null,
+      "situation": "Traitement de base",
+      "magistrale": false,
+      "ages": [
+        "Tous âges"
+      ],
+      "statut": "À valider",
+      "aVerifier": "D'après l'ordonnance et les fiches d'accompagnement Drive.",
+      "doseMgKg": null,
+      "doseMgM2": null,
+      "injIntervalle": null,
+      "injParAdministration": null,
+      "injAttaque": null,
+      "injDebutRegulier": null,
+      "prises": null,
+      "concentration": null,
+      "dosageUnitaire": null,
+      "doseMax": null,
+      "arrondi": null,
+      "statutAMM": null,
+      "remboursement": null,
+      "conditions": [],
+      "mention": null,
+      "consignes": null,
+      "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
+      "ageAMM": null,
+      "indicationsAMM": [],
+      "pathologies": [
+        "Biopsie cutanée"
+      ]
+    },
+    {
+      "id": "42f19207651b81538d1bcb096634d8d1",
+      "nom": "Biopsie avec Steri-Strips : soins à partir du 2e jour",
+      "ligne": "Bandelettes adhésives : ne pas les décoller, nettoyer autour à l'eau et au savon doux sans frotter, sécher par tamponnement et couvrir d'un pansement, à renouveler tous les 2 à 3 jours ; elles tombent seules entre J7 et J14",
+      "molecule": null,
+      "famille": "8. Conseils",
+      "zone": "Sans objet",
+      "puissance": null,
+      "situation": "Alternative",
+      "magistrale": false,
+      "ages": [
+        "Tous âges"
+      ],
+      "statut": "À valider",
+      "aVerifier": "D'après la fiche d'accompagnement Steri-Strips Drive.",
+      "doseMgKg": null,
+      "doseMgM2": null,
+      "injIntervalle": null,
+      "injParAdministration": null,
+      "injAttaque": null,
+      "injDebutRegulier": null,
+      "prises": null,
+      "concentration": null,
+      "dosageUnitaire": null,
+      "doseMax": null,
+      "arrondi": null,
+      "statutAMM": null,
+      "remboursement": null,
+      "conditions": [],
+      "mention": null,
+      "consignes": null,
+      "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
+      "ageAMM": null,
+      "indicationsAMM": [],
+      "pathologies": [
+        "Biopsie cutanée"
+      ]
+    },
+    {
+      "id": "42f19207651b81b198c9dc214c12a1ba",
+      "nom": "Biopsie suturée : soins à partir du 2e jour",
+      "ligne": "À partir du 2e jour : laver la plaie à l'eau et au savon doux par tamponnement, sans antiseptique, appliquer de la vaseline sur la suture et couvrir d'un pansement, à renouveler tous les 2 à 3 jours jusqu'à l'ablation des fils",
+      "molecule": null,
+      "famille": "8. Conseils",
+      "zone": "Sans objet",
+      "puissance": null,
+      "situation": "Traitement de base",
+      "magistrale": false,
+      "ages": [
+        "Tous âges"
+      ],
+      "statut": "À valider",
+      "aVerifier": "Fiche sutures : pansement tous les 2 à 3 jours ; ordonnance IDE : tous les 2 jours. Rythme à harmoniser.",
+      "doseMgKg": null,
+      "doseMgM2": null,
+      "injIntervalle": null,
+      "injParAdministration": null,
+      "injAttaque": null,
+      "injDebutRegulier": null,
+      "prises": null,
+      "concentration": null,
+      "dosageUnitaire": null,
+      "doseMax": null,
+      "arrondi": null,
+      "statutAMM": null,
+      "remboursement": null,
+      "conditions": [],
+      "mention": null,
+      "consignes": null,
+      "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
+      "ageAMM": null,
+      "indicationsAMM": [],
+      "pathologies": [
+        "Biopsie cutanée"
+      ]
+    },
+    {
       "id": "42319207651b8190b406d013a3076fd0",
       "nom": "Buccobet comprimé à sucer, atteinte buccale, 5 jours",
       "ligne": "Buccobet (bétaméthasone) comprimé à sucer 0,1 mg : 1 comprimé à sucer, 4 fois par jour pendant 5 jours",
@@ -6188,6 +6525,46 @@
         "Fièvre méditerranéenne familiale",
         "PFAPA",
         "Maladie de Behçet"
+      ]
+    },
+    {
+      "id": "42f19207651b81bab5d0fb55b3fb23d1",
+      "nom": "Compresses stériles, soins après biopsie",
+      "ligne": "Compresses stériles 5 x 5 cm ou 10 x 10 cm : pour les soins de la plaie, 100 unités",
+      "molecule": "compresses stériles",
+      "famille": "5. Émollients et soins de base",
+      "zone": "Sans objet",
+      "puissance": null,
+      "situation": "Traitement de base",
+      "magistrale": false,
+      "ages": [
+        "Tous âges"
+      ],
+      "statut": "À valider",
+      "aVerifier": "Repris de l'ordonnance Drive \"Ordonnances IDE/MAT Biopsies cutanées\". Choisir une seule taille sur l'ordonnance si besoin.",
+      "doseMgKg": null,
+      "doseMgM2": null,
+      "injIntervalle": null,
+      "injParAdministration": null,
+      "injAttaque": null,
+      "injDebutRegulier": null,
+      "prises": null,
+      "concentration": null,
+      "dosageUnitaire": null,
+      "doseMax": null,
+      "arrondi": null,
+      "statutAMM": "Sans AMM (dispositif ou produit)",
+      "remboursement": "À vérifier",
+      "conditions": [],
+      "mention": null,
+      "consignes": null,
+      "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
+      "ageAMM": "sans objet",
+      "indicationsAMM": [],
+      "pathologies": [
+        "Biopsie cutanée"
       ]
     },
     {
@@ -8296,7 +8673,8 @@
         "Coup de soleil",
         "Plaie cutanée",
         "Ongle incarné",
-        "Aphtose buccale"
+        "Aphtose buccale",
+        "Biopsie cutanée"
       ]
     },
     {
@@ -11529,6 +11907,46 @@
       "indicationsAMM": [],
       "pathologies": [
         "Vitiligo"
+      ]
+    },
+    {
+      "id": "42f19207651b81529dc7e0911f1bb365",
+      "nom": "Mepilex Border Flex 5 x 5 cm, pansement après biopsie",
+      "ligne": "Mepilex Border Flex (pansement hydrocellulaire siliconé) 5 x 5 cm : 1 pansement à chaque réfection, 2 boîtes",
+      "molecule": "pansement hydrocellulaire",
+      "famille": "5. Émollients et soins de base",
+      "zone": "Sans objet",
+      "puissance": null,
+      "situation": "Traitement de base",
+      "magistrale": false,
+      "ages": [
+        "Tous âges"
+      ],
+      "statut": "À valider",
+      "aVerifier": "Repris de l'ordonnance Drive (\"Pansement type Mepilex Border Flex 5 cm x 5 cm : 2 boîtes\"). Contenance des boîtes à vérifier.",
+      "doseMgKg": null,
+      "doseMgM2": null,
+      "injIntervalle": null,
+      "injParAdministration": null,
+      "injAttaque": null,
+      "injDebutRegulier": null,
+      "prises": null,
+      "concentration": null,
+      "dosageUnitaire": null,
+      "doseMax": null,
+      "arrondi": null,
+      "statutAMM": "Sans AMM (dispositif ou produit)",
+      "remboursement": "À vérifier",
+      "conditions": [],
+      "mention": null,
+      "consignes": null,
+      "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
+      "ageAMM": "sans objet",
+      "indicationsAMM": [],
+      "pathologies": [
+        "Biopsie cutanée"
       ]
     },
     {
@@ -14895,6 +15313,46 @@
       ]
     },
     {
+      "id": "42f19207651b8199ac3be6b0d8a786ad",
+      "nom": "Savon doux, soins après biopsie",
+      "ligne": "Savon doux liquide : nettoyage doux de la plaie à chaque soin, 1 flacon",
+      "molecule": "savon doux",
+      "famille": "5. Émollients et soins de base",
+      "zone": "Sans objet",
+      "puissance": null,
+      "situation": "Traitement de base",
+      "magistrale": false,
+      "ages": [
+        "Tous âges"
+      ],
+      "statut": "À valider",
+      "aVerifier": "Repris de l'ordonnance Drive \"Ordonnances IDE/MAT Biopsies cutanées\".",
+      "doseMgKg": null,
+      "doseMgM2": null,
+      "injIntervalle": null,
+      "injParAdministration": null,
+      "injAttaque": null,
+      "injDebutRegulier": null,
+      "prises": null,
+      "concentration": null,
+      "dosageUnitaire": null,
+      "doseMax": null,
+      "arrondi": null,
+      "statutAMM": "Sans AMM (dispositif ou produit)",
+      "remboursement": "Non remboursé",
+      "conditions": [],
+      "mention": null,
+      "consignes": null,
+      "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
+      "ageAMM": "sans objet",
+      "indicationsAMM": [],
+      "pathologies": [
+        "Biopsie cutanée"
+      ]
+    },
+    {
       "id": "42319207651b81429834e6660c876d41",
       "nom": "Skinoren crème, 3 mois",
       "ligne": "Skinoren (acide azaélaïque) crème 20% : 2 applications par jour pendant 3 mois",
@@ -15769,6 +16227,46 @@
       "indicationsAMM": [],
       "pathologies": [
         "Psoriasis"
+      ]
+    },
+    {
+      "id": "42f19207651b81edb1eddaae14d67622",
+      "nom": "Steri-Strip, fermeture par bandelettes après biopsie",
+      "ligne": "Steri-Strip (sutures adhésives cutanées stériles) : à repositionner si une bandelette se décolle avant J7, 2 boîtes",
+      "molecule": "sutures adhésives cutanées",
+      "famille": "5. Émollients et soins de base",
+      "zone": "Sans objet",
+      "puissance": null,
+      "situation": "Alternative",
+      "magistrale": false,
+      "ages": [
+        "Tous âges"
+      ],
+      "statut": "À valider",
+      "aVerifier": "Repris de l'ordonnance Drive (\"Steri-strip PM : 2 boîtes\") et de la fiche Steri-Strips. Taille des bandelettes à préciser.",
+      "doseMgKg": null,
+      "doseMgM2": null,
+      "injIntervalle": null,
+      "injParAdministration": null,
+      "injAttaque": null,
+      "injDebutRegulier": null,
+      "prises": null,
+      "concentration": null,
+      "dosageUnitaire": null,
+      "doseMax": null,
+      "arrondi": null,
+      "statutAMM": "Sans AMM (dispositif ou produit)",
+      "remboursement": "À vérifier",
+      "conditions": [],
+      "mention": null,
+      "consignes": null,
+      "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
+      "ageAMM": "sans objet",
+      "indicationsAMM": [],
+      "pathologies": [
+        "Biopsie cutanée"
       ]
     },
     {
@@ -16821,6 +17319,46 @@
       "indicationsAMM": [],
       "pathologies": [
         "Impétigo"
+      ]
+    },
+    {
+      "id": "42f19207651b810d9b36e8383d6350b8",
+      "nom": "Vaseline stérile, soins de suture après biopsie",
+      "ligne": "Vaseline stérile (vaseline) pommade : 1 application sur la suture à chaque réfection du pansement, jusqu'à l'ablation des fils (1 tube)",
+      "molecule": "vaseline",
+      "famille": "5. Émollients et soins de base",
+      "zone": "Sans objet",
+      "puissance": null,
+      "situation": "Traitement de base",
+      "magistrale": false,
+      "ages": [
+        "Tous âges"
+      ],
+      "statut": "À valider",
+      "aVerifier": "Repris de l'ordonnance Drive \"Ordonnances IDE/MAT Biopsies cutanées\". Remboursement à vérifier.",
+      "doseMgKg": null,
+      "doseMgM2": null,
+      "injIntervalle": null,
+      "injParAdministration": null,
+      "injAttaque": null,
+      "injDebutRegulier": null,
+      "prises": null,
+      "concentration": null,
+      "dosageUnitaire": null,
+      "doseMax": null,
+      "arrondi": null,
+      "statutAMM": "Sans AMM (dispositif ou produit)",
+      "remboursement": "À vérifier",
+      "conditions": [],
+      "mention": null,
+      "consignes": null,
+      "liees": [],
+      "bilan": null,
+      "conditionsRemboursement": null,
+      "ageAMM": "sans objet",
+      "indicationsAMM": [],
+      "pathologies": [
+        "Biopsie cutanée"
       ]
     },
     {
