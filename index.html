@@ -987,19 +987,92 @@ function fusionnerEdition(ancienneBase, nouvelleBase, texteModifie) {
   return resultat.join("\n");
 }
 // Examens et soins : un bloc à copier par type (biologie, imagerie, soins infirmiers), chaque
-// examen précédé d'un tiret, dans l'ordre de la base.
+// examen précédé d'un tiret, dans l'ordre de la base. Dès qu'un bloc contient un bilan "Avant traitement"
+// ou "Suivi", il est découpé en sections (diagnostic, avant le traitement, surveillance), dans cet ordre.
 const TYPES_EXAMENS = [
   ["Biologie", "Ordonnance de biologie"],
   ["Imagerie", "Ordonnance d'imagerie"],
   ["Soins infirmiers", "Ordonnance de soins infirmiers"],
   ["Autre examen", "Autres examens"],
 ];
+const SECTIONS_EXAMENS = [
+  ["Diagnostic", "Examens à visée diagnostique :"],
+  ["Avant traitement", "Bilan avant le traitement :"],
+  ["Suivi", "Surveillance pendant le traitement :"],
+];
+// Biologie : analyses regroupées par logique médicale, dans cet ordre.
+const GROUPES_BIOLOGIE = [
+  ["Hématologie", /\bnfs|plaquette|r[ée]ticulocyte|m[ée]th[ée]moglobin|g6pd|h[ée]mogramme/i],
+  ["Hémostase", /\btp\b|\btca\b|fibrinog|d-dim|facteur v\b|coagulation/i],
+  ["Bilan hépatique", /\basat\b|\balat\b|gamma-gt|phosphatases alcalines|bilirubin|bilan h[ée]patique|transaminase/i],
+  ["Fonction rénale et ionogramme", /cr[ée]atinin|\bur[ée]e\b|ionogramme|magn[ée]s|acide urique/i],
+  ["Bilan métabolique", /cholest|triglyc|lipidique|glyc[ée]mie|\bhdl\b|\bldl\b/i],
+  ["Enzymes musculaires", /\bcpk\b|cr[ée]atine kinase/i],
+  ["Inflammation et protéines", /\bcrp\b|[ée]lectrophor|albumin/i],
+  ["Sérologies", /s[ée]rolog|\bvhb\b|\bvhc\b|\bvih\b|\bvzv\b|ag hbs|h[ée]patites?\b/i],
+  ["Dépistage de la tuberculose", /quantiferon|\bigra\b|tuberculin/i],
+  ["Test de grossesse", /hcg/i],
+  ["Dosage du médicament", /concentration r[ée]siduelle|taux r[ée]siduel/i],
+];
+
+// Découpe une liste d'analyses aux virgules et points-virgules hors parenthèses.
+function analyses(texte) {
+  const res = [];
+  let prof = 0, cour = "";
+  for (const c of texte) {
+    if (c === "(") prof++;
+    if (c === ")") prof = Math.max(0, prof - 1);
+    if (prof === 0 && (c === "," || c === ";")) { res.push(cour); cour = ""; } else cour += c;
+  }
+  res.push(cour);
+  return res.map((t) => t.trim()).filter(Boolean);
+}
+
+// Ligne de biologie "En-tête : analyse, analyse, ..." présentée en en-tête puis une ligne à tiret par groupe
+// d'analyses ("- Bilan hépatique : ASAT, ALAT"). Texte sans " : " : une seule ligne à tiret, telle quelle.
+function formaterBilan(ligne) {
+  const texte = String(ligne || "").trim();
+  const i = texte.indexOf(" : ");
+  if (i < 0) return [PUCE + texte];
+  const entete = texte.slice(0, i).trim();
+  const groupes = new Map();
+  const autres = [];
+  for (const a of analyses(texte.slice(i + 3))) {
+    const g = GROUPES_BIOLOGIE.find(([, re]) => re.test(a));
+    if (!g) { autres.push(a); continue; }
+    if (!groupes.has(g[0])) groupes.set(g[0], []);
+    if (!groupes.get(g[0]).some((x) => x.toLowerCase() === a.toLowerCase())) groupes.get(g[0]).push(a);
+  }
+  const lignes = [entete.charAt(0).toUpperCase() + entete.slice(1) + " :"];
+  for (const [nom] of GROUPES_BIOLOGIE) {
+    const liste = groupes.get(nom);
+    if (!liste) continue;
+    // "bilan hépatique (à 1 mois)" seul dans son groupe : pas de répétition du nom du groupe.
+    if (liste.length === 1 && liste[0].toLowerCase().startsWith(nom.toLowerCase())) lignes.push(PUCE + nom + liste[0].slice(nom.length));
+    else lignes.push(PUCE + nom + " : " + liste.join(", "));
+  }
+  for (const a of autres) lignes.push(PUCE + a);
+  return lignes;
+}
+
 function construireExamens(examens) {
   const blocs = [];
   for (const [type, titre] of TYPES_EXAMENS) {
     const liste = examens.filter((e) => (TYPES_EXAMENS.some(([t]) => t === e.type) ? e.type : "Autre examen") === type)
       .sort((a, b) => (a.ordre ?? 999) - (b.ordre ?? 999) || String(a.nom).localeCompare(String(b.nom), "fr"));
-    if (liste.length) blocs.push({ type, titre, texte: liste.map((e) => PUCE + e.ligne).join("\n") });
+    if (!liste.length) continue;
+    const lignesExamen = (e) => (type === "Biologie" ? formaterBilan(e.ligne) : [PUCE + e.ligne]);
+    const enSections = liste.some((e) => e.situation === "Avant traitement" || e.situation === "Suivi");
+    let texte;
+    if (!enSections) texte = liste.flatMap(lignesExamen).join("\n");
+    else {
+      const sections = SECTIONS_EXAMENS.map(([sit, t]) => [t, liste.filter((e) => e.situation === sit)]);
+      const autres = liste.filter((e) => !SECTIONS_EXAMENS.some(([sit]) => sit === e.situation));
+      if (autres.length) sections.push(["Autres examens :", autres]);
+      texte = sections.filter(([, l]) => l.length)
+        .map(([t, l]) => [t, ...l.flatMap(lignesExamen)].join("\n")).join("\n\n");
+    }
+    blocs.push({ type, titre, texte });
   }
   return blocs;
 }

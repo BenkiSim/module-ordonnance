@@ -15,7 +15,7 @@ assert.ok(debut > 0 && fin > debut, "Marqueurs LOGIQUE DEBUT / FIN introuvables 
 const code = html.slice(debut, fin);
 const ctx = {};
 vm.createContext(ctx);
-vm.runInContext(code + "\n;globalThis.__ = { cleProduit, construireExamens, examensProposes, alertesBilansProposes, fichesConseils, fichierFiche, htmlFiche, empreinteFiche, fusionnerEdition, formaterPreparation, texteDuree, dureeLigneJours, MENTION_PMR, calculerDose, surfaceCorporelle, nombreInjections, comptePatchs, estPatchInjection, genererTexteLigne, construireOrdonnance, comparerLignes, formatMg, lirePoids, descriptionCalcul, filtrerAge, ammDansContexte, TITRE_CONSEILS, MENTION_HORS_AMM, indexPathologies, rechercherPathologies, memeNom, indexLiees, PREFIXE_CONSIGNES };", ctx);
+vm.runInContext(code + "\n;globalThis.__ = { cleProduit, construireExamens, formaterBilan, examensProposes, alertesBilansProposes, fichesConseils, fichierFiche, htmlFiche, empreinteFiche, fusionnerEdition, formaterPreparation, texteDuree, dureeLigneJours, MENTION_PMR, calculerDose, surfaceCorporelle, nombreInjections, comptePatchs, estPatchInjection, genererTexteLigne, construireOrdonnance, comparerLignes, formatMg, lirePoids, descriptionCalcul, filtrerAge, ammDansContexte, TITRE_CONSEILS, MENTION_HORS_AMM, indexPathologies, rechercherPathologies, memeNom, indexLiees, PREFIXE_CONSIGNES };", ctx);
 const M = ctx.__;
 
 const fixture = JSON.parse(await readFile(new URL("tests/fixture.json", racine), "utf8")).lignes;
@@ -397,6 +397,27 @@ test("Examens : un bloc par type, dans l'ordre biologie, imagerie, soins infirmi
   assert.deepEqual([...b.map((x) => x.type)], ["Biologie", "Imagerie", "Soins infirmiers"]);
   assert.equal(b[0].texte, "- Bilan lipidique\n- NFS");
   assert.equal(b[0].titre, "Ordonnance de biologie");
+});
+test("Bilans : analyses regroupées par logique médicale, en-tête conservé", () => {
+  assert.deepEqual([...M.formaterBilan("Prélèvement sanguin à jeun : ASAT, ALAT, NFS-plaquettes, créatinine, bilan lipidique (cholestérol total, HDL, LDL, triglycérides), sérologies VHB (Ag HBs, Ac anti-HBs), VHC ; bêta-hCG chez l'adolescente, analyse inconnue")], [
+    "Prélèvement sanguin à jeun :",
+    "- Hématologie : NFS-plaquettes",
+    "- Bilan hépatique : ASAT, ALAT",
+    "- Fonction rénale et ionogramme : créatinine",
+    "- Bilan métabolique : bilan lipidique (cholestérol total, HDL, LDL, triglycérides)",
+    "- Sérologies : sérologies VHB (Ag HBs, Ac anti-HBs), VHC",
+    "- Test de grossesse : bêta-hCG chez l'adolescente",
+    "- analyse inconnue",
+  ]);
+  assert.deepEqual([...M.formaterBilan("Sérologie de Lyme")], ["- Sérologie de Lyme"]);
+  assert.deepEqual([...M.formaterBilan("Prélèvement sanguin : NFS, bilan hépatique (à 1 mois)")], ["Prélèvement sanguin :", "- Hématologie : NFS", "- Bilan hépatique (à 1 mois)"]);
+});
+test("Bilans : section avant le traitement, puis surveillance", () => {
+  const b = M.construireExamens([
+    { id: "s", nom: "Suivi", type: "Biologie", situation: "Suivi", ligne: "Prélèvement sanguin à 1 mois : NFS", ordre: 1 },
+    { id: "a", nom: "Avant", type: "Biologie", situation: "Avant traitement", ligne: "Prélèvement sanguin : ASAT, NFS", ordre: 2 },
+  ]);
+  assert.equal(b[0].texte, "Bilan avant le traitement :\nPrélèvement sanguin :\n- Hématologie : NFS\n- Bilan hépatique : ASAT\n\nSurveillance pendant le traitement :\nPrélèvement sanguin à 1 mois :\n- Hématologie : NFS");
 });
 test("Examens proposés : liés aux médicaments cochés, pas déjà choisis", () => {
   const r = M.examensProposes(EX, new Set(["m1"]), new Set(["x3"]));
