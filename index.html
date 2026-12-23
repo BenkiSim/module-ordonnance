@@ -491,11 +491,14 @@ function estDermocorticoide(l) {
   return numeroFamille(l.famille) === FAMILLE_DERMOCORTICOIDES;
 }
 
+// Gels présentés en flacon et non en tube (conditionnements de la BDPM).
+const GELS_EN_FLACON = /^(daivobet|dermoval) \([^()]*\) gel\b/;
+
 // Unité de conditionnement d'un topique, d'après la forme écrite dans la ligne.
 function uniteConditionnement(l) {
   const t = normaliser(l.ligne);
   if (/\b(emplatre|pansement)/.test(t)) return { s: "boîte", p: "boîtes" };
-  if (/\b(lotion|shampooing|mousse|solution)\b/.test(t)) return { s: "flacon", p: "flacons" };
+  if (/\b(lotion|shampooing|mousse|solution)\b/.test(t) || GELS_EN_FLACON.test(t)) return { s: "flacon", p: "flacons" };
   return { s: "tube", p: "tubes" };
 }
 

@@ -411,6 +411,16 @@ test("Dermocorticoïde en lotion : flacons", () => {
   const r = M.construireOrdonnance([L("diprosone-lotion")], null, { tubes: { [M.cleProduit(L("diprosone-lotion"))]: 3 }, equivalentDC: false });
   assert.match(r.texte, /\(3 flacons par mois\)$/);
 });
+test("Dermocorticoïdes : gels Daivobet et Dermoval en flacons, autres formes en tubes", () => {
+  const texte = (produit) => {
+    const l = { id: "g", nom: "x", famille: "1. Dermocorticoïdes", molecule: "", pathologies: [], ligne: produit + " : 1 application par jour" };
+    return M.construireOrdonnance([l], null, { tubes: { [M.cleProduit(l)]: 2 } }).texte;
+  };
+  assert.match(texte("Daivobet (calcipotriol, bétaméthasone dipropionate) gel"), /2 flacons par mois/);
+  assert.match(texte("Dermoval (clobétasol propionate) gel 0,05%"), /2 flacons par mois/);
+  assert.match(texte("Daivobet (calcipotriol, bétaméthasone dipropionate) pommade"), /2 tubes par mois/);
+  assert.match(texte("Dermoval (clobétasol propionate) crème 0,05%"), /2 tubes par mois/);
+});
 test("Nombre de tubes : ignoré hors dermocorticoïdes, signalé si absent", () => {
   const r = M.construireOrdonnance([L("mupirocine"), L("locapred-corps")], null, { tubes: { [M.cleProduit(L("mupirocine"))]: 2 } });
   assert.ok(!/tube/.test(r.texte));
