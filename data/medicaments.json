@@ -1,5 +1,5 @@
 {
-  "genere": "2026-12-07T17:46:22.875Z",
+  "genere": "2026-12-23T21:08:01.966Z",
   "source": "Notion, bases Médicaments, Pathologies, Packs, Examens et soins",
   "pathologies": [
     {
@@ -8179,7 +8179,7 @@
     {
       "id": "42319207651b81549d9bd5f669ccd309",
       "nom": "Diaseptyl, lésions de varicelle",
-      "ligne": "Diaseptyl (chlorhexidine) solution pour application cutanée 0,2% : 1 application par jour sur les lésions, jusqu'à leur cicatrisation",
+      "ligne": "Diaseptyl (chlorhexidine) solution pour application cutanée 0,5% : 1 application par jour sur les lésions, jusqu'à leur cicatrisation",
       "molecule": "chlorhexidine",
       "famille": "3. Topiques anti-infectieux",
       "zone": null,
@@ -8192,7 +8192,7 @@
         "Adolescent"
       ],
       "statut": "À valider",
-      "aVerifier": "Source : chlorhexidine type Diaseptyl ou Biseptine, sans durée. Concentration à vérifier.",
+      "aVerifier": "Source : chlorhexidine type Diaseptyl ou Biseptine, sans durée. Concentration corrigée de 0,2 % à 0,5 % (seule commercialisée d'après la BDPM).",
       "doseMgKg": null,
       "doseMgM2": null,
       "injIntervalle": null,
@@ -10309,8 +10309,8 @@
     },
     {
       "id": "42319207651b81d996d1ffe1b75019ab",
-      "nom": "Fucidine crème, impétigo, 7 jours",
-      "ligne": "Fucidine (acide fusidique) crème 2% : 3 applications par jour sur les lésions pendant 7 jours",
+      "nom": "Fucidine pommade, impétigo, 7 jours",
+      "ligne": "Fucidine (acide fusidique) pommade 2% : 3 applications par jour sur les lésions pendant 7 jours",
       "molecule": "acide fusidique",
       "famille": "3. Topiques anti-infectieux",
       "zone": null,
@@ -10323,7 +10323,7 @@
         "Adolescent"
       ],
       "statut": "À valider",
-      "aVerifier": null,
+      "aVerifier": "Crème remplacée par la pommade (crème arrêtée d'après la BDPM). Posologie de la crème conservée, à relire.",
       "doseMgKg": null,
       "doseMgM2": null,
       "injIntervalle": null,
@@ -10336,7 +10336,7 @@
       "doseMax": null,
       "arrondi": null,
       "statutAMM": "AMM",
-      "remboursement": "Remboursé",
+      "remboursement": "Non remboursé",
       "conditions": [],
       "mention": null,
       "consignes": null,
@@ -10351,8 +10351,8 @@
     },
     {
       "id": "42319207651b81ceb58cf62cff898039",
-      "nom": "Fucidine crème, perlèche bactérienne, 15 jours",
-      "ligne": "Fucidine (acide fusidique) crème 2% : 2 applications par jour sur les commissures des lèvres et dans les narines pendant 15 jours",
+      "nom": "Fucidine pommade, perlèche bactérienne, 15 jours",
+      "ligne": "Fucidine (acide fusidique) pommade 2% : 2 applications par jour sur les commissures des lèvres et dans les narines pendant 15 jours",
       "molecule": "acide fusidique",
       "famille": "3. Topiques anti-infectieux",
       "zone": "Visage et plis",
@@ -10364,7 +10364,7 @@
         "Adolescent"
       ],
       "statut": "À valider",
-      "aVerifier": "Source : 1 à 2 fois par jour.",
+      "aVerifier": "Source : 1 à 2 fois par jour. Crème remplacée par la pommade (crème arrêtée d'après la BDPM). Posologie de la crème conservée, à relire.",
       "doseMgKg": null,
       "doseMgM2": null,
       "injIntervalle": null,
@@ -10377,7 +10377,7 @@
       "doseMax": null,
       "arrondi": null,
       "statutAMM": "AMM",
-      "remboursement": "Remboursé",
+      "remboursement": "Non remboursé",
       "conditions": [],
       "mention": null,
       "consignes": null,
