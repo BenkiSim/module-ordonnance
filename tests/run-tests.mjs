@@ -15,7 +15,7 @@ assert.ok(debut > 0 && fin > debut, "Marqueurs LOGIQUE DEBUT / FIN introuvables 
 const code = html.slice(debut, fin);
 const ctx = {};
 vm.createContext(ctx);
-vm.runInContext(code + "\n;globalThis.__ = { nomAffiche, cibleTherapeutique, voiesCiblees, estTherapieInnovante, cleProduit, construireExamens, formaterBilan, alertesIGRA, groupesExamens, examensProposes, alertesBilansProposes, fichesConseils, fichierFiche, titreFicheNotion, fichesNotionChoisies, htmlFiche, empreinteFiche, fusionnerEdition, formaterPreparation, texteDuree, dureeLigneJours, MENTION_PMR, calculerDose, surfaceCorporelle, nombreInjections, comptePatchs, estPatchInjection, genererTexteLigne, construireOrdonnance, comparerLignes, formatMg, lirePoids, descriptionCalcul, filtrerAge, ammDansContexte, TITRE_CONSEILS, MENTION_HORS_AMM, indexPathologies, rechercherPathologies, memeNom, indexLiees, PREFIXE_CONSIGNES };", ctx);
+vm.runInContext(code + "\n;globalThis.__ = { nomAffiche, cibleTherapeutique, voiesCiblees, estTherapieInnovante, cleProduit, FORMES_GALENIQUES, formesDisponibles, appliquerForme, construireExamens, formaterBilan, alertesIGRA, groupesExamens, examensProposes, alertesBilansProposes, fichesConseils, fichierFiche, titreFicheNotion, fichesNotionChoisies, htmlFiche, empreinteFiche, fusionnerEdition, formaterPreparation, texteDuree, dureeLigneJours, MENTION_PMR, calculerDose, surfaceCorporelle, nombreInjections, comptePatchs, estPatchInjection, genererTexteLigne, construireOrdonnance, comparerLignes, formatMg, lirePoids, descriptionCalcul, filtrerAge, ammDansContexte, TITRE_CONSEILS, MENTION_HORS_AMM, indexPathologies, rechercherPathologies, memeNom, indexLiees, PREFIXE_CONSIGNES };", ctx);
 const M = ctx.__;
 const { nomAffiche, cibleTherapeutique, voiesCiblees, estTherapieInnovante } = M;
 
@@ -779,6 +779,36 @@ test("Export : contrôle des marqueurs sans paramètres", () => {
   assert.ok(controler([l]).some((a) => /\{mL\} sans concentration/.test(a)));
 });
 
+// ---------- Choix de la galénique ----------
+const dipro = { id: "dip", nom: "Diprosone crème, lésions du corps", famille: "1. Dermocorticoïdes", molecule: "bétaméthasone dipropionate",
+  ligne: "Diprosone (bétaméthasone dipropionate) crème 0,05% : 1 application par jour, le soir", pathologies: [], statut: "Validée" };
+test("Galénique : formes proposées, aucune pour un produit à forme unique ou à usage différent", () => {
+  assert.equal(M.formesDisponibles(dipro).map((f) => f.libelle).join(), "Crème,Pommade,Lotion");
+  for (const ligne of ["Tridésonit (désonide) crème 0,05% : 1 application", "Mycoster (ciclopirox) shampooing 1% : 1 shampooing",
+    "Mycoster (ciclopirox) solution filmogène 8% : 1 application"]) assert.equal(M.formesDisponibles({ id: "x", ligne }).length, 0);
+});
+test("Galénique : seul le produit change, unité adaptée, alerte de vérification", () => {
+  const l = M.appliquerForme(dipro, { [M.cleProduit(dipro)]: "Lotion" });
+  assert.equal(l.ligne, "Diprosone (bétaméthasone dipropionate) lotion 0,05% : 1 application par jour, le soir");
+  assert.equal(l.nom, "Diprosone lotion, lésions du corps");
+  assert.match(dipro.ligne, /crème/);
+  const r = M.construireOrdonnance([l], null, { tubes: { [M.cleProduit(l)]: 2 } });
+  assert.match(r.texte, /lotion 0,05% : .*\(2 flacons par mois\)$/);
+  assert.ok(r.alertes.some((a) => a.niveau === "attention" && /Diprosone lotion \(au lieu de Diprosone crème\)/.test(a.texte)));
+});
+test("Galénique : forme de la base ou choix absent, ligne inchangée et sans alerte", () => {
+  assert.equal(M.appliquerForme(dipro, {}), dipro);
+  assert.equal(M.appliquerForme(dipro, { [M.cleProduit(dipro)]: "Crème" }), dipro);
+  assert.ok(!M.construireOrdonnance([dipro], null).alertes.some((a) => /Galénique/.test(a.texte)));
+});
+test("Galénique : attaque et entretien du même produit restent regroupés", () => {
+  const e = Object.assign({}, dipro, { id: "dip2", situation: "Entretien", ligne: dipro.ligne.replace("1 application par jour, le soir", "2 fois par semaine") });
+  const c = { [M.cleProduit(dipro)]: "Pommade" };
+  const t = M.construireOrdonnance([M.appliquerForme(dipro, c), M.appliquerForme(e, c)], null).texte;
+  assert.equal(t.match(/pommade/g).length, 1);
+  assert.ok(!/crème/.test(t));
+});
+
 // ---------- Données publiées ----------
 const donnees = JSON.parse(await readFile(new URL("data/medicaments.json", racine), "utf8"));
 test("data/medicaments.json : lignes complètes", () => {
@@ -788,6 +818,14 @@ test("data/medicaments.json : lignes complètes", () => {
     assert.ok(Array.isArray(l.pathologies), "pathologies non tableau : " + l.nom);
   }
 });
+
+// Avertissement non bloquant : un texte de produit modifié dans Notion fait disparaître les boutons de galénique.
+const clesPubliees = new Set(donnees.lignes.map(M.cleProduit));
+for (const g of M.FORMES_GALENIQUES) {
+  if (!g.some((f) => clesPubliees.has(M.cleProduit({ id: "x", ligne: f.produit + " : x" })))) {
+    console.warn("Galénique : aucune ligne de la base ne correspond à la gamme " + g[0].produit);
+  }
+}
 
 if (echecs.length) {
   console.error(`${echecs.length} test(s) en échec sur ${n} :\n- ` + echecs.join("\n- "));

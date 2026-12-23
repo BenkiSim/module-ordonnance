@@ -164,6 +164,10 @@
   }
   .compact .ligne-choix:hover .bulle, .compact .ligne-choix:focus-within .bulle { display: block; }
   .bulle .texte { margin-top: 0; }
+  /* Fenêtre au-dessus de la ligne quand les boutons de galénique sont affichés dessous */
+  .compact .ligne-choix.avec-formes .bulle { top: auto; bottom: calc(100% - 2px); }
+  .ligne-formes { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 6px 8px 8px 40px; }
+  .ligne-formes .titre-reglage { font-size: .85rem; color: var(--texte-doux); }
   textarea.ordonnance {
     display: block; width: 100%; resize: vertical; white-space: pre-wrap; background: var(--fond-doux); border: 1px solid var(--bord);
     border-radius: var(--rayon); padding: 12px; margin: 8px 0; color: var(--texte);
@@ -578,6 +582,50 @@ function cleProduit(l) {
   return normaliser(l.ligne.slice(0, i));
 }
 
+// Choix de la galénique : formes commercialisées au même dosage et au même usage (vérifiées dans la BDPM).
+// Une entrée par gamme : [libellé du bouton, produit tel qu'il est écrit avant " : "]. Les formes à usage
+// différent (shampooing, solution filmogène, gel en sachet) restent des lignes séparées de la base.
+const FORMES_GALENIQUES = [
+  [["Crème", "Betneval (bétaméthasone valérate) crème 0,1%"], ["Pommade", "Betneval (bétaméthasone valérate) pommade 0,1%"],
+    ["Lotion", "Betneval (bétaméthasone valérate) lotion 0,1%"]],
+  [["Gel", "Daivobet (calcipotriol, bétaméthasone dipropionate) gel"], ["Pommade", "Daivobet (calcipotriol, bétaméthasone dipropionate) pommade"]],
+  [["Crème", "Différine (adapalène) crème 0,1%"], ["Gel", "Différine (adapalène) gel 0,1%"]],
+  [["Pommade", "Diprosalic (bétaméthasone dipropionate, acide salicylique) pommade"], ["Lotion", "Diprosalic (bétaméthasone dipropionate, acide salicylique) lotion"]],
+  [["Crème", "Diprosone (bétaméthasone dipropionate) crème 0,05%"], ["Pommade", "Diprosone (bétaméthasone dipropionate) pommade 0,05%"],
+    ["Lotion", "Diprosone (bétaméthasone dipropionate) lotion 0,05%"]],
+  [["Crème", "Mycoster (ciclopiroxolamine) crème 1%"], ["Poudre", "Mycoster (ciclopiroxolamine) poudre 1%"],
+    ["Solution", "Mycoster (ciclopiroxolamine) solution pour application cutanée 1%"]],
+  [["Crème", "Nérisone (diflucortolone valérate) crème"], ["Pommade", "Nérisone (diflucortolone valérate) pommade"],
+    ["Gras (pommade)", "Nérisone Gras (diflucortolone valérate) pommade"]],
+  [["Crème", "Pevaryl (éconazole) crème 1%"], ["Émulsion", "Pevaryl (éconazole) émulsion fluide 1%"],
+    ["Poudre", "Pevaryl (éconazole) poudre 1%"], ["Solution", "Pevaryl (éconazole) solution pour application locale 1%"]],
+  [["Crème", "Rozex (métronidazole) crème 0,75%"], ["Gel", "Rozex (métronidazole) gel 0,75%"], ["Émulsion", "Rozex (métronidazole) émulsion 0,75%"]],
+].map((gamme) => gamme.map(([libelle, produit]) => ({ libelle, produit })));
+
+// Formes proposées pour une ligne (liste vide si une seule forme).
+function formesDisponibles(l) {
+  const cle = cleProduit(l);
+  return FORMES_GALENIQUES.find((g) => g.some((f) => normaliser(f.produit) === cle)) || [];
+}
+
+// "Diprosone (bétaméthasone dipropionate) crème 0,05%" -> "Diprosone crème"
+function nomCourtProduit(produit) {
+  return produit.replace(/^(.+?) \([^()]*\) (\S+).*$/, "$1 $2");
+}
+
+// Ligne avec la forme choisie. choix : produit d'origine (cleProduit) -> libellé de la forme.
+// Seul le produit change : posologie, mentions et précautions restent celles de la base.
+function appliquerForme(l, choix) {
+  const formes = formesDisponibles(l);
+  const forme = formes.find((f) => f.libelle === (choix || {})[cleProduit(l)]);
+  if (!forme || normaliser(forme.produit) === cleProduit(l)) return l;
+  const i = l.ligne.indexOf(" : ");
+  const origine = nomCourtProduit(l.ligne.slice(0, i));
+  const court = nomCourtProduit(forme.produit);
+  const nom = normaliser(l.nom).startsWith(normaliser(origine)) ? court + l.nom.slice(origine.length) : l.nom;
+  return Object.assign({}, l, { nom, ligne: forme.produit + l.ligne.slice(i), formeChangee: { origine, choisie: court } });
+}
+
 const rangSituation = (l) => { const i = ORDRE_SITUATION.indexOf(l.situation); return i < 0 ? 9 : i; };
 
 // Groupes de lignes par produit, à la place de la première ligne du groupe ; dans un groupe,
@@ -717,6 +765,13 @@ function construireOrdonnance(selection, poids, options) {
   }
   for (const g of regrouperProduits(medicaments)) {
     if (g.length > 1) ajouter("info", `Même spécialité, regroupée en une seule ligne : ${listeNoms(g)}.`);
+  }
+
+  // Galénique différente de celle de la base : la posologie et le cadre ont été saisis pour la forme d'origine.
+  const formesChangees = [...new Set(triees.filter((l) => l.formeChangee)
+    .map((l) => `${l.formeChangee.choisie} (au lieu de ${l.formeChangee.origine})`))];
+  if (formesChangees.length) {
+    ajouter("attention", `Galénique modifiée : ${formesChangees.join(" ; ")}. Posologie inchangée : à vérifier pour cette forme, ainsi que l'AMM et le remboursement, saisis pour la forme d'origine.`);
   }
 
   // Cadre de prescription
@@ -1295,6 +1350,7 @@ function voiesCiblees(lignes) {
     fichesNotion: [],
     duree: null, // durée globale en mois (null : non précisée)
     tubes: {}, // produit dermocorticoïde (cleProduit) -> nombre de tubes (ou flacons, boîtes) par mois
+    formes: {}, // produit d'origine (cleProduit) -> libellé de la galénique choisie
   };
 
   const $ = (id) => document.getElementById(id);
@@ -1389,8 +1445,8 @@ function voiesCiblees(lignes) {
 
   // contexte : pathologie du bloc où la ligne est affichée (null pour un ajout individuel).
   function ligneChoix(base, contexte) {
-    const l = avecContexte(base, contexte);
-    const coche = etat.selection.has(l.id);
+    const coche = etat.selection.has(base.id);
+    const l = avecContexte(coche ? appliquerForme(base, etat.formes) : base, contexte);
     const poids = poidsCourant();
     const texte = genererTexteLigne(l, calculerDose(l, poids === -1 ? NaN : poids));
     const id = "c-" + l.id + "-" + Math.random().toString(36).slice(2, 7);
@@ -1424,7 +1480,16 @@ function voiesCiblees(lignes) {
         badgesLigne(l),
       ]);
     }
-    return el("label", { class: "ligne-choix" + (coche ? " coche" : ""), for: id }, [case_, contenu]);
+    const formes = coche ? formesDisponibles(base) : [];
+    const choix = el("label", { class: "ligne-choix" + (coche ? " coche" : "") + (formes.length ? " avec-formes" : ""), for: id }, [case_, contenu]);
+    if (!formes.length) return choix;
+    // Galénique : boutons sous la ligne cochée, forme de la base choisie par défaut.
+    const cle = cleProduit(base);
+    const habituelle = formes.find((f) => normaliser(f.produit) === cle).libelle;
+    return el("div", null, [choix, el("div", { class: "ligne-formes" }, [el("span", { class: "titre-reglage", text: "Forme :" }),
+      groupeChoix(formes.map((f) => [f.libelle, f.libelle]), etat.formes[cle] || habituelle,
+        (v) => { if (v === habituelle) delete etat.formes[cle]; else etat.formes[cle] = v; rendre(); },
+        "Forme galénique de " + nomAffiche(base))])]);
   }
 
   function rendreListes() {
@@ -1612,7 +1677,7 @@ function voiesCiblees(lignes) {
   }
 
   function rendreOrdonnance() {
-    const selection = [...etat.selection].map(([id, p]) => etat.parId.get(id) ? avecContexte(etat.parId.get(id), p) : null).filter(Boolean);
+    const selection = [...etat.selection].map(([id, p]) => etat.parId.get(id) ? avecContexte(appliquerForme(etat.parId.get(id), etat.formes), p) : null).filter(Boolean);
     rendreReglages(selection);
     const brut = poidsCourant();
     const poids = brut === -1 ? NaN : brut;
@@ -1688,6 +1753,9 @@ function voiesCiblees(lignes) {
   $("retour-liste").addEventListener("click", () => $("recherche").scrollIntoView({ behavior: "smooth", block: "center" }));
 
   function rendre() {
+    // Produit décoché : la prochaine sélection repart de la forme de la base.
+    const produitsCoches = new Set([...etat.selection.keys()].map((id) => etat.parId.get(id)).filter(Boolean).map(cleProduit));
+    for (const k of Object.keys(etat.formes)) if (!produitsCoches.has(k)) delete etat.formes[k];
     majBascule();
     rendrePuces();
     rendreListes();
@@ -1768,7 +1836,7 @@ function voiesCiblees(lignes) {
   $("opt-consignes").addEventListener("change", rendreOrdonnance);
   $("effacer").addEventListener("click", () => {
     etat.selection.clear(); etat.pathologiesChoisies = []; etat.individuelles = []; etat.editions = {};
-    etat.duree = null; etat.tubes = {}; etat.examensChoisis.clear();
+    etat.duree = null; etat.tubes = {}; etat.formes = {}; etat.examensChoisis.clear();
     rendre();
   });
 
